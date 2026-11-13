@@ -211,10 +211,10 @@ export const DemoItemModal: React.FC<DemoItemModalProps> = ({ item, onClose, onA
           {/* Add to Cart button */}
           <button
             onClick={handleAdd}
-            className="flex-1 py-3 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white rounded-xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/20 transition-all"
+            className="flex-1 py-3.5 sm:py-4 px-5 bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white rounded-2xl font-bold text-sm sm:text-base flex items-center justify-between shadow-xl shadow-rose-900/30 transition-all"
           >
             <span>Add to Order</span>
-            <span className="font-mono font-black">₹{totalPricePaise / 100}</span>
+            <span className="font-mono font-black text-sm sm:text-base">₹{totalPricePaise / 100}</span>
           </button>
         </div>
       </div>

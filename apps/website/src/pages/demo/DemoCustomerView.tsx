@@ -19,6 +19,7 @@ import {
   CreditCard, 
   Check, 
   Receipt,
+  ShieldCheck,
   X
 } from 'lucide-react';
 import { useDemo } from './DemoContext.js';
@@ -352,10 +353,10 @@ export const DemoCustomerView: React.FC = () => {
           <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
             <button
               onClick={() => setWorkflowStage('checkout')}
-              className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/20 active:scale-[0.98] transition-all"
+              className="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-bold py-4 px-6 rounded-2xl text-base transition-all shadow-xl shadow-rose-900/30 flex items-center justify-between"
             >
               <span>Continue to Checkout</span>
-              <span className="font-mono font-black">₹{grandTotalPaise / 100} →</span>
+              <span className="font-mono font-black text-lg">₹{grandTotalPaise / 100} →</span>
             </button>
           </div>
         )}
@@ -457,10 +458,13 @@ export const DemoCustomerView: React.FC = () => {
           <button
             onClick={handlePayNow}
             disabled={isSubmitting}
-            className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs flex items-center justify-between shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all disabled:opacity-50"
+            className="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-bold py-4 px-6 rounded-2xl text-base transition-all shadow-xl shadow-rose-900/30 flex items-center justify-between disabled:opacity-50"
           >
-            <span>{isSubmitting ? 'Simulating Payment...' : 'Pay & Send to Kitchen'}</span>
-            <span className="font-mono font-black">₹{grandTotalPaise / 100}</span>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5" />
+              <span>{isSubmitting ? 'Transmitting to Kitchen...' : 'Confirm & Place Order'}</span>
+            </div>
+            <span className="font-mono font-black text-lg">₹{grandTotalPaise / 100}</span>
           </button>
         </div>
       </div>
@@ -694,9 +698,9 @@ export const DemoCustomerView: React.FC = () => {
         <div className="pt-2 shrink-0">
           <button
             onClick={restartDemo}
-            className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 active:scale-[0.98] transition-all"
+            className="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-bold py-4 px-6 rounded-2xl text-base transition-all shadow-xl shadow-rose-900/30 flex items-center justify-center gap-2"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-5 h-5" />
             <span>Restart Interactive Demo</span>
           </button>
         </div>
@@ -830,7 +834,7 @@ export const DemoCustomerView: React.FC = () => {
       )}
 
       {/* Menu Categories and CategoryRows from Menu.tsx */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 pb-28 lg:pb-12">
         {isLoadingMenu ? (
           <div className="text-center py-12 text-slate-400">
             <div className="w-8 h-8 border-2 border-rose-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
@@ -867,22 +871,22 @@ export const DemoCustomerView: React.FC = () => {
         )}
       </div>
 
-      {/* Floating Bottom Cart Pill from Menu.tsx */}
+      {/* Floating Bottom Cart Pill from Menu.tsx - Always sticks to bottom on mobile layout & desktop mockup */}
       {cartCount > 0 && (
-        <div className="p-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 sticky bottom-0 z-20 shadow-xl shrink-0">
+        <div className="fixed bottom-16 inset-x-0 z-30 p-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 lg:static lg:sticky lg:bottom-0 lg:z-20 shadow-xl shrink-0">
           <button
             onClick={() => setWorkflowStage('cart_view')}
-            className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/30 transition-all"
+            className="w-full py-3.5 sm:py-4 px-5 sm:px-6 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 active:scale-[0.98] text-white rounded-2xl font-black text-sm sm:text-base flex items-center justify-between shadow-xl shadow-rose-600/40 transition-all"
           >
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-black">
+            <div className="flex items-center gap-2.5">
+              <span className="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-black">
                 {cartCount}
               </span>
               <span>View Order</span>
             </div>
-            <div className="flex items-center gap-1 font-mono font-black">
+            <div className="flex items-center gap-1.5 font-mono font-black text-sm sm:text-base">
               <span>₹{grandTotalPaise / 100}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-4 h-4" />
             </div>
           </button>
         </div>

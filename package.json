@@ -11,7 +11,7 @@
     "dev": "concurrently \"npm run dev:api\" \"vite --host 0.0.0.0 --port 5173 --strictPort\"",
     "dev:api": "npm run dev --workspace=apps/api",
     "dev:website": "npm run dev --workspace=apps/website",
-    "build": "npm run build:fn && npm run build --workspace=apps/website",
+    "build": "npm run build:fn && npm run build --workspace=apps/website && mkdir -p demo/restaurant && cp -r apps/website/dist/* demo/restaurant/ && cp -r apps/website/dist/assets/* assets/ && cp apps/website/public/table*.png .",
     "test": "npm run test --workspace=apps/api",
     "build:fn": "esbuild apps/api/src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=api/server.js --external:pg-native --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\"",
     "dev:landing": "vite --host 0.0.0.0 --port 5173 --strictPort",

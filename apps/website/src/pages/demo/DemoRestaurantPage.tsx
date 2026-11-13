@@ -189,47 +189,71 @@ const DemoRestaurantMain: React.FC = () => {
           {mobileTab === 'waiter' && <DemoWaiterView />}
         </div>
 
-        {/* Fixed Bottom Navigation (Exactly 3 Tabs with subtle notification dots) */}
-        <nav className="fixed bottom-0 inset-x-0 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 z-40 select-none shadow-lg">
+        {/* Fixed Bottom Navigation (Polished sliding pill animated indicator) */}
+        <nav className="fixed bottom-0 inset-x-0 h-16 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 z-40 select-none shadow-[0_-10px_30px_rgba(0,0,0,0.1)] px-1.5 py-1">
+          {/* Animated Sliding Pill Highlight */}
+          <div
+            className="absolute top-1.5 bottom-1.5 rounded-2xl bg-gradient-to-tr from-rose-500/15 via-rose-500/10 to-amber-500/15 dark:from-rose-500/25 dark:via-rose-500/15 dark:to-amber-500/20 border border-rose-500/30 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+            style={{
+              width: 'calc(33.333% - 8px)',
+              left: mobileTab === 'user' ? '4px' : mobileTab === 'kitchen' ? 'calc(33.333% + 4px)' : 'calc(66.666% + 4px)'
+            }}
+          />
+
           {/* 1. User Tab */}
           <button
             onClick={() => setMobileTab('user')}
-            className={`flex flex-col items-center justify-center gap-1 relative ${
-              mobileTab === 'user' ? 'text-rose-600' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
+              mobileTab === 'user'
+                ? 'text-rose-600 dark:text-rose-400 font-black'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
             }`}
           >
-            <Smartphone className="w-5 h-5" />
-            <span className="text-[11px] font-bold">User</span>
+            <Smartphone className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'user' ? 'scale-110 -translate-y-0.5 text-rose-600 dark:text-rose-400' : ''}`} />
+            <span className="text-[11px] leading-tight">User Menu</span>
+            {mobileTab === 'user' && (
+              <span className="w-1 h-1 rounded-full bg-rose-600 dark:bg-rose-400 animate-pulse mt-0.5" />
+            )}
             {notifications.user && (
-              <span className="absolute top-2.5 right-1/4 w-2 h-2 bg-pink-500 rounded-full animate-ping" />
+              <span className="absolute top-2 right-1/4 w-2 h-2 bg-pink-500 rounded-full animate-ping" />
             )}
           </button>
 
           {/* 2. Kitchen Tab */}
           <button
             onClick={() => setMobileTab('kitchen')}
-            className={`flex flex-col items-center justify-center gap-1 relative ${
-              mobileTab === 'kitchen' ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
+              mobileTab === 'kitchen'
+                ? 'text-amber-500 font-black'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
             }`}
           >
-            <ChefHat className="w-5 h-5" />
-            <span className="text-[11px] font-bold">Kitchen</span>
+            <ChefHat className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'kitchen' ? 'scale-110 -translate-y-0.5 text-amber-500' : ''}`} />
+            <span className="text-[11px] leading-tight">Kitchen KDS</span>
+            {mobileTab === 'kitchen' && (
+              <span className="w-1 h-1 rounded-full bg-amber-500 animate-pulse mt-0.5" />
+            )}
             {notifications.kitchen && (
-              <span className="absolute top-2.5 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
+              <span className="absolute top-2 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
             )}
           </button>
 
           {/* 3. Waiter Tab */}
           <button
             onClick={() => setMobileTab('waiter')}
-            className={`flex flex-col items-center justify-center gap-1 relative ${
-              mobileTab === 'waiter' ? 'text-sky-500' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
+              mobileTab === 'waiter'
+                ? 'text-sky-500 font-black'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
             }`}
           >
-            <Users className="w-5 h-5" />
-            <span className="text-[11px] font-bold">Waiter</span>
+            <Users className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'waiter' ? 'scale-110 -translate-y-0.5 text-sky-500' : ''}`} />
+            <span className="text-[11px] leading-tight">Waiter Floor</span>
+            {mobileTab === 'waiter' && (
+              <span className="w-1 h-1 rounded-full bg-sky-500 animate-pulse mt-0.5" />
+            )}
             {notifications.waiter && (
-              <span className="absolute top-2.5 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
+              <span className="absolute top-2 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
             )}
           </button>
         </nav>

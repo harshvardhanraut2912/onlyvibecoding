@@ -5,7 +5,7 @@ import { WATER_PRICE_OPTIONS } from './WaterServeControls.js';
 import { WaterBottleIcon } from './WaterBottleIcon.js';
 import { MenuCategory, MenuItem, MenuItemVariant, MenuItemModifier, MenuItemModifierGroup } from '../types/index.js';
 
-interface PosLine {
+export interface PosLine {
   key: string;
   menuItem: MenuItem;
   variant?: MenuItemVariant;
@@ -28,6 +28,13 @@ interface WaiterOrderModalProps {
   onPlaced: (result: any) => void;
   /** Called after a water bottle is added straight to the table (refresh floor data) */
   onWaterAdded?: (sessionId: string | null) => void;
+  /** Injected local demo submit handler (for zero-mutation demo mode) */
+  onSubmitOverride?: (
+    lines: PosLine[],
+    notes: string,
+    phone: string,
+    waterLines: Array<{ price: number; qty: number }>
+  ) => Promise<any>;
 }
 
 const rupees = (paise: number) => `₹${(paise / 100).toFixed(0)}`;
@@ -52,7 +59,8 @@ export const WaiterOrderModal: React.FC<WaiterOrderModalProps> = ({
   onReloadMenu,
   runningTotalPaise,
   onPlaced,
-  onWaterAdded
+  onWaterAdded,
+  onSubmitOverride
 }) => {
   const [lines, setLines] = useState<PosLine[]>([]);
   const [search, setSearch] = useState('');
@@ -196,6 +204,25 @@ export const WaiterOrderModal: React.FC<WaiterOrderModalProps> = ({
     }
 
     setIsSubmitting(true);
+
+    if (onSubmitOverride) {
+      try {
+        const res = await onSubmitOverride(lines, notes.trim(), digits ? `+91${digits}` : '', waterLines);
+        setLines([]);
+        setWaterLines([]);
+        setNotes('');
+        setPhone('');
+        setSearch('');
+        onPlaced(res || {});
+        return;
+      } catch (err: any) {
+        setError(err?.message || 'Failed to dispatch demo order.');
+        return;
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+
     let result: any = null;
     try {
       if (lines.length > 0) {

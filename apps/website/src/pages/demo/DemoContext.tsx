@@ -141,13 +141,20 @@ interface DemoContextType {
   kitchenTickets: DemoKitchenTicket[];
   markTicketStatus: (ticketId: string, status: 'acknowledged' | 'preparing' | 'ready') => void;
 
-  // Waiter State & Actions
+  // Waiter State & Actions (Full production feature set)
   tables: DemoTable[];
   serviceRequests: DemoServiceRequest[];
   markOrderServed: (orderId: string) => void;
   resolveServiceRequest: (requestId: string) => void;
   serveWater: (requestId: string, pricePaise: number, quantity: number) => void;
   resetTable: (tableId: string) => void;
+  addManualOrderToTable: (
+    tableNumber: string,
+    items: Array<{ menuItem: MenuItem; variant?: MenuItemVariant; modifiers: MenuItemModifier[]; quantity: number }>,
+    notes?: string
+  ) => void;
+  settleTableBill: (tableNumber: string, paymentMethod: string) => void;
+  addWaterBottleToTable: (tableNumber: string, pricePaise: number, quantity: number) => void;
 
   // Flying Card Animation
   flyingCardData: { orderNumber: string; itemsSummary: string } | null;
@@ -172,12 +179,18 @@ interface DemoContextType {
 
 const DemoContext = createContext<DemoContextType | undefined>(undefined);
 
+// 10 Dining Tables matching actual Royal Spice Waiter Floor
 const DEMO_TABLES_INIT: DemoTable[] = [
   { id: 'demo-t1', table_number: '1', qr_code_token: 'demo-t1-qr', capacity: 4, status: 'available' },
   { id: 'demo-t2', table_number: '2', qr_code_token: 'demo-t2-qr', capacity: 2, status: 'available' },
   { id: 'demo-t3', table_number: '3', qr_code_token: 'demo-t3-qr', capacity: 6, status: 'available' },
   { id: 'demo-t4', table_number: '4', qr_code_token: 'demo-t4-qr', capacity: 4, status: 'available' },
-  { id: 'demo-t5', table_number: '5', qr_code_token: 'demo-t5-qr', capacity: 4, status: 'available' }
+  { id: 'demo-t5', table_number: '5', qr_code_token: 'demo-t5-qr', capacity: 4, status: 'available' },
+  { id: 'demo-t6', table_number: '6', qr_code_token: 'demo-t6-qr', capacity: 8, status: 'available' },
+  { id: 'demo-t7', table_number: '7', qr_code_token: 'demo-t7-qr', capacity: 2, status: 'available' },
+  { id: 'demo-t8', table_number: '8', qr_code_token: 'demo-t8-qr', capacity: 4, status: 'available' },
+  { id: 'demo-t9', table_number: '9', qr_code_token: 'demo-t9-qr', capacity: 6, status: 'available' },
+  { id: 'demo-t10', table_number: '10', qr_code_token: 'demo-t10-qr', capacity: 4, status: 'available' }
 ];
 
 export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -196,7 +209,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // 4. Kitchen Tickets
   const [kitchenTickets, setKitchenTickets] = useState<DemoKitchenTicket[]>([]);
 
-  // 5. Waiter Tables & Requests
+  // 5. Waiter Tables & Requests (10 tables)
   const [tables, setTables] = useState<DemoTable[]>(DEMO_TABLES_INIT);
   const [serviceRequests, setServiceRequests] = useState<DemoServiceRequest[]>([]);
 
@@ -230,7 +243,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const audio = new Audio(`data:audio/wav;base64,${cached}`);
         audio.play().catch(() => {});
-        return; // Played once from cache
+        return;
       } catch {}
     }
 
@@ -249,7 +262,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const audio = new Audio(`data:${data.mime || 'audio/wav'};base64,${data.audio}`);
           audio.play().catch(() => {});
           playedFromApi = true;
-          return; // Played once from API
+          return;
         }
       }
     } catch {}
@@ -477,7 +490,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setKitchenTickets([newTicket]);
     setWorkflowStage('order_flying');
 
-    // Flying card data - smoothly auto dismisses in 2 seconds so it never hides tickets!
+    // Flying card data - smoothly auto dismisses in 2.2 seconds
     const summary = cartItems.map((ci) => `${ci.quantity}x ${ci.menuItem.name}`).join(', ');
     setFlyingCardData({ orderNumber: newDemoOrder.orderNumber, itemsSummary: summary });
 
@@ -489,7 +502,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Notification for Kitchen
     setNotifications((prev) => ({ ...prev, kitchen: true }));
 
-    // Voice announcement in pure Hindi with Hindi numbers (e.g. "एक कड़ाही पनीर, दो बटर चिकन")
+    // Voice announcement in pure Hindi with Hindi numbers
     const hindiDishes = cartItems
       .map((ci) => `${quantityToHindi(ci.quantity)} ${ci.menuItem.name}`)
       .join(', ');
@@ -518,7 +531,6 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setWorkflowStage('kitchen_cooking');
     } else if (status === 'ready') {
       setWorkflowStage('waiter_serving');
-      // Generate a Waiter Service Request for Table 1
       const newReq: DemoServiceRequest = {
         id: `req-${Date.now()}`,
         table_id: 'demo-t1',
@@ -530,10 +542,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
       setServiceRequests((prev) => [newReq, ...prev]);
 
-      // Notify Waiter tab with pink dot
       setNotifications((prev) => ({ ...prev, waiter: true }));
-
-      // Hindi voice announcement for waiter service (only once)
       announceSpeech('टेबल नंबर एक का खाना तैयार है, वेटर कृपया खाना सर्व करें।');
     }
   }, [announceSpeech]);
@@ -542,14 +551,8 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const markOrderServed = useCallback((orderId: string) => {
     setDemoOrder((prev) => (prev ? { ...prev, status: 'served' } : null));
     setWorkflowStage('order_completed');
-
-    // Resolve any service requests for Table 1
     setServiceRequests((prev) => prev.filter((r) => r.table_number !== '1'));
-
-    // Notify User tab that their meal is served & bill is ready
     setNotifications((prev) => ({ ...prev, user: true }));
-
-    // Hindi voice announcement (only once)
     announceSpeech('टेबल नंबर एक को खाना सर्व कर दिया गया है। धन्यवाद।');
   }, [announceSpeech]);
 
@@ -563,9 +566,181 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const resetTable = useCallback((tableId: string) => {
     setTables((prev) =>
-      prev.map((t) => (t.id === tableId ? { ...t, status: 'available', active_session_id: null } : t))
+      prev.map((t) => (t.id === tableId ? { ...t, status: 'available', active_session_id: null, active_orders_count: 0 } : t))
     );
   }, []);
+
+  // Waiter Manual POS Order Feature
+  const addManualOrderToTable = useCallback(
+    (
+      tableNumber: string,
+      items: Array<{ menuItem: MenuItem; variant?: MenuItemVariant; modifiers: MenuItemModifier[]; quantity: number }>,
+      notes?: string
+    ) => {
+      if (items.length === 0) return;
+
+      const orderNum = `DEMO-${Math.floor(100 + Math.random() * 900)}`;
+      const subtotal = items.reduce((acc, it) => {
+        const base = it.variant ? it.variant.price_paise : it.menuItem.base_price_paise;
+        const mods = it.modifiers.reduce((s, m) => s + (m.price_paise || 0), 0);
+        return acc + (base + mods) * it.quantity;
+      }, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      const newOrderItems: DemoOrderItem[] = items.map((it) => {
+        const base = it.variant ? it.variant.price_paise : it.menuItem.base_price_paise;
+        const mods = it.modifiers.reduce((s, m) => s + (m.price_paise || 0), 0);
+        const unit = base + mods;
+        return {
+          id: `demo-oi-${Date.now()}-${Math.random()}`,
+          menuItem: it.menuItem,
+          selectedVariant: it.variant,
+          selectedModifiers: it.modifiers,
+          quantity: it.quantity,
+          unitPricePaise: unit,
+          totalPricePaise: unit * it.quantity
+        };
+      });
+
+      const newOrder: DemoOrder = {
+        id: `demo-order-${Date.now()}`,
+        orderNumber: orderNum,
+        roundNumber: demoOrder ? demoOrder.roundNumber + 1 : 1,
+        tableNumber,
+        tableId: `demo-t${tableNumber}`,
+        orderType: 'dine_in',
+        customerName: 'Guest (Table ' + tableNumber + ')',
+        notes,
+        status: 'accepted',
+        createdAt: new Date().toISOString(),
+        items: newOrderItems,
+        subtotalPaise: subtotal,
+        taxPaise: tax,
+        packagingChargePaise: 0,
+        grandTotalPaise: total,
+        paymentMethod: 'Unpaid (Running Bill)',
+        transactionReference: `POS-${Date.now()}`
+      };
+
+      const newTicket: DemoKitchenTicket = {
+        ticket_id: `k-ticket-${Date.now()}`,
+        ticket_number: `K-${orderNum.replace('DEMO-', '')}`,
+        ticket_status: 'new',
+        created_at: new Date().toISOString(),
+        order_id: newOrder.id,
+        order_number: newOrder.orderNumber,
+        order_type: 'dine_in',
+        order_notes: notes ? `[Waiter POS] ${notes}` : '[Waiter POS Order]',
+        table_number: tableNumber,
+        round_number: newOrder.roundNumber,
+        items: items.map((it) => ({
+          order_id: newOrder.id,
+          name_snapshot: it.menuItem.name,
+          variant_name_snapshot: it.variant?.name,
+          quantity: it.quantity,
+          image_url: it.menuItem.image_url,
+          dietary_type: it.menuItem.dietary_type,
+          modifiers: it.modifiers.map((m) => ({ name: m.name }))
+        }))
+      };
+
+      setDemoOrder((prev) => {
+        if (!prev) return newOrder;
+        return {
+          ...prev,
+          roundNumber: prev.roundNumber + 1,
+          items: [...prev.items, ...newOrderItems],
+          subtotalPaise: prev.subtotalPaise + subtotal,
+          taxPaise: prev.taxPaise + tax,
+          grandTotalPaise: prev.grandTotalPaise + total
+        };
+      });
+
+      setKitchenTickets((prev) => [newTicket, ...prev]);
+
+      setTables((prev) =>
+        prev.map((t) =>
+          t.table_number === tableNumber
+            ? { ...t, status: 'occupied', active_session_id: `session-t${tableNumber}`, active_orders_count: (t.active_orders_count || 0) + 1 }
+            : t
+        )
+      );
+
+      setNotifications((prev) => ({ ...prev, kitchen: true }));
+
+      const spoken = items.map((i) => `${quantityToHindi(i.quantity)} ${i.menuItem.name}`).join(', ');
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} से नया ऑर्डर आया है: ${spoken}।`);
+    },
+    [demoOrder, announceSpeech]
+  );
+
+  // Settle Bill Feature
+  const settleTableBill = useCallback(
+    (tableNumber: string, paymentMethod: string) => {
+      setTables((prev) =>
+        prev.map((t) =>
+          t.table_number === tableNumber
+            ? { ...t, status: 'available', active_session_id: null, active_orders_count: 0 }
+            : t
+        )
+      );
+
+      if (tableNumber === '1') {
+        setDemoOrder((prev) => (prev ? { ...prev, status: 'completed', paymentMethod } : null));
+        setWorkflowStage('order_completed');
+      }
+
+      setServiceRequests((prev) => prev.filter((r) => r.table_number !== tableNumber));
+
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} का बिल सेटल हो गया है। धन्यवाद।`);
+    },
+    [announceSpeech]
+  );
+
+  // Add water bottle directly
+  const addWaterBottleToTable = useCallback(
+    (tableNumber: string, pricePaise: number, quantity: number) => {
+      const waterCost = pricePaise * quantity;
+      const tax = Math.round(waterCost * 0.05);
+
+      setDemoOrder((prev) => {
+        if (!prev) return null;
+        const waterItem: DemoOrderItem = {
+          id: `demo-water-${Date.now()}`,
+          menuItem: {
+            id: 'item-water-bottle',
+            category_id: 'cat-beverages',
+            name: 'Packaged Drinking Water (1L)',
+            description: 'Chilled mineral water bottle',
+            base_price_paise: pricePaise,
+            image_url: null,
+            dietary_type: 'veg',
+            preparation_time_minutes: 2,
+            is_available: true,
+            sort_order: 99
+          },
+          selectedModifiers: [],
+          quantity,
+          unitPricePaise: pricePaise,
+          totalPricePaise: waterCost
+        };
+
+        return {
+          ...prev,
+          items: [...prev.items, waterItem],
+          subtotalPaise: prev.subtotalPaise + waterCost,
+          taxPaise: prev.taxPaise + tax,
+          grandTotalPaise: prev.grandTotalPaise + waterCost + tax
+        };
+      });
+
+      setServiceRequests((prev) => prev.filter((r) => !(r.table_number === tableNumber && r.request_type === 'water')));
+
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} को पानी की बोतल सर्व कर दी गई है।`);
+    },
+    [announceSpeech]
+  );
 
   // Complete restart of in-memory demo
   const restartDemo = useCallback(() => {
@@ -612,6 +787,9 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         resolveServiceRequest,
         serveWater,
         resetTable,
+        addManualOrderToTable,
+        settleTableBill,
+        addWaterBottleToTable,
         flyingCardData,
         setFlyingCardData,
         notifications,

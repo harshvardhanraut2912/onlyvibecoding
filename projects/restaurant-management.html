@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Restaurant Management System | vibecoding.in</title>
-<meta name="description" content="A project in the works at vibecoding.in. Details coming soon.">
+<meta name="description" content="Next-generation QR dining, real-time Kitchen KDS, and Waiter Floor Map SaaS.">
 <meta name="theme-color" content="#F0EEE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://vibecoding.in/projects/restaurant-management">
 <meta property="og:title" content="Restaurant Management System | vibecoding.in">
-<meta property="og:description" content="A project in the works. Details coming soon.">
+<meta property="og:description" content="Next-generation QR dining, real-time Kitchen KDS, and Waiter Floor Map SaaS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vibecoding.in/projects/restaurant-management">
 <meta property="og:image" content="https://vibecoding.in/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Restaurant Management System | vibecoding.in">
-<meta name="twitter:description" content="A project in the works. Details coming soon.">
+<meta name="twitter:description" content="Next-generation QR dining, real-time Kitchen KDS, and Waiter Floor Map SaaS.">
 <meta name="twitter:image" content="https://vibecoding.in/assets/social-preview.png">
 <script>try{var t=localStorage.getItem('vibe.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -40,14 +40,60 @@
     <a class="btn btn-ink small" href="/#contact"><span>Say hi</span></a>
   </nav>
 </header>
-<main class="project-main">
-  <!-- PROJECT CONTENT: add overview, problem, screens, stack, timeline and links here when ready. -->
+<main class="project-main" style="max-width:960px;margin:0 auto;padding:40px 20px 80px;">
   <a class="project-back" href="/#projects">← Back to projects</a>
-  <section class="project-cover">
-    <p class="eyebrow">Project 01 · currently building</p>
-    <span class="pill"><i></i>in the kitchen</span>
-    <h1>Restaurant<br><span class="outline">Management System</span></h1>
-    <p class="project-note">Details coming soon.</p>
+  
+  <section class="project-cover" style="margin-top:20px;margin-bottom:30px;">
+    <p class="eyebrow">Project 01 · live interactive demo</p>
+    <span class="pill"><i></i>in production &amp; live demo</span>
+    <h1 style="font-size:clamp(2.2rem, 5vw, 3.4rem);line-height:1.1;margin:12px 0;">Restaurant<br><span class="outline">Management System</span></h1>
+    <p class="project-note" style="font-size:18px;max-width:680px;line-height:1.5;margin-top:10px;color:var(--ink);opacity:0.85;">
+      A multi-tenant smart restaurant operations platform engineered for zero-latency dining: from contact-free QR ordering to real-time Kitchen KDS tickets and interactive SVG dining floor management.
+    </p>
+
+    <!-- LIVE DEMO HERO CTA CARD -->
+    <div style="margin-top:30px;padding:28px;border-radius:24px;border:2px solid var(--clay);background:linear-gradient(135deg,rgba(217,119,87,.12),transparent 60%);box-shadow:8px 10px 0 var(--ink);">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--clay);">Interactive Operations Demo</span>
+        <span class="pill" style="margin:0;"><i></i>Full Workflow Simulation</span>
+      </div>
+      <h2 style="font-size:22px;margin-bottom:8px;font-weight:800;">Experience Royal Spice Bistro in Real-Time</h2>
+      <p style="font-size:14px;color:var(--ink);opacity:0.85;margin-bottom:20px;line-height:1.5;">
+        Scan Table 1 QR on customer smartphone mockup, watch orders fly directly to the Chef Kitchen Display (KDS), and dispatch delivery on the Waiter Floor Map with natural Hindi voice announcements. Strictly in-memory &amp; read-only (zero database writes).
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <a class="btn btn-clay" href="/demo/restaurant" style="font-size:15px;padding:12px 24px;text-decoration:none;">
+          <span>🚀 Launch Interactive Live Demo →</span>
+        </a>
+        <a class="btn btn-paper" href="/demo/restaurant" style="font-size:15px;padding:12px 20px;text-decoration:none;">
+          <span>Open Fullscreen Demo ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY CAPABILITIES SECTION -->
+  <section style="margin-top:50px;display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;">
+    <div style="padding:24px;border-radius:20px;border:1px solid rgba(0,0,0,0.12);background:var(--cream);box-shadow:4px 5px 0 var(--ink);">
+      <h3 style="font-size:18px;margin-bottom:8px;font-weight:800;">📱 Customer QR Ordering</h3>
+      <p style="font-size:13px;line-height:1.6;opacity:0.85;">
+        High-detail camera scanner with optical telemetry. Browse full category dishes with vegetarian/non-vegetarian dietary tags, customizations, add-ons, and instant simulated UPI payments.
+      </p>
+    </div>
+
+    <div style="padding:24px;border-radius:20px;border:1px solid rgba(0,0,0,0.12);background:var(--cream);box-shadow:4px 5px 0 var(--ink);">
+      <h3 style="font-size:18px;margin-bottom:8px;font-weight:800;">👨‍🍳 Kitchen Display (KDS)</h3>
+      <p style="font-size:13px;line-height:1.6;opacity:0.85;">
+        Paper bill tickets clamped with 3D SVG binder clips. Elapsed preparation timers, one-click start cooking transitions, order voiding, and pure Hindi voice announcements for newly placed orders.
+      </p>
+    </div>
+
+    <div style="padding:24px;border-radius:20px;border:1px solid rgba(0,0,0,0.12);background:var(--cream);box-shadow:4px 5px 0 var(--ink);">
+      <h3 style="font-size:18px;margin-bottom:8px;font-weight:800;">🛎️ Waiter Floor &amp; POS</h3>
+      <p style="font-size:13px;line-height:1.6;opacity:0.85;">
+        Animated top-down dining floor map with 10 tables, swaying guest avatars, steaming food plates, running bill slips, manual POS order entry, and thermal receipt generation.
+      </p>
+    </div>
   </section>
 </main>
 <footer class="foot"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy"><span>vibecoding.in · built by a student at PICT · 2026</span><a href="/#top">Back to home ↑</a></footer>

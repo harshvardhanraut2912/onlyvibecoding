@@ -6,8 +6,8 @@ import { demoApi } from '../services/api.js';
 const CODE_KEY = 'demo_coupon_code';
 const EXP_KEY = 'demo_coupon_expires_at';
 
-// Routes that never need a demo coupon (platform owner console)
-const BYPASS_PREFIXES = ['/d/devadmin'];
+// Routes that never need a demo coupon (platform owner console, interactive demo)
+const BYPASS_PREFIXES = ['/d/devadmin', '/demo'];
 
 function readStoredCode(): string {
   return sessionStorage.getItem(CODE_KEY) || localStorage.getItem(CODE_KEY) || '';

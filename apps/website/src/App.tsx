@@ -99,8 +99,29 @@ const PlatformLanding: React.FC = () => {
         </div>
 
         <div className="space-y-4">
+          {/* Featured Live Demo Banner */}
+          <div className="p-4 bg-gradient-to-r from-rose-600/20 via-slate-900 to-amber-500/20 border border-rose-500/30 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-left shadow-lg">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-400">Interactive Demo Experience</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">
+                  Zero DB Writes
+                </span>
+              </div>
+              <p className="text-xs text-slate-300 mt-1">
+                Explore the complete interactive restaurant workflow: Customer Table 1 QR ➔ Kitchen KDS ➔ Waiter Floor.
+              </p>
+            </div>
+            <Link
+              to="/demo/restaurant"
+              className="py-2.5 px-5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-rose-600/30 transition-all shrink-0"
+            >
+              Launch Interactive Demo →
+            </Link>
+          </div>
+
           <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-400 text-xs font-semibold inline-block">
-            ✓ Connected to Restaurant Node: <span className="font-mono text-white">{restaurant?.name}</span> ({restaurant?.slug})
+            ✓ Connected to Restaurant Node: <span className="font-mono text-white">{restaurant?.name || 'Live Cluster'}</span> {restaurant?.slug ? `(${restaurant.slug})` : ''}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">

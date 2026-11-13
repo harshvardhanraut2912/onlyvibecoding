@@ -56,7 +56,7 @@ export function useVoiceAnnouncer(storageKey: string) {
           if (!enabledRef.current) break;
           failures.current = 0;
           await new Promise<void>((resolve) => {
-            const el = new Audio(`data:${mime || 'audio/wav'};base64,${audio}`);
+            const el = new Audio(`data:${mime || 'audio/mpeg'};base64,${audio}`);
             audioEl.current = el;
             el.onended = () => resolve();
             el.onerror = () => resolve();

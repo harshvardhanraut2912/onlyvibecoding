@@ -20270,14 +20270,14 @@ var require_etag = __commonJS({
   "node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
-    var crypto10 = __require("crypto");
+    var crypto9 = __require("crypto");
     var Stats = __require("fs").Stats;
     var toString = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash = crypto10.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash = crypto9.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash + '"';
     }
@@ -23186,11 +23186,11 @@ var require_request = __commonJS({
 // node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
   "node_modules/cookie-signature/index.js"(exports) {
-    var crypto10 = __require("crypto");
+    var crypto9 = __require("crypto");
     exports.sign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto10.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto9.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports.unsign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Signed cookie string must be provided.");
@@ -23199,7 +23199,7 @@ var require_cookie_signature = __commonJS({
       return sha1(mac) == sha1(val) ? str : false;
     };
     function sha1(str) {
-      return crypto10.createHash("sha1").update(str).digest("hex");
+      return crypto9.createHash("sha1").update(str).digest("hex");
     }
   }
 });
@@ -24519,7 +24519,7 @@ var require_main = __commonJS({
     var fs3 = __require("fs");
     var path4 = __require("path");
     var os = __require("os");
-    var crypto10 = __require("crypto");
+    var crypto9 = __require("crypto");
     var packageJson = require_package();
     var version3 = packageJson.version;
     var LINE = /(?:^|^)\s*(?:export\s+)?([\w.-]+)(?:\s*=\s*?|:\s+?)(\s*'(?:\\'|[^'])*'|\s*"(?:\\"|[^"])*"|\s*`(?:\\`|[^`])*`|[^#\r\n]+)?\s*(?:#.*)?(?:$|$)/mg;
@@ -24738,7 +24738,7 @@ var require_main = __commonJS({
       const authTag = ciphertext.subarray(-16);
       ciphertext = ciphertext.subarray(12, -16);
       try {
-        const aesgcm = crypto10.createDecipheriv("aes-256-gcm", key, nonce);
+        const aesgcm = crypto9.createDecipheriv("aes-256-gcm", key, nonce);
         aesgcm.setAuthTag(authTag);
         return `${aesgcm.update(ciphertext)}${aesgcm.final()}`;
       } catch (error) {
@@ -26136,7 +26136,7 @@ var require_cert_signatures = __commonJS({
 var require_sasl = __commonJS({
   "node_modules/pg/lib/crypto/sasl.js"(exports, module) {
     "use strict";
-    var crypto10 = require_utils4();
+    var crypto9 = require_utils4();
     var { signatureAlgorithmHashFromCertificate } = require_cert_signatures();
     function saslprep(password) {
       const nonAsciiSpace = /[\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000]/g;
@@ -26154,7 +26154,7 @@ var require_sasl = __commonJS({
       if (mechanism === "SCRAM-SHA-256-PLUS" && typeof stream.getPeerCertificate !== "function") {
         throw new Error("SASL: Mechanism SCRAM-SHA-256-PLUS requires a certificate");
       }
-      const clientNonce = crypto10.randomBytes(18).toString("base64");
+      const clientNonce = crypto9.randomBytes(18).toString("base64");
       const gs2Header = mechanism === "SCRAM-SHA-256-PLUS" ? "p=tls-server-end-point" : stream ? "y" : "n";
       return {
         mechanism,
@@ -26196,20 +26196,20 @@ var require_sasl = __commonJS({
         const peerCert = stream.getPeerCertificate().raw;
         let hashName = signatureAlgorithmHashFromCertificate(peerCert);
         if (hashName === "MD5" || hashName === "SHA-1") hashName = "SHA-256";
-        const certHash = await crypto10.hashByName(hashName, peerCert);
+        const certHash = await crypto9.hashByName(hashName, peerCert);
         const bindingData = Buffer.concat([Buffer.from("p=tls-server-end-point,,"), Buffer.from(certHash)]);
         channelBinding = bindingData.toString("base64");
       }
       const clientFinalMessageWithoutProof = "c=" + channelBinding + ",r=" + sv.nonce;
       const authMessage = clientFirstMessageBare + "," + serverFirstMessage + "," + clientFinalMessageWithoutProof;
       const saltBytes = Buffer.from(sv.salt, "base64");
-      const saltedPassword = await crypto10.deriveKey(saslprep(password), saltBytes, sv.iteration);
-      const clientKey = await crypto10.hmacSha256(saltedPassword, "Client Key");
-      const storedKey = await crypto10.sha256(clientKey);
-      const clientSignature = await crypto10.hmacSha256(storedKey, authMessage);
+      const saltedPassword = await crypto9.deriveKey(saslprep(password), saltBytes, sv.iteration);
+      const clientKey = await crypto9.hmacSha256(saltedPassword, "Client Key");
+      const storedKey = await crypto9.sha256(clientKey);
+      const clientSignature = await crypto9.hmacSha256(storedKey, authMessage);
       const clientProof = xorBuffers(Buffer.from(clientKey), Buffer.from(clientSignature)).toString("base64");
-      const serverKey = await crypto10.hmacSha256(saltedPassword, "Server Key");
-      const serverSignatureBytes = await crypto10.hmacSha256(serverKey, authMessage);
+      const serverKey = await crypto9.hmacSha256(saltedPassword, "Server Key");
+      const serverSignatureBytes = await crypto9.hmacSha256(serverKey, authMessage);
       session.message = "SASLResponse";
       session.serverSignature = Buffer.from(serverSignatureBytes).toString("base64");
       session.response = clientFinalMessageWithoutProof + ",p=" + clientProof;
@@ -28448,7 +28448,7 @@ var require_client = __commonJS({
     var Query2 = require_query2();
     var defaults2 = require_defaults();
     var Connection2 = require_connection();
-    var crypto10 = require_utils4();
+    var crypto9 = require_utils4();
     var activeQueryDeprecationNotice = nodeUtils.deprecate(
       () => {
       },
@@ -28703,7 +28703,7 @@ var require_client = __commonJS({
       _handleAuthMD5Password(msg) {
         this._getPassword(async () => {
           try {
-            const hashedPassword = await crypto10.postgresMd5PasswordHash(this.user, this.password, msg.salt);
+            const hashedPassword = await crypto9.postgresMd5PasswordHash(this.user, this.password, msg.salt);
             this.connection.password(hashedPassword);
           } catch (e) {
             this.emit("error", e);
@@ -49067,14 +49067,14 @@ var require_buffer_equal_constant_time = __commonJS({
 var require_jwa = __commonJS({
   "node_modules/jwa/index.js"(exports, module) {
     var Buffer2 = require_safe_buffer().Buffer;
-    var crypto10 = __require("crypto");
+    var crypto9 = __require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util2 = __require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
     var MSG_INVALID_SIGNER_KEY = "key must be a string, a buffer or an object";
-    var supportsKeyObjects = typeof crypto10.createPublicKey === "function";
+    var supportsKeyObjects = typeof crypto9.createPublicKey === "function";
     if (supportsKeyObjects) {
       MSG_INVALID_VERIFIER_KEY += " or a KeyObject";
       MSG_INVALID_SECRET += "or a KeyObject";
@@ -49164,17 +49164,17 @@ var require_jwa = __commonJS({
       return function sign(thing, secret) {
         checkIsSecretKey(secret);
         thing = normalizeInput(thing);
-        var hmac = crypto10.createHmac("sha" + bits, secret);
+        var hmac = crypto9.createHmac("sha" + bits, secret);
         var sig = (hmac.update(thing), hmac.digest("base64"));
         return fromBase64(sig);
       };
     }
     var bufferEqual;
-    var timingSafeEqual = "timingSafeEqual" in crypto10 ? function timingSafeEqual2(a, b) {
+    var timingSafeEqual = "timingSafeEqual" in crypto9 ? function timingSafeEqual2(a, b) {
       if (a.byteLength !== b.byteLength) {
         return false;
       }
-      return crypto10.timingSafeEqual(a, b);
+      return crypto9.timingSafeEqual(a, b);
     } : function timingSafeEqual2(a, b) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
@@ -49191,7 +49191,7 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto10.createSign("RSA-SHA" + bits);
+        var signer = crypto9.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign(privateKey, "base64"));
         return fromBase64(sig);
       };
@@ -49201,7 +49201,7 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto10.createVerify("RSA-SHA" + bits);
+        var verifier = crypto9.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify(publicKey, signature, "base64");
       };
@@ -49210,11 +49210,11 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto10.createSign("RSA-SHA" + bits);
+        var signer = crypto9.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign({
           key: privateKey,
-          padding: crypto10.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto10.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto9.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto9.constants.RSA_PSS_SALTLEN_DIGEST
         }, "base64"));
         return fromBase64(sig);
       };
@@ -49224,12 +49224,12 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto10.createVerify("RSA-SHA" + bits);
+        var verifier = crypto9.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify({
           key: publicKey,
-          padding: crypto10.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto10.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto9.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto9.constants.RSA_PSS_SALTLEN_DIGEST
         }, signature, "base64");
       };
     }
@@ -74988,7 +74988,6 @@ staffRouter.patch("/:id/status", resolveTenant, requireStaff(["manager"]), async
 
 // apps/api/src/modules/tts/tts.routes.ts
 var import_express12 = __toESM(require_express2());
-import crypto9 from "crypto";
 
 // node_modules/sarvamai/dist/esm/core/json.mjs
 var toJson = (value, replacer, space) => {
@@ -85154,179 +85153,44 @@ var SarvamAIClient = class {
 
 // apps/api/src/modules/tts/tts.routes.ts
 var ttsRouter = (0, import_express12.Router)();
-var SARVAM_TTS_URL = "https://api.sarvam.ai/text-to-speech";
 var MAX_CHARS = 500;
-var BUCKET = "tts-audio";
-var VOICE = { language: "hi-IN", pace: 1, sampleRate: 24e3, codec: "mp3" };
-var voiceFingerprint = () => [env.SARVAM_TTS_MODEL, env.SARVAM_TTS_SPEAKER, VOICE.language, VOICE.pace, VOICE.sampleRate, VOICE.codec].join("|");
+var VOICE = {
+  language: "hi-IN",
+  speaker: "aditya_hi_conversational",
+  model: "bulbul:v4-flash",
+  pace: 1,
+  sampleRate: 24e3
+};
 var sarvamClient = null;
 function getSarvamClient() {
   if (!env.SARVAM_API_KEY) return null;
   if (!sarvamClient) {
-    sarvamClient = new SarvamAIClient({
-      apiSubscriptionKey: env.SARVAM_API_KEY
-    });
+    sarvamClient = new SarvamAIClient({ apiSubscriptionKey: env.SARVAM_API_KEY });
   }
   return sarvamClient;
 }
 async function generateSpeechAudio(text) {
   const client = getSarvamClient();
-  if (client) {
-    try {
-      const response = await client.textToSpeech.convertStream({
-        text,
-        target_language_code: VOICE.language,
-        speaker: env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational",
-        model: env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
-        pace: VOICE.pace,
-        speech_sample_rate: VOICE.sampleRate
-      });
-      const ab = await response.arrayBuffer();
-      const b64 = Buffer.from(ab).toString("base64");
-      if (b64) return b64;
-    } catch (sdkErr) {
-      console.warn("Sarvam SDK convertStream error, falling back to direct API:", sdkErr?.message || sdkErr);
-    }
-  }
-  const upstream = await fetch(SARVAM_TTS_URL, {
-    method: "POST",
-    headers: {
-      "api-subscription-key": env.SARVAM_API_KEY,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      inputs: [text],
-      target_language_code: VOICE.language,
-      model: env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
-      speaker: env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational",
-      pace: VOICE.pace,
-      speech_sample_rate: VOICE.sampleRate,
-      enable_preprocessing: true
-    }),
-    signal: AbortSignal.timeout(15e3)
+  if (!client) throw Object.assign(new Error("SARVAM_API_KEY missing."), { code: "TTS_NOT_CONFIGURED" });
+  const response = await client.textToSpeech.convertStream({
+    text,
+    target_language_code: VOICE.language,
+    speaker: VOICE.speaker,
+    model: VOICE.model,
+    pace: VOICE.pace,
+    speech_sample_rate: VOICE.sampleRate
   });
-  if (!upstream.ok) {
-    const detail = await upstream.text().catch(() => "");
-    console.error(`Sarvam TTS error ${upstream.status}:`, detail.slice(0, 300));
-    throw Object.assign(new Error(`Speech service returned ${upstream.status}.`), { code: "TTS_UPSTREAM_ERROR" });
-  }
-  const data = await upstream.json();
-  const audio = Array.isArray(data?.audios) ? data.audios[0] : void 0;
-  if (!audio) throw Object.assign(new Error("Speech service returned no audio."), { code: "TTS_EMPTY_AUDIO" });
-  return audio;
+  const ab = await response.arrayBuffer();
+  const b64 = Buffer.from(ab).toString("base64");
+  if (!b64) throw Object.assign(new Error("Speech service returned no audio."), { code: "TTS_EMPTY_AUDIO" });
+  return b64;
 }
 var normalize = (text) => text.replace(/\s+/g, " ").trim().slice(0, MAX_CHARS);
-var makeKey = (restaurantId, text) => crypto9.createHash("sha256").update(`${restaurantId}
-${voiceFingerprint()}
-${text}`).digest("hex");
-var MEM_LIMIT = 100;
-var mem = /* @__PURE__ */ new Map();
-var remember = (key, audio) => {
-  if (mem.size >= MEM_LIMIT) mem.delete(mem.keys().next().value);
-  mem.set(key, audio);
-};
-var inflight = /* @__PURE__ */ new Map();
-function bumpHit(key) {
-  query("UPDATE tts_audio_cache SET hit_count = hit_count + 1, last_used_at = now() WHERE cache_key = $1", [key]).catch(
-    () => {
-    }
-  );
-}
-async function loadFromDb(key) {
-  try {
-    const { rows } = await query(
-      "SELECT storage_path FROM tts_audio_cache WHERE cache_key = $1",
-      [key]
-    );
-    if (!rows[0]) return null;
-    const { data, error } = await supabase.storage.from(BUCKET).download(rows[0].storage_path);
-    if (error || !data) {
-      console.warn("TTS cache row found but audio file missing, will re-record:", error?.message);
-      return null;
-    }
-    const audio = Buffer.from(await data.arrayBuffer()).toString("base64");
-    bumpHit(key);
-    return audio;
-  } catch (err) {
-    console.error("TTS cache lookup failed:", err?.message || err);
-    return null;
-  }
-}
-async function generateAndStore(restaurantId, key, text) {
-  const audio = await generateSpeechAudio(text);
-  try {
-    const buffer = Buffer.from(audio, "base64");
-    const storagePath = `${restaurantId}/${key}.mp3`;
-    const { error: upErr } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType: "audio/mpeg", upsert: true });
-    if (upErr) throw upErr;
-    await query(
-      `INSERT INTO tts_audio_cache (restaurant_id, cache_key, statement_text, voice_fingerprint, storage_path, mime_type, size_bytes)
-       VALUES ($1, $2, $3, $4, $5, 'audio/mpeg', $6)
-       ON CONFLICT (cache_key) DO UPDATE
-         SET storage_path = EXCLUDED.storage_path, size_bytes = EXCLUDED.size_bytes, api_calls = tts_audio_cache.api_calls + 1`,
-      [restaurantId, key, text, voiceFingerprint(), storagePath, buffer.length]
-    );
-  } catch (err) {
-    console.error("Could not save announcement audio to cache:", err?.message || err);
-  }
-  return audio;
-}
-var demoTtsMem = /* @__PURE__ */ new Map();
-ttsRouter.post("/demo-speak", async (req, res) => {
+async function speak(req, res) {
   const raw = typeof req.body?.text === "string" ? req.body.text : "";
   const text = normalize(raw);
   if (!text) {
     res.status(400).json({ error: "VALIDATION_ERROR", message: "text is required." });
-    return;
-  }
-  const key = crypto9.createHash("sha256").update(`demo-workflow
-${voiceFingerprint()}
-${text}`).digest("hex");
-  const cached = demoTtsMem.get(key);
-  if (cached) {
-    res.json({ audio: cached, mime: "audio/mpeg" });
-    return;
-  }
-  if (!env.SARVAM_API_KEY) {
-    res.status(503).json({ error: "TTS_NOT_CONFIGURED", message: "Voice announcements are not configured." });
-    return;
-  }
-  try {
-    let job = inflight.get(key);
-    if (!job) {
-      job = generateSpeechAudio(text).finally(() => inflight.delete(key));
-      inflight.set(key, job);
-    }
-    const audio = await job;
-    if (demoTtsMem.size >= 50) demoTtsMem.delete(demoTtsMem.keys().next().value);
-    demoTtsMem.set(key, audio);
-    res.json({ audio, mime: "audio/mpeg" });
-  } catch (err) {
-    res.status(502).json({ error: "TTS_FAILED", message: "Speech generation unavailable." });
-  }
-});
-ttsRouter.get("/status", resolveTenant, requireStaff(["kitchen", "waiter", "manager"]), (_req, res) => {
-  res.json({ configured: Boolean(env.SARVAM_API_KEY) });
-});
-ttsRouter.post("/speak", resolveTenant, requireStaff(["kitchen", "waiter", "manager"]), async (req, res) => {
-  const raw = typeof req.body?.text === "string" ? req.body.text : "";
-  const text = normalize(raw);
-  if (!text) {
-    res.status(400).json({ error: "VALIDATION_ERROR", message: "text is required." });
-    return;
-  }
-  const restaurantId = req.restaurant.id;
-  const key = makeKey(restaurantId, text);
-  const inMem = mem.get(key);
-  if (inMem) {
-    bumpHit(key);
-    res.json({ audio: inMem, mime: "audio/wav" });
-    return;
-  }
-  const stored = await loadFromDb(key);
-  if (stored) {
-    remember(key, stored);
-    res.json({ audio: stored, mime: "audio/wav" });
     return;
   }
   if (!env.SARVAM_API_KEY) {
@@ -85334,23 +85198,23 @@ ttsRouter.post("/speak", resolveTenant, requireStaff(["kitchen", "waiter", "mana
     return;
   }
   try {
-    let job = inflight.get(key);
-    if (!job) {
-      job = generateAndStore(restaurantId, key, text).finally(() => inflight.delete(key));
-      inflight.set(key, job);
-    }
-    const audio = await job;
-    remember(key, audio);
-    res.json({ audio, mime: "audio/wav" });
+    const audio = await generateSpeechAudio(text);
+    res.setHeader("Cache-Control", "no-store");
+    res.json({ audio, mime: "audio/mpeg" });
   } catch (err) {
     console.error("TTS request failed:", err?.message || err);
-    if (err?.code === "TTS_UPSTREAM_ERROR" || err?.code === "TTS_EMPTY_AUDIO") {
+    if (err?.code === "TTS_EMPTY_AUDIO") {
       res.status(502).json({ error: err.code, message: err.message });
     } else {
       res.status(502).json({ error: "TTS_FAILED", message: "Could not reach the speech service." });
     }
   }
+}
+ttsRouter.post("/demo-speak", speak);
+ttsRouter.get("/status", resolveTenant, requireStaff(["kitchen", "waiter", "manager"]), (_req, res) => {
+  res.json({ configured: Boolean(env.SARVAM_API_KEY) });
 });
+ttsRouter.post("/speak", resolveTenant, requireStaff(["kitchen", "waiter", "manager"]), speak);
 ttsRouter.get("/stats", resolveTenant, requireStaff(["manager"]), async (req, res) => {
   try {
     const restaurantId = req.restaurant.id;

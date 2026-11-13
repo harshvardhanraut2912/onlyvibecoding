@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import confetti from 'canvas-confetti';
 import { 
   Search, 
   ShoppingBag, 
@@ -8,7 +9,14 @@ import {
   Trash2, 
   ArrowLeft, 
   CheckCircle2, 
+  CheckCircle,
   UtensilsCrossed, 
+  Utensils,
+  ChefHat,
+  RefreshCw,
+  DollarSign,
+  ChevronDown,
+  ChevronUp,
   Flame, 
   Bell, 
   RotateCcw, 
@@ -25,6 +33,8 @@ import {
 import { useDemo } from './DemoContext.js';
 import { DemoQrScanner } from './DemoQrScanner.js';
 import { DemoItemModal } from './DemoItemModal.js';
+import { WaterBottleIcon } from '../../components/WaterBottleIcon.js';
+import { ReceiptModal } from '../../components/ReceiptModal.js';
 import { MenuItem } from '../../types/index.js';
 
 /* Horizontal swipe row for one category - EXACT code from Menu.tsx */
@@ -192,6 +202,7 @@ export const DemoCustomerView: React.FC = () => {
     setWorkflowStage,
     confirmDemoPayment,
     requestService,
+    settleTableBill,
     restartDemo
   } = useDemo();
 
@@ -209,6 +220,15 @@ export const DemoCustomerView: React.FC = () => {
   const [serviceNotice, setServiceNotice] = useState<string | null>(null);
   const [isCallingStaffModal, setIsCallingStaffModal] = useState(false);
 
+  // Order Tracking states matching Royal_Spice_Bistro_3 (1).html
+  const [isOrderExpanded, setIsOrderExpanded] = useState(true);
+  const [isCallingWater, setIsCallingWater] = useState(false);
+  const [isPayingOnline, setIsPayingOnline] = useState(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [isReceiptOpen, setIsReceiptOpen] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [waiterCallSuccess, setWaiterCallSuccess] = useState<string | null>(null);
+
   useEffect(() => {
     if (categories.length > 0 && !activeCategoryId) {
       setActiveCategoryId(categories[0].id);
@@ -218,11 +238,33 @@ export const DemoCustomerView: React.FC = () => {
   const handleRequestService = (type: 'water' | 'waiter' | 'bill') => {
     requestService(type);
     setIsCallingStaffModal(false);
+    setIsCallingWater(false);
     const msg = 
-      type === 'water' ? 'Water bottle request sent to staff!' :
-      type === 'bill' ? 'Final bill requested from staff!' : 'Floor waiter called to Table 1!';
+      type === 'water' ? 'Floor captain called for Table 1! Water bottle requested.' :
+      type === 'bill' ? 'Final bill requested for Table 1! Floor captain is on the way.' : 'Floor captain called for Table 1! Someone is on the way.';
+    setWaiterCallSuccess(msg);
     setServiceNotice(msg);
-    setTimeout(() => setServiceNotice(null), 3500);
+    setTimeout(() => {
+      setWaiterCallSuccess(null);
+      setServiceNotice(null);
+    }, 6000);
+  };
+
+  const handleRefresh = () => {
+    setIsRefreshing(true);
+    setTimeout(() => setIsRefreshing(false), 500);
+  };
+
+  const handleSimulatePayOnline = () => {
+    setIsProcessingPayment(true);
+    setTimeout(() => {
+      setIsProcessingPayment(false);
+      setIsPayingOnline(false);
+      settleTableBill('1', 'Demo UPI');
+      try {
+        confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+      } catch {}
+    }, 900);
   };
 
   const handlePayNow = () => {
@@ -471,239 +513,512 @@ export const DemoCustomerView: React.FC = () => {
     );
   }
 
-  // 4. Stage: Order Flying / Kitchen Cooking / Waiter Serving (Live Order Tracking matching OrderTracking.tsx)
+  // 4. Stage: Order Placed / Flying / Kitchen Cooking / Waiter Serving / Completed
+  // (EXACT layout and animations matching Royal_Spice_Bistro_3 (1).html & CustomerOrderTracking.tsx)
   if (
     workflowStage === 'order_flying' ||
     workflowStage === 'kitchen_cooking' ||
-    workflowStage === 'waiter_serving'
+    workflowStage === 'waiter_serving' ||
+    workflowStage === 'order_completed'
   ) {
-    const isPreparing = workflowStage === 'kitchen_cooking';
-    const isReadyOrServing = workflowStage === 'waiter_serving';
+    const isPaidInFull = Boolean(
+      demoOrder?.paidAt ||
+      demoOrder?.status === 'completed' ||
+      demoOrder?.paymentMethod === 'Demo UPI' ||
+      demoOrder?.paymentMethod === 'Paid in Full' ||
+      demoOrder?.paymentMethod?.includes('Paid')
+    );
+
+    const steps = [
+      { key: 'placed', label: 'Order Placed', desc: 'Received by kitchen' },
+      { key: 'accepted', label: 'Order Accepted', desc: 'Queued for preparation' },
+      { key: 'preparing', label: 'Preparing Food', desc: 'Cooking fresh right now' },
+      { key: 'ready', label: 'Ready to Serve', desc: 'Food plated hot & ready' },
+      { key: 'served', label: 'Served', desc: 'Delivered to your table. Enjoy!' }
+    ];
+
+    const getStepStatus = (stepIndex: number) => {
+      let activeIndex = 1; // accepted
+      if (workflowStage === 'order_flying') activeIndex = 1;
+      else if (workflowStage === 'kitchen_cooking') activeIndex = 2;
+      else if (workflowStage === 'waiter_serving') activeIndex = 3;
+      else if (workflowStage === 'order_completed') activeIndex = 4;
+
+      const isComplete = workflowStage === 'order_completed';
+      const isDone = isComplete ? true : stepIndex < activeIndex;
+      const isCurrent = !isComplete && stepIndex === activeIndex;
+
+      return { isDone, isCurrent };
+    };
+
+    const renderStatusBadge = () => {
+      if (workflowStage === 'order_completed' || isPaidInFull) {
+        return (
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+            Completed
+          </span>
+        );
+      }
+      if (workflowStage === 'waiter_serving') {
+        return (
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-white shadow-sm flex items-center gap-1.5">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+            </span>
+            Ready to Serve
+          </span>
+        );
+      }
+      if (workflowStage === 'kitchen_cooking') {
+        return (
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+            <ChefHat className="w-3 h-3 text-amber-700 animate-bounce" />
+            Cooking Fresh
+          </span>
+        );
+      }
+      return (
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
+          Order Accepted
+        </span>
+      );
+    };
+
+    const totalBillPaise = demoOrder?.grandTotalPaise || 50500;
+    const subtotal = demoOrder?.subtotalPaise || 47000;
+    const orderItems = demoOrder?.items || [];
+    const itemsSummary = orderItems.length > 0
+      ? orderItems.map((it) => `${it.quantity}x ${it.menuItem.name}`).join(', ')
+      : '1x Kadai Paneer';
+
+    const receiptData = demoOrder ? {
+      orderNumber: demoOrder.orderNumber,
+      roundNumber: demoOrder.roundNumber || 1,
+      tableNumber: '1',
+      orderType: 'dine_in' as const,
+      createdAt: demoOrder.createdAt,
+      items: demoOrder.items.map((it) => ({
+        name: it.menuItem.name,
+        name_snapshot: it.menuItem.name,
+        quantity: it.quantity,
+        total_price_paise: it.totalPricePaise,
+        unit_price_paise: it.unitPricePaise,
+        variant_name_snapshot: it.selectedVariant?.name
+      })),
+      subtotal_paise: demoOrder.subtotalPaise,
+      tax_paise: demoOrder.taxPaise,
+      grand_total_paise: demoOrder.grandTotalPaise,
+      paymentMethod: isPaidInFull ? (demoOrder.paymentMethod || 'Paid in Full') : 'Unpaid (Running Bill)',
+      invoiceNumber: `INV-${demoOrder.orderNumber}`
+    } : null;
 
     return (
-      <div className="w-full h-full bg-slate-950 text-white flex flex-col justify-between p-4 relative overflow-hidden">
-        {/* Header */}
-        <div className="text-center pt-1 shrink-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Live Table Status
+      <div className="w-full h-full bg-slate-50 text-slate-900 overflow-y-auto relative font-sans select-none pb-20">
+        {/* Top Water Bottle Peek (Fixed/Absolute to Phone Screen) */}
+        <button
+          type="button"
+          onClick={() => setIsCallingWater(true)}
+          aria-label="Order a water bottle"
+          className="absolute top-[3.8rem] right-0 z-40 w-[5.5rem] h-28 flex items-center justify-start water-peek cursor-pointer"
+        >
+          <span className="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-sky-400/25 blur-xl pointer-events-none" />
+          <span className="relative block w-[4.25rem] h-24 -rotate-[62deg] origin-center drop-shadow-[0_6px_8px_rgba(14,116,144,0.35)]">
+            <WaterBottleIcon className="w-full h-full" capColor="#e11d48" />
           </span>
-          <h2 className="text-sm font-black text-white mt-1">
-            Royal Spice Bistro • Table 1
-          </h2>
-          <p className="text-[11px] font-mono text-slate-400">
-            Order #{demoOrder?.orderNumber || 'DEMO-101'}
-          </p>
-        </div>
+        </button>
 
-        {/* Status Animation Card */}
-        <div className="my-auto py-3 space-y-3 flex-1 flex flex-col justify-center">
-          <div className="p-4 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl relative overflow-hidden text-center">
-            {/* Animated Icon */}
-            <div className="w-14 h-14 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-2 shadow-lg">
-              {isReadyOrServing ? (
-                <Bell className="w-7 h-7 text-amber-400 animate-bounce" />
-              ) : (
-                <Flame className="w-7 h-7 text-rose-500 animate-pulse" />
-              )}
-            </div>
-
-            <h3 className="text-sm font-black text-white">
-              {isReadyOrServing
-                ? 'Your Food is Ready!'
-                : isPreparing
-                ? 'Chef is Preparing Your Dishes'
-                : 'Order Sent to Kitchen'}
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5 max-w-xs mx-auto">
-              {isReadyOrServing
-                ? 'Floor staff is bringing hot dishes to Table 1 now.'
-                : 'Watch the Kitchen KDS panel on the right start cooking!'}
-            </p>
-
-            {/* Step Progress Line */}
-            <div className="mt-4 pt-3 border-t border-slate-800 grid grid-cols-4 gap-1 text-center">
-              <div className="flex flex-col items-center">
-                <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
-                  ✓
-                </div>
-                <span className="text-[9px] font-bold text-emerald-400 mt-1">Placed</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] font-bold animate-pulse">
-                  🍳
-                </div>
-                <span className="text-[9px] font-bold text-rose-400 mt-1">Kitchen</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                    isReadyOrServing ? 'bg-amber-500 text-white animate-bounce' : 'bg-slate-800 text-slate-500'
-                  }`}
-                >
-                  🔔
-                </div>
-                <span
-                  className={`text-[9px] font-bold mt-1 ${
-                    isReadyOrServing ? 'text-amber-400' : 'text-slate-500'
-                  }`}
-                >
-                  Ready
-                </span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-6 h-6 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center text-[10px] font-bold">
-                  🍽️
-                </div>
-                <span className="text-[9px] font-bold text-slate-500 mt-1">Served</span>
+        {/* Header matching Royal_Spice_Bistro_3 (1).html */}
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+          <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+            <button
+              onClick={() => setWorkflowStage('menu_browsing')}
+              className="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 text-xs font-semibold"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Menu
+            </button>
+            <div className="text-center">
+              <h1 className="font-bold text-sm">Order Tracking</h1>
+              <div className="text-[10px] text-slate-400 font-mono">
+                Table 1 • #{demoOrder?.orderNumber || 'DEMO-101'}
               </div>
             </div>
-          </div>
-
-          {/* Quick Staff Calls inside customer phone */}
-          <div className="grid grid-cols-3 gap-2">
             <button
-              onClick={() => handleRequestService('water')}
-              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-slate-300 hover:text-sky-400 text-center transition-all group"
+              onClick={handleRefresh}
+              aria-label="Refresh Status"
+              className="text-slate-500 hover:text-slate-900 p-2"
             >
-              <Droplets className="w-4 h-4 text-sky-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <span className="text-[11px] font-bold block">Water</span>
-              <p className="text-[9px] text-slate-500">Bottle</p>
-            </button>
-
-            <button
-              onClick={() => handleRequestService('waiter')}
-              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 text-slate-300 hover:text-rose-400 text-center transition-all group"
-            >
-              <Bell className="w-4 h-4 text-rose-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <span className="text-[11px] font-bold block">Call Waiter</span>
-              <p className="text-[9px] text-slate-500">Service</p>
-            </button>
-
-            <button
-              onClick={() => handleRequestService('bill')}
-              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-400 text-center transition-all group"
-            >
-              <Receipt className="w-4 h-4 text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <span className="text-[11px] font-bold block">Get Bill</span>
-              <p className="text-[9px] text-slate-500">Settle</p>
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-rose-600' : ''}`} />
             </button>
           </div>
+        </header>
 
-          {serviceNotice && (
-            <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs text-center font-bold animate-fade-in">
-              {serviceNotice}
+        {/* Main Content Area */}
+        <main className="max-w-md mx-auto px-4 py-6 space-y-5">
+          {/* Waiter Call Toast Notification */}
+          {waiterCallSuccess && (
+            <div className="p-4 rounded-2xl bg-amber-500/10 border-2 border-amber-500 text-amber-900 text-xs font-bold flex items-center gap-2.5 animate-bounce">
+              <Bell className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>{waiterCallSuccess}</span>
             </div>
           )}
-        </div>
 
-        {/* Bottom helper tip */}
-        <div className="text-center pb-1 shrink-0">
-          <p className="text-[10px] text-slate-400">
-            👉 Tap <span className="font-bold text-rose-400">Kitchen</span> tab to start cooking or <span className="font-bold text-sky-400">Waiter</span> tab to serve!
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // 5. Stage: Order Completed (Thermal Receipt & Restart Demo matching Receipt.tsx)
-  if (workflowStage === 'order_completed') {
-    return (
-      <div className="w-full h-full bg-slate-900 text-slate-900 flex flex-col justify-between p-4 overflow-y-auto">
-        <div className="text-center pt-1 mb-2 shrink-0">
-          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider">
-            ✓ Order Completed &amp; Served
-          </span>
-        </div>
-
-        {/* Thermal Receipt Paper Card */}
-        <div className="bg-[#fffdf8] p-5 rounded-2xl shadow-2xl border-2 border-slate-200 text-slate-900 font-mono text-xs max-w-sm mx-auto w-full my-auto">
-          {/* Restaurant Header */}
-          <div className="text-center pb-3 border-b border-dashed border-slate-300">
-            <h2 className="font-black text-sm tracking-tight text-slate-950 font-sans">
-              ROYAL SPICE BISTRO
-            </h2>
-            <p className="text-[10px] text-slate-500 mt-0.5">
-              Fine Dining &amp; Bar • Pune Node
-            </p>
-            <p className="text-[9px] text-slate-400">GSTIN: 27AABCS1429B1Z</p>
-          </div>
-
-          {/* Metadata */}
-          <div className="py-2 border-b border-dashed border-slate-300 text-[10px] space-y-0.5 text-slate-600">
-            <div className="flex justify-between">
-              <span>Order #: {demoOrder?.orderNumber || 'DEMO-101'}</span>
-              <span className="font-bold text-slate-900">TABLE 1</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Guest: {demoOrder?.customerName || 'Harshvardhan'}</span>
-              <span>Dine-In</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Date: {new Date().toLocaleDateString('en-IN')}</span>
-              <span>{new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
-            </div>
-          </div>
-
-          {/* Itemized list */}
-          <div className="py-2 border-b border-dashed border-slate-300 space-y-1">
-            {demoOrder?.items.map((item) => (
-              <div key={item.id} className="flex justify-between items-start text-[11px]">
-                <div className="flex-1 pr-2">
-                  <div className="font-bold text-slate-900 leading-tight">
-                    {item.quantity}x {item.menuItem.name}
-                  </div>
-                  {item.selectedVariant && (
-                    <div className="text-[9px] text-slate-500">{item.selectedVariant.name}</div>
-                  )}
+          {/* Global Payment Banner */}
+          {isPaidInFull ? (
+            <div className="p-5 rounded-3xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 shadow-sm flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">
+                  <CheckCircle className="w-6 h-6" />
                 </div>
-                <span className="font-bold text-slate-900">
-                  ₹{item.totalPricePaise / 100}
-                </span>
+                <div>
+                  <div className="font-black text-sm text-emerald-900">PAID • Bill Settled</div>
+                  <div className="text-xs text-emerald-700">All orders paid • Total ₹{(totalBillPaise / 100).toFixed(2)}</div>
+                </div>
               </div>
-            ))}
+              <button
+                onClick={() => setIsReceiptOpen(true)}
+                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-900/20 flex items-center gap-1.5 shrink-0"
+              >
+                <Receipt className="w-3.5 h-3.5" />
+                Receipt
+              </button>
+            </div>
+          ) : (
+            <div className="p-5 rounded-3xl bg-rose-50/80 border border-rose-200 text-rose-950 shadow-sm flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Unpaid Amount</span>
+                <div className="text-xl font-black text-rose-600">₹{(totalBillPaise / 100).toFixed(2)}</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
+                  Total Bill: ₹{(totalBillPaise / 100).toFixed(2)}
+                </div>
+              </div>
+              <button
+                onClick={() => setIsPayingOnline(true)}
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-900/20 flex items-center gap-1.5 shrink-0"
+              >
+                <CreditCard className="w-4 h-4" />
+                Pay Online
+              </button>
+            </div>
+          )}
+
+          {/* ORDER CARD (Accordion) */}
+          <div className="space-y-4">
+            <div className="bg-white border rounded-3xl shadow-sm overflow-hidden transition-all duration-200 border-rose-300 ring-1 ring-rose-200">
+              <button
+                type="button"
+                onClick={() => setIsOrderExpanded(!isOrderExpanded)}
+                className="w-full p-5 flex items-center justify-between text-left transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold shrink-0 ${
+                    isPaidInFull 
+                      ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' 
+                      : 'bg-rose-50 text-rose-600 border border-rose-200'
+                  }`}>
+                    <Utensils className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-extrabold text-sm text-slate-900">
+                        Order 1
+                      </span>
+                      <span className="text-xs font-mono text-slate-400">
+                        (#{demoOrder?.orderNumber || 'DEMO-101'})
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-500 truncate mt-0.5">
+                      {itemsSummary}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0 ml-3">
+                  <div className="text-right">
+                    <div className="text-xs font-black text-slate-900 font-mono">
+                      {isPaidInFull ? (
+                        <span className="text-emerald-600 font-bold">PAID</span>
+                      ) : (
+                        `₹${(subtotal / 100).toFixed(0)}`
+                      )}
+                    </div>
+                    <div className="mt-0.5">
+                      {renderStatusBadge()}
+                    </div>
+                  </div>
+                  <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    {isOrderExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </div>
+                </div>
+              </button>
+
+              {/* Expanded Stepper & Dishes */}
+              {isOrderExpanded && (
+                <div className="px-5 pb-5 pt-1 border-t border-slate-100 space-y-5 animate-in fade-in duration-200">
+                  {/* Live Progress Stepper */}
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                      Cooking &amp; Delivery Progress
+                    </div>
+                    <div className="space-y-4">
+                      {steps.map((step, idx) => {
+                        const { isDone, isCurrent } = getStepStatus(idx);
+
+                        return (
+                          <div key={step.key} className="flex items-start gap-3.5 relative">
+                            {idx < steps.length - 1 && (
+                              <div
+                                className={`absolute left-3.5 top-7 w-0.5 h-7 -ml-[1px] transition-colors ${
+                                  isDone ? 'bg-emerald-500' : 'bg-slate-200'
+                                }`}
+                              />
+                            )}
+
+                            <div
+                              className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 z-10 transition-all ${
+                                isDone
+                                  ? 'bg-emerald-500 text-white shadow-sm'
+                                  : isCurrent
+                                  ? 'bg-rose-600 text-white ring-4 ring-rose-500/20 animate-pulse'
+                                  : 'bg-slate-100 text-slate-400'
+                              }`}
+                            >
+                              {isDone ? <CheckCircle className="w-4 h-4" /> : idx + 1}
+                            </div>
+
+                            <div>
+                              <div className={`font-bold text-xs ${
+                                isCurrent ? 'text-rose-600' : isDone ? 'text-slate-900 font-bold' : 'text-slate-400'
+                              }`}>
+                                {step.label}
+                              </div>
+                              <div className="text-[10px] text-slate-500">
+                                {step.desc}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Dishes in this order */}
+                  <div className="bg-slate-50 rounded-2xl p-4 space-y-2 border border-slate-100">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 pb-1.5 border-b border-slate-200/60 flex items-center justify-between">
+                      <span>Dishes in Order 1 ({orderItems.length})</span>
+                      <span className="font-mono text-slate-700">₹{(subtotal / 100).toFixed(0)}</span>
+                    </div>
+
+                    <div className="divide-y divide-slate-200/60">
+                      {orderItems.map((item, iIdx) => (
+                        <div key={item.id || iIdx} className="py-2 first:pt-0 last:pb-0 flex items-center justify-between text-xs">
+                          <div>
+                            <div className="font-semibold text-slate-800">
+                              {item.quantity}x {item.menuItem.name}
+                            </div>
+                            {item.selectedVariant && (
+                              <div className="text-[10px] text-slate-400">
+                                {item.selectedVariant.name}
+                              </div>
+                            )}
+                          </div>
+                          <span className="font-bold text-slate-700 font-mono">
+                            ₹{(item.totalPricePaise / 100).toFixed(0)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Order Footer: Payment Status & Print Receipt */}
+                  <div className="flex items-center justify-between pt-1 text-xs">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-slate-400 font-semibold">Payment:</span>
+                      {isPaidInFull ? (
+                        <span className="font-extrabold text-emerald-600 flex items-center gap-1">
+                          <CheckCircle className="w-3.5 h-3.5" /> PAID
+                        </span>
+                      ) : (
+                        <span className="font-bold text-rose-600">Pending (₹{(totalBillPaise / 100).toFixed(0)})</span>
+                      )}
+                    </div>
+
+                    {isPaidInFull && (
+                      <button
+                        type="button"
+                        onClick={() => setIsReceiptOpen(true)}
+                        className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm flex items-center gap-1.5"
+                      >
+                        <Receipt className="w-3.5 h-3.5" />
+                        Receipt
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Totals */}
-          <div className="py-2 space-y-0.5 text-[11px]">
-            <div className="flex justify-between text-slate-600">
-              <span>Subtotal</span>
-              <span>₹{(demoOrder?.subtotalPaise || 0) / 100}</span>
-            </div>
-            <div className="flex justify-between text-slate-600">
-              <span>CGST (2.5%)</span>
-              <span>₹{((demoOrder?.taxPaise || 0) / 2) / 100}</span>
-            </div>
-            <div className="flex justify-between text-slate-600">
-              <span>SGST (2.5%)</span>
-              <span>₹{((demoOrder?.taxPaise || 0) / 2) / 100}</span>
-            </div>
-            <div className="flex justify-between font-black text-sm text-slate-950 pt-1.5 border-t border-dashed border-slate-400">
-              <span>TOTAL PAID</span>
-              <span>₹{(demoOrder?.grandTotalPaise || 0) / 100}</span>
+          {/* Action Controls matching Royal_Spice_Bistro_3 (1).html */}
+          <div className="space-y-3 pt-2">
+            {/* Button 1: Call Waiter / Request Service */}
+            <button
+              onClick={() => handleRequestService('waiter')}
+              className="w-full bg-amber-500 hover:bg-amber-600 active:scale-98 text-slate-950 font-black py-4 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+            >
+              <Bell className="w-4 h-4" />
+              {waiterCallSuccess ? 'Waiter Called ✓' : 'Call Waiter / Request Service'}
+            </button>
+
+            {/* Button 2: Pay Bill Online (Only shown if NOT all paid yet) */}
+            {!isPaidInFull && (
+              <button
+                onClick={() => setIsPayingOnline(true)}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black py-4 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 transition-all cursor-pointer"
+              >
+                <CreditCard className="w-4 h-4" />
+                Pay Unpaid Amount Online • ₹{(totalBillPaise / 100).toFixed(2)}
+              </button>
+            )}
+
+            {/* Button 3: Add More Dishes to this Table */}
+            <button
+              onClick={() => setWorkflowStage('menu_browsing')}
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              Add More Dishes to this Table
+            </button>
+
+            {/* Button 4: Running Bill */}
+            <button
+              onClick={() => setIsReceiptOpen(true)}
+              className="w-full bg-white hover:bg-slate-100 text-slate-800 font-bold py-3.5 rounded-2xl text-xs flex items-center justify-center gap-2 border border-slate-200 transition-all cursor-pointer"
+            >
+              <Receipt className="w-4 h-4" />
+              View Total Running Table Bill
+            </button>
+
+            {/* Button 5: View & Print Paid Receipt when paid */}
+            {isPaidInFull && (
+              <button
+                onClick={() => setIsReceiptOpen(true)}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black py-4 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 transition-all cursor-pointer"
+              >
+                <Receipt className="w-4 h-4" />
+                View &amp; Print Paid Receipt
+              </button>
+            )}
+
+            {/* Reset / Restart Demo Link */}
+            <div className="pt-2 text-center">
+              <button
+                onClick={restartDemo}
+                className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-slate-200 hover:border-rose-200"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Restart Interactive Demo</span>
+              </button>
             </div>
           </div>
+        </main>
 
-          {/* Stamp */}
-          <div className="mt-2.5 p-1 rounded-lg border-2 border-emerald-600 text-emerald-700 text-center font-sans font-black text-[10px] uppercase tracking-widest">
-            PAID IN FULL • DEMO UPI
+        {/* Water Bottle Drawer */}
+        {isCallingWater && (
+          <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex flex-col justify-end p-2 animate-in fade-in">
+            <div className="mx-auto max-w-sm w-full bg-white dark:bg-slate-900 border-t border-rose-100 dark:border-slate-800 rounded-t-3xl shadow-2xl px-4 pt-3 pb-6 animate-in slide-in-from-bottom duration-200">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 flex items-center justify-center shrink-0">
+                    <Droplets className="w-5 h-5 text-sky-500" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-black text-slate-900 dark:text-white">
+                      Need a water bottle?
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      Table 1 · any charge is added to your bill
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsCallingWater(false)}
+                  className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <button
+                onClick={() => handleRequestService('water')}
+                className="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white text-sm font-black transition-all cursor-pointer shadow-lg shadow-rose-600/30"
+              >
+                Call waiter with water
+              </button>
+            </div>
           </div>
+        )}
 
-          <p className="text-[9px] text-center text-slate-400 mt-1.5 font-sans">
-            Thank you for dining at Royal Spice Bistro!
-          </p>
-        </div>
+        {/* Customer Online Payment Modal */}
+        {isPayingOnline && (
+          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
+            <div className="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Settle Order Online</h3>
+                  <p className="text-xs text-slate-500">
+                    Table 1 • Order #{demoOrder?.orderNumber || 'DEMO-101'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setIsPayingOnline(false)}
+                  className="text-slate-400 hover:text-slate-600"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-        {/* Restart Demo Button */}
-        <div className="pt-2 shrink-0">
-          <button
-            onClick={restartDemo}
-            className="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-bold py-4 px-6 rounded-2xl text-base transition-all shadow-xl shadow-rose-900/30 flex items-center justify-center gap-2"
-          >
-            <RotateCcw className="w-5 h-5" />
-            <span>Restart Interactive Demo</span>
-          </button>
-        </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-5 text-center">
+                <span className="text-xs text-slate-500">Payable Amount</span>
+                <div className="text-2xl font-black text-rose-600 mt-0.5">
+                  ₹{(totalBillPaise / 100).toFixed(2)}
+                </div>
+                <div className="text-[11px] text-slate-500 mt-1">
+                  Total bill includes 5% GST
+                </div>
+              </div>
+
+              <div className="space-y-3 mb-2">
+                <button
+                  onClick={handleSimulatePayOnline}
+                  disabled={isProcessingPayment}
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 rounded-2xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20 active:scale-98 transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <CreditCard className="w-4 h-4" />
+                  {isProcessingPayment ? 'Processing Instant Payment...' : 'Pay via Instant UPI / Card'}
+                </button>
+
+                <button
+                  onClick={() => {
+                    handleRequestService('bill');
+                    setIsPayingOnline(false);
+                  }}
+                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <DollarSign className="w-4 h-4" />
+                  Ask Waiter to Collect Cash at Table
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Receipt Modal */}
+        <ReceiptModal
+          isOpen={isReceiptOpen}
+          onClose={() => setIsReceiptOpen(false)}
+          receipt={receiptData}
+        />
       </div>
     );
   }
@@ -743,6 +1058,16 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5">
+            {demoOrder && (
+              <button
+                onClick={() => setWorkflowStage(demoOrder.status === 'completed' ? 'order_completed' : 'order_flying')}
+                className="p-1.5 px-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-[10px] font-bold flex items-center gap-1 shadow-sm transition-all"
+                title="View active order tracking"
+              >
+                <Utensils className="w-3 h-3 text-rose-500" />
+                <span>Track Order</span>
+              </button>
+            )}
             {/* Call Staff Quick Action from Menu.tsx */}
             <button
               onClick={() => setIsCallingStaffModal(true)}

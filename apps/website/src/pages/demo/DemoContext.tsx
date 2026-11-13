@@ -233,51 +233,26 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setNotifications((prev) => ({ ...prev, [tab]: false }));
   }, []);
 
-  // Voice announcement adapter (Non-mutating Sarvam AI with local fallback, Hindi only, speaks once)
-  const audioCache = useRef<Map<string, string>>(new Map());
+  // Voice announcements: ALWAYS call the API (Aditya voice only). No client cache, no browser-voice fallback.
+  const currentAudio = useRef<HTMLAudioElement | null>(null);
   const announceSpeech = useCallback(async (text: string) => {
     if (!text || typeof window === 'undefined') return;
-
-    // 1. Check in-memory demo audio cache
-    const cachedUri = audioCache.current.get(text);
-    if (cachedUri) {
-      try {
-        const audio = new Audio(cachedUri);
-        audio.play().catch(() => {});
-        return;
-      } catch {}
-    }
-
-    // 2. Try non-mutating demo-speak endpoint (Safe, never modifies production DB)
-    let playedFromApi = false;
     try {
       const res = await fetch('/api/v1/tts/demo-speak', {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text })
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.audio) {
-          const uri = `data:${data.mime || 'audio/mpeg'};base64,${data.audio}`;
-          audioCache.current.set(text, uri);
-          const audio = new Audio(uri);
-          audio.play().catch(() => {});
-          playedFromApi = true;
-          return;
-        }
-      }
-    } catch {}
-
-    // 3. Fallback: Browser Web Speech API ONLY if API did not play
-    if (!playedFromApi && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 0.95;
-        utterance.lang = 'hi-IN';
-        window.speechSynthesis.speak(utterance);
-      } catch {}
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.audio) return;
+      if (currentAudio.current) currentAudio.current.pause();
+      const audio = new Audio(`data:${data.mime || 'audio/mpeg'};base64,${data.audio}`);
+      currentAudio.current = audio;
+      await audio.play().catch(() => {});
+    } catch {
+      // Stay silent rather than falling back to a different (robotic) voice
     }
   }, []);
 

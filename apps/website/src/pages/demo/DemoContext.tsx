@@ -239,10 +239,10 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!text || typeof window === 'undefined') return;
 
     // 1. Check in-memory demo audio cache
-    const cached = audioCache.current.get(text);
-    if (cached) {
+    const cachedUri = audioCache.current.get(text);
+    if (cachedUri) {
       try {
-        const audio = new Audio(`data:audio/wav;base64,${cached}`);
+        const audio = new Audio(cachedUri);
         audio.play().catch(() => {});
         return;
       } catch {}
@@ -259,8 +259,9 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (res.ok) {
         const data = await res.json();
         if (data && data.audio) {
-          audioCache.current.set(text, data.audio);
-          const audio = new Audio(`data:${data.mime || 'audio/wav'};base64,${data.audio}`);
+          const uri = `data:${data.mime || 'audio/mpeg'};base64,${data.audio}`;
+          audioCache.current.set(text, uri);
+          const audio = new Audio(uri);
           audio.play().catch(() => {});
           playedFromApi = true;
           return;

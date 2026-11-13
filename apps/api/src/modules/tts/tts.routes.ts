@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import crypto from 'crypto';
+import { SarvamAIClient } from 'sarvamai';
 import { env } from '../../config/env.js';
 import { query, supabase } from '../../db/index.js';
 import { resolveTenant } from '../../middleware/tenant.js';
@@ -11,12 +12,75 @@ const SARVAM_TTS_URL = 'https://api.sarvam.ai/text-to-speech';
 const MAX_CHARS = 500;
 const BUCKET = 'tts-audio';
 
-// ONE fixed voice for every announcement (no accent / tone variation).
-// The fingerprint is part of the cache key, so if you ever change model/speaker/pace
-// the old recordings are simply not matched and fresh ones get recorded.
-const VOICE = { language: 'hi-IN', pace: 1.05, sampleRate: 24000, codec: 'wav' } as const;
+// ONE fixed voice for every announcement (Aditya voice).
+const VOICE = { language: 'hi-IN', pace: 1, sampleRate: 24000, codec: 'mp3' } as const;
 const voiceFingerprint = () =>
   [env.SARVAM_TTS_MODEL, env.SARVAM_TTS_SPEAKER, VOICE.language, VOICE.pace, VOICE.sampleRate, VOICE.codec].join('|');
+
+let sarvamClient: SarvamAIClient | null = null;
+function getSarvamClient(): SarvamAIClient | null {
+  if (!env.SARVAM_API_KEY) return null;
+  if (!sarvamClient) {
+    sarvamClient = new SarvamAIClient({
+      apiSubscriptionKey: env.SARVAM_API_KEY,
+    });
+  }
+  return sarvamClient;
+}
+
+/**
+ * Generate speech audio using SarvamAIClient SDK convertStream template
+ */
+async function generateSpeechAudio(text: string): Promise<string> {
+  const client = getSarvamClient();
+  if (client) {
+    try {
+      const response = await client.textToSpeech.convertStream({
+        text,
+        target_language_code: VOICE.language,
+        speaker: (env.SARVAM_TTS_SPEAKER || 'aditya_hi_conversational') as any,
+        model: (env.SARVAM_TTS_MODEL || 'bulbul:v4-flash') as any,
+        pace: VOICE.pace,
+        speech_sample_rate: VOICE.sampleRate,
+      });
+      const ab = await response.arrayBuffer();
+      const b64 = Buffer.from(ab).toString('base64');
+      if (b64) return b64;
+    } catch (sdkErr: any) {
+      console.warn('Sarvam SDK convertStream error, falling back to direct API:', sdkErr?.message || sdkErr);
+    }
+  }
+
+  // Fallback direct HTTP API request
+  const upstream = await fetch(SARVAM_TTS_URL, {
+    method: 'POST',
+    headers: {
+      'api-subscription-key': env.SARVAM_API_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      inputs: [text],
+      target_language_code: VOICE.language,
+      model: env.SARVAM_TTS_MODEL || 'bulbul:v4-flash',
+      speaker: env.SARVAM_TTS_SPEAKER || 'aditya_hi_conversational',
+      pace: VOICE.pace,
+      speech_sample_rate: VOICE.sampleRate,
+      enable_preprocessing: true
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+
+  if (!upstream.ok) {
+    const detail = await upstream.text().catch(() => '');
+    console.error(`Sarvam TTS error ${upstream.status}:`, detail.slice(0, 300));
+    throw Object.assign(new Error(`Speech service returned ${upstream.status}.`), { code: 'TTS_UPSTREAM_ERROR' });
+  }
+
+  const data: any = await upstream.json();
+  const audio: string | undefined = Array.isArray(data?.audios) ? data.audios[0] : undefined;
+  if (!audio) throw Object.assign(new Error('Speech service returned no audio.'), { code: 'TTS_EMPTY_AUDIO' });
+  return audio;
+}
 
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim().slice(0, MAX_CHARS);
 // Recordings are kept per restaurant, so one restaurant never sees another's statements in its stats.
@@ -67,47 +131,20 @@ async function loadFromDb(key: string): Promise<string | null> {
 
 // Only reached when the statement is NOT in the DB yet: call Sarvam once, then save it for good.
 async function generateAndStore(restaurantId: string, key: string, text: string): Promise<string> {
-  const upstream = await fetch(SARVAM_TTS_URL, {
-    method: 'POST',
-    headers: {
-      'api-subscription-key': env.SARVAM_API_KEY,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      inputs: [text],
-      target_language_code: VOICE.language,
-      model: env.SARVAM_TTS_MODEL || 'bulbul:v3',
-      speaker: env.SARVAM_TTS_SPEAKER || 'aditya',
-      pace: VOICE.pace,
-      speech_sample_rate: VOICE.sampleRate,
-      output_audio_codec: VOICE.codec,
-      enable_preprocessing: true
-    }),
-    signal: AbortSignal.timeout(15000)
-  });
-
-  if (!upstream.ok) {
-    const detail = await upstream.text().catch(() => '');
-    console.error(`Sarvam TTS error ${upstream.status}:`, detail.slice(0, 300));
-    throw Object.assign(new Error(`Speech service returned ${upstream.status}.`), { code: 'TTS_UPSTREAM_ERROR' });
-  }
-
-  const data: any = await upstream.json();
-  const audio: string | undefined = Array.isArray(data?.audios) ? data.audios[0] : undefined;
-  if (!audio) throw Object.assign(new Error('Speech service returned no audio.'), { code: 'TTS_EMPTY_AUDIO' });
+  const audio = await generateSpeechAudio(text);
 
   // Save: WAV into the bucket + a new row in tts_audio_cache. Failure here must not stop this announcement.
   try {
     const buffer = Buffer.from(audio, 'base64');
-    const storagePath = `${restaurantId}/${key}.wav`;
+    const storagePath = `${restaurantId}/${key}.mp3`;
     const { error: upErr } = await supabase.storage
       .from(BUCKET)
-      .upload(storagePath, buffer, { contentType: 'audio/wav', upsert: true });
+      .upload(storagePath, buffer, { contentType: 'audio/mpeg', upsert: true });
     if (upErr) throw upErr;
 
     await query(
       `INSERT INTO tts_audio_cache (restaurant_id, cache_key, statement_text, voice_fingerprint, storage_path, mime_type, size_bytes)
-       VALUES ($1, $2, $3, $4, $5, 'audio/wav', $6)
+       VALUES ($1, $2, $3, $4, $5, 'audio/mpeg', $6)
        ON CONFLICT (cache_key) DO UPDATE
          SET storage_path = EXCLUDED.storage_path, size_bytes = EXCLUDED.size_bytes, api_calls = tts_audio_cache.api_calls + 1`,
       [restaurantId, key, text, voiceFingerprint(), storagePath, buffer.length]
@@ -133,7 +170,7 @@ ttsRouter.post('/demo-speak', async (req: Request, res: Response) => {
   const key = crypto.createHash('sha256').update(`demo-workflow\n${voiceFingerprint()}\n${text}`).digest('hex');
   const cached = demoTtsMem.get(key);
   if (cached) {
-    res.json({ audio: cached, mime: 'audio/wav' });
+    res.json({ audio: cached, mime: 'audio/mpeg' });
     return;
   }
 
@@ -145,39 +182,13 @@ ttsRouter.post('/demo-speak', async (req: Request, res: Response) => {
   try {
     let job = inflight.get(key);
     if (!job) {
-      job = (async () => {
-        const payload = {
-          inputs: [text],
-          target_language_code: VOICE.language,
-          speaker: env.SARVAM_TTS_SPEAKER || 'aditya',
-          model: env.SARVAM_TTS_MODEL || 'bulbul:v3',
-          pace: VOICE.pace,
-          speech_sample_rate: VOICE.sampleRate,
-          output_audio_codec: VOICE.codec,
-          enable_preprocessing: true
-        };
-        const response = await fetch(SARVAM_TTS_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'api-subscription-key': env.SARVAM_API_KEY
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) {
-          throw new Error('TTS upstream error');
-        }
-        const data = (await response.json()) as any;
-        const b64 = data?.audios?.[0];
-        if (!b64) throw new Error('TTS empty audio');
-        return b64 as string;
-      })().finally(() => inflight.delete(key));
+      job = generateSpeechAudio(text).finally(() => inflight.delete(key));
       inflight.set(key, job);
     }
     const audio = await job;
     if (demoTtsMem.size >= 50) demoTtsMem.delete(demoTtsMem.keys().next().value as string);
     demoTtsMem.set(key, audio);
-    res.json({ audio, mime: 'audio/wav' });
+    res.json({ audio, mime: 'audio/mpeg' });
   } catch (err: any) {
     res.status(502).json({ error: 'TTS_FAILED', message: 'Speech generation unavailable.' });
   }

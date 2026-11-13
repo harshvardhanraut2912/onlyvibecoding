@@ -1300,8 +1300,8 @@ var require_node = __commonJS({
           }
           break;
         case "FILE":
-          var fs = __require("fs");
-          stream2 = new fs.SyncWriteStream(fd2, { autoClose: false });
+          var fs3 = __require("fs");
+          stream2 = new fs3.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -14053,7 +14053,7 @@ var require_mime_types = __commonJS({
   "node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db();
-    var extname = __require("path").extname;
+    var extname3 = __require("path").extname;
     var EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/;
     var TEXT_TYPE_REGEXP = /^text\//i;
     exports.charset = charset;
@@ -14103,11 +14103,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path2) {
-      if (!path2 || typeof path2 !== "string") {
+    function lookup(path4) {
+      if (!path4 || typeof path4 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path2).toLowerCase().substr(1);
+      var extension3 = extname3("x." + path4).toLowerCase().substr(1);
       if (!extension3) {
         return false;
       }
@@ -16505,7 +16505,7 @@ var require_utils = __commonJS({
     var isRegExp = function isRegExp2(obj) {
       return Object.prototype.toString.call(obj) === "[object RegExp]";
     };
-    var isBuffer = function isBuffer2(obj) {
+    var isBuffer3 = function isBuffer4(obj) {
       if (!obj || typeof obj !== "object") {
         return false;
       }
@@ -16551,7 +16551,7 @@ var require_utils = __commonJS({
       compact,
       decode,
       encode,
-      isBuffer,
+      isBuffer: isBuffer3,
       isOverflow,
       isRegExp,
       markOverflow,
@@ -17931,8 +17931,8 @@ var require_node2 = __commonJS({
           }
           break;
         case "FILE":
-          var fs = __require("fs");
-          stream2 = new fs.SyncWriteStream(fd2, { autoClose: false });
+          var fs3 = __require("fs");
+          stream2 = new fs3.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -18651,8 +18651,8 @@ var require_node3 = __commonJS({
           }
           break;
         case "FILE":
-          var fs = __require("fs");
-          stream2 = new fs.SyncWriteStream(fd2, { autoClose: false });
+          var fs3 = __require("fs");
+          stream2 = new fs3.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -18740,7 +18740,7 @@ var require_path_to_regexp = __commonJS({
   "node_modules/path-to-regexp/index.js"(exports, module) {
     module.exports = pathToRegexp;
     var MATCHING_GROUP_REGEXP = /\\.|\((?:\?<(.*?)>)?(?!\?)/g;
-    function pathToRegexp(path2, keys, options) {
+    function pathToRegexp(path4, keys, options) {
       options = options || {};
       keys = keys || [];
       var strict = options.strict;
@@ -18754,8 +18754,8 @@ var require_path_to_regexp = __commonJS({
       var pos = 0;
       var backtrack = "";
       var m;
-      if (path2 instanceof RegExp) {
-        while (m = MATCHING_GROUP_REGEXP.exec(path2.source)) {
+      if (path4 instanceof RegExp) {
+        while (m = MATCHING_GROUP_REGEXP.exec(path4.source)) {
           if (m[0][0] === "\\") continue;
           keys.push({
             name: m[1] || name++,
@@ -18763,18 +18763,18 @@ var require_path_to_regexp = __commonJS({
             offset: m.index
           });
         }
-        return path2;
+        return path4;
       }
-      if (Array.isArray(path2)) {
-        path2 = path2.map(function(value) {
+      if (Array.isArray(path4)) {
+        path4 = path4.map(function(value) {
           return pathToRegexp(value, keys, options).source;
         });
-        return new RegExp(path2.join("|"), flags);
+        return new RegExp(path4.join("|"), flags);
       }
-      if (typeof path2 !== "string") {
+      if (typeof path4 !== "string") {
         throw new TypeError("path must be a string, array of strings, or regular expression");
       }
-      path2 = path2.replace(
+      path4 = path4.replace(
         /\\.|(\/)?(\.)?:(\w+)(\(.*?\))?(\*)?(\?)?|[.*]|\/\(/g,
         function(match, slash, format, key, capture, star, optional, offset) {
           if (match[0] === "\\") {
@@ -18791,7 +18791,7 @@ var require_path_to_regexp = __commonJS({
           if (slash || format) {
             backtrack = "";
           } else {
-            backtrack += path2.slice(pos, offset);
+            backtrack += path4.slice(pos, offset);
           }
           pos = offset + match.length;
           if (match === "*") {
@@ -18821,7 +18821,7 @@ var require_path_to_regexp = __commonJS({
           return result;
         }
       );
-      while (m = MATCHING_GROUP_REGEXP.exec(path2)) {
+      while (m = MATCHING_GROUP_REGEXP.exec(path4)) {
         if (m[0][0] === "\\") continue;
         if (keysOffset + i === keys.length || keys[keysOffset + i].offset > m.index) {
           keys.splice(keysOffset + i, 0, {
@@ -18833,13 +18833,13 @@ var require_path_to_regexp = __commonJS({
         }
         i++;
       }
-      path2 += strict ? "" : path2[path2.length - 1] === "/" ? "?" : "/?";
+      path4 += strict ? "" : path4[path4.length - 1] === "/" ? "?" : "/?";
       if (end) {
-        path2 += "$";
-      } else if (path2[path2.length - 1] !== "/") {
-        path2 += lookahead ? "(?=/|$)" : "(?:/|$)";
+        path4 += "$";
+      } else if (path4[path4.length - 1] !== "/") {
+        path4 += lookahead ? "(?=/|$)" : "(?:/|$)";
       }
-      return new RegExp("^" + path2, flags);
+      return new RegExp("^" + path4, flags);
     }
   }
 });
@@ -18852,19 +18852,19 @@ var require_layer = __commonJS({
     var debug = require_src3()("express:router:layer");
     var hasOwnProperty = Object.prototype.hasOwnProperty;
     module.exports = Layer;
-    function Layer(path2, options, fn) {
+    function Layer(path4, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path2, options, fn);
+        return new Layer(path4, options, fn);
       }
-      debug("new %o", path2);
+      debug("new %o", path4);
       var opts = options || {};
       this.handle = fn;
       this.name = fn.name || "<anonymous>";
       this.params = void 0;
       this.path = void 0;
-      this.regexp = pathRegexp(path2, this.keys = [], opts);
-      this.regexp.fast_star = path2 === "*";
-      this.regexp.fast_slash = path2 === "/" && opts.end === false;
+      this.regexp = pathRegexp(path4, this.keys = [], opts);
+      this.regexp.fast_star = path4 === "*";
+      this.regexp.fast_slash = path4 === "/" && opts.end === false;
     }
     Layer.prototype.handle_error = function handle_error(error, req, res, next) {
       var fn = this.handle;
@@ -18888,20 +18888,20 @@ var require_layer = __commonJS({
         next(err);
       }
     };
-    Layer.prototype.match = function match(path2) {
+    Layer.prototype.match = function match(path4) {
       var match2;
-      if (path2 != null) {
+      if (path4 != null) {
         if (this.regexp.fast_slash) {
           this.params = {};
           this.path = "";
           return true;
         }
         if (this.regexp.fast_star) {
-          this.params = { "0": decode_param(path2) };
-          this.path = path2;
+          this.params = { "0": decode_param(path4) };
+          this.path = path4;
           return true;
         }
-        match2 = this.regexp.exec(path2);
+        match2 = this.regexp.exec(path4);
       }
       if (!match2) {
         this.params = void 0;
@@ -18994,10 +18994,10 @@ var require_route = __commonJS({
     var slice = Array.prototype.slice;
     var toString = Object.prototype.toString;
     module.exports = Route;
-    function Route(path2) {
-      this.path = path2;
+    function Route(path4) {
+      this.path = path4;
       this.stack = [];
-      debug("new %o", path2);
+      debug("new %o", path4);
       this.methods = {};
     }
     Route.prototype._handles_method = function _handles_method(method) {
@@ -19209,8 +19209,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err);
         }
-        var path2 = getPathname(req);
-        if (path2 == null) {
+        var path4 = getPathname(req);
+        if (path4 == null) {
           return done(layerError);
         }
         var layer;
@@ -19218,7 +19218,7 @@ var require_router = __commonJS({
         var route;
         while (match !== true && idx < stack.length) {
           layer = stack[idx++];
-          match = matchLayer(layer, path2);
+          match = matchLayer(layer, path4);
           route = layer.route;
           if (typeof match !== "boolean") {
             layerError = layerError || match;
@@ -19256,18 +19256,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handle_request(req, res, next);
           } else {
-            trim_prefix(layer, layerError, layerPath, path2);
+            trim_prefix(layer, layerError, layerPath, path4);
           }
           sync = 0;
         });
       }
-      function trim_prefix(layer, layerError, layerPath, path2) {
+      function trim_prefix(layer, layerError, layerPath, path4) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path2.slice(0, layerPath.length)) {
+          if (layerPath !== path4.slice(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          var c = path2[layerPath.length];
+          var c = path4[layerPath.length];
           if (c && c !== "/" && c !== ".") return next(layerError);
           debug("trim prefix (%s) from url %s", layerPath, req.url);
           removed = layerPath;
@@ -19345,7 +19345,7 @@ var require_router = __commonJS({
     };
     proto.use = function use(fn) {
       var offset = 0;
-      var path2 = "/";
+      var path4 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -19353,7 +19353,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path2 = fn;
+          path4 = fn;
         }
       }
       var callbacks = flatten(slice.call(arguments, offset));
@@ -19365,8 +19365,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("Router.use() requires a middleware function but got a " + gettype(fn));
         }
-        debug("use %o %s", path2, fn.name || "<anonymous>");
-        var layer = new Layer(path2, {
+        debug("use %o %s", path4, fn.name || "<anonymous>");
+        var layer = new Layer(path4, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -19376,9 +19376,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    proto.route = function route(path2) {
-      var route2 = new Route(path2);
-      var layer = new Layer(path2, {
+    proto.route = function route(path4) {
+      var route2 = new Route(path4);
+      var layer = new Layer(path4, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -19388,8 +19388,8 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      proto[method] = function(path2) {
-        var route = this.route(path2);
+      proto[method] = function(path4) {
+        var route = this.route(path4);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -19425,9 +19425,9 @@ var require_router = __commonJS({
       }
       return toString.call(obj).replace(objectRegExp, "$1");
     }
-    function matchLayer(layer, path2) {
+    function matchLayer(layer, path4) {
       try {
-        return layer.match(path2);
+        return layer.match(path4);
       } catch (err) {
         return err;
       }
@@ -19545,18 +19545,18 @@ var require_view = __commonJS({
   "node_modules/express/lib/view.js"(exports, module) {
     "use strict";
     var debug = require_src3()("express:view");
-    var path2 = __require("path");
-    var fs = __require("fs");
-    var dirname = path2.dirname;
-    var basename = path2.basename;
-    var extname = path2.extname;
-    var join = path2.join;
-    var resolve = path2.resolve;
+    var path4 = __require("path");
+    var fs3 = __require("fs");
+    var dirname = path4.dirname;
+    var basename3 = path4.basename;
+    var extname3 = path4.extname;
+    var join4 = path4.join;
+    var resolve = path4.resolve;
     module.exports = View;
     function View(name, options) {
       var opts = options || {};
       this.defaultEngine = opts.defaultEngine;
-      this.ext = extname(name);
+      this.ext = extname3(name);
       this.name = name;
       this.root = opts.root;
       if (!this.ext && !this.defaultEngine) {
@@ -19580,17 +19580,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name) {
-      var path3;
+      var path5;
       var roots = [].concat(this.root);
       debug('lookup "%s"', name);
-      for (var i = 0; i < roots.length && !path3; i++) {
+      for (var i = 0; i < roots.length && !path5; i++) {
         var root = roots[i];
         var loc = resolve(root, name);
         var dir = dirname(loc);
-        var file = basename(loc);
-        path3 = this.resolve(dir, file);
+        var file = basename3(loc);
+        path5 = this.resolve(dir, file);
       }
-      return path3;
+      return path5;
     };
     View.prototype.render = function render(options, callback) {
       debug('render "%s"', this.path);
@@ -19598,21 +19598,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve2(dir, file) {
       var ext = this.ext;
-      var path3 = join(dir, file);
-      var stat = tryStat(path3);
+      var path5 = join4(dir, file);
+      var stat = tryStat(path5);
       if (stat && stat.isFile()) {
-        return path3;
+        return path5;
       }
-      path3 = join(dir, basename(file, ext), "index" + ext);
-      stat = tryStat(path3);
+      path5 = join4(dir, basename3(file, ext), "index" + ext);
+      stat = tryStat(path5);
       if (stat && stat.isFile()) {
-        return path3;
+        return path5;
       }
     };
-    function tryStat(path3) {
-      debug('stat "%s"', path3);
+    function tryStat(path5) {
+      debug('stat "%s"', path5);
       try {
-        return fs.statSync(path3);
+        return fs3.statSync(path5);
       } catch (e) {
         return void 0;
       }
@@ -19684,7 +19684,7 @@ var require_content_disposition = __commonJS({
     "use strict";
     module.exports = contentDisposition;
     module.exports.parse = parse;
-    var basename = __require("path").basename;
+    var basename3 = __require("path").basename;
     var Buffer2 = require_safe_buffer().Buffer;
     var ENCODE_URL_ATTR_CHAR_REGEXP = /[\x00-\x20"'()*,/:;<=>?@[\\\]{}\x7f]/g;
     var HEX_ESCAPE_REGEXP = /%[0-9A-Fa-f]{2}/;
@@ -19720,9 +19720,9 @@ var require_content_disposition = __commonJS({
       if (typeof fallback === "string" && NON_LATIN1_REGEXP.test(fallback)) {
         throw new TypeError("fallback must be ISO-8859-1 string");
       }
-      var name = basename(filename);
+      var name = basename3(filename);
       var isQuotedString = TEXT_REGEXP.test(name);
-      var fallbackName = typeof fallback !== "string" ? fallback && getlatin1(name) : basename(fallback);
+      var fallbackName = typeof fallback !== "string" ? fallback && getlatin1(name) : basename3(fallback);
       var hasFallback = typeof fallbackName === "string" && fallbackName !== name;
       if (hasFallback || !isQuotedString || HEX_ESCAPE_REGEXP.test(name)) {
         params["filename*"] = name;
@@ -20217,8 +20217,8 @@ var require_node4 = __commonJS({
           }
           break;
         case "FILE":
-          var fs = __require("fs");
-          stream2 = new fs.SyncWriteStream(fd2, { autoClose: false });
+          var fs3 = __require("fs");
+          stream2 = new fs3.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -20390,8 +20390,8 @@ var require_types = __commonJS({
 // node_modules/mime/mime.js
 var require_mime = __commonJS({
   "node_modules/mime/mime.js"(exports, module) {
-    var path2 = __require("path");
-    var fs = __require("fs");
+    var path4 = __require("path");
+    var fs3 = __require("fs");
     function Mime() {
       this.types = /* @__PURE__ */ Object.create(null);
       this.extensions = /* @__PURE__ */ Object.create(null);
@@ -20412,7 +20412,7 @@ var require_mime = __commonJS({
     };
     Mime.prototype.load = function(file) {
       this._loading = file;
-      var map = {}, content = fs.readFileSync(file, "ascii"), lines = content.split(/[\r\n]+/);
+      var map = {}, content = fs3.readFileSync(file, "ascii"), lines = content.split(/[\r\n]+/);
       lines.forEach(function(line) {
         var fields = line.replace(/\s*#.*|^\s*|\s*$/g, "").split(/\s+/);
         map[fields.shift()] = fields;
@@ -20420,8 +20420,8 @@ var require_mime = __commonJS({
       this.define(map);
       this._loading = null;
     };
-    Mime.prototype.lookup = function(path3, fallback) {
-      var ext = path3.replace(/^.*[\.\/\\]/, "").toLowerCase();
+    Mime.prototype.lookup = function(path5, fallback) {
+      var ext = path5.replace(/^.*[\.\/\\]/, "").toLowerCase();
       return this.types[ext] || fallback || this.default_type;
     };
     Mime.prototype.extension = function(mimeType) {
@@ -20650,33 +20650,33 @@ var require_send = __commonJS({
     var escapeHtml = require_escape_html();
     var etag = require_etag();
     var fresh = require_fresh();
-    var fs = __require("fs");
+    var fs3 = __require("fs");
     var mime = require_mime();
     var ms = require_ms5();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path2 = __require("path");
+    var path4 = __require("path");
     var statuses = require_statuses();
     var Stream = __require("stream");
     var util2 = __require("util");
-    var extname = path2.extname;
-    var join = path2.join;
-    var normalize2 = path2.normalize;
-    var resolve = path2.resolve;
-    var sep = path2.sep;
+    var extname3 = path4.extname;
+    var join4 = path4.join;
+    var normalize2 = path4.normalize;
+    var resolve = path4.resolve;
+    var sep = path4.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module.exports = send;
     module.exports.mime = mime;
-    function send(req, path3, options) {
-      return new SendStream(req, path3, options);
+    function send(req, path5, options) {
+      return new SendStream(req, path5, options);
     }
-    function SendStream(req, path3, options) {
+    function SendStream(req, path5, options) {
       Stream.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path3;
+      this.path = path5;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -20722,8 +20722,8 @@ var require_send = __commonJS({
       this._index = index2;
       return this;
     }, "send.index: pass index as option");
-    SendStream.prototype.root = function root(path3) {
-      this._root = resolve(String(path3));
+    SendStream.prototype.root = function root(path5) {
+      this._root = resolve(String(path5));
       debug("root %s", this._root);
       return this;
     };
@@ -20836,10 +20836,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect(path3) {
+    SendStream.prototype.redirect = function redirect(path5) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path3);
+        this.emit("directory", res, path5);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -20859,42 +20859,42 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe(res) {
       var root = this._root;
       this.res = res;
-      var path3 = decode(this.path);
-      if (path3 === -1) {
+      var path5 = decode(this.path);
+      if (path5 === -1) {
         this.error(400);
         return res;
       }
-      if (~path3.indexOf("\0")) {
+      if (~path5.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root !== null) {
-        if (path3) {
-          path3 = normalize2("." + sep + path3);
+        if (path5) {
+          path5 = normalize2("." + sep + path5);
         }
-        if (UP_PATH_REGEXP.test(path3)) {
-          debug('malicious path "%s"', path3);
+        if (UP_PATH_REGEXP.test(path5)) {
+          debug('malicious path "%s"', path5);
           this.error(403);
           return res;
         }
-        parts = path3.split(sep);
-        path3 = normalize2(join(root, path3));
+        parts = path5.split(sep);
+        path5 = normalize2(join4(root, path5));
       } else {
-        if (UP_PATH_REGEXP.test(path3)) {
-          debug('malicious path "%s"', path3);
+        if (UP_PATH_REGEXP.test(path5)) {
+          debug('malicious path "%s"', path5);
           this.error(403);
           return res;
         }
-        parts = normalize2(path3).split(sep);
-        path3 = resolve(path3);
+        parts = normalize2(path5).split(sep);
+        path5 = resolve(path5);
       }
       if (containsDotFile(parts)) {
         var access = this._dotfiles;
         if (access === void 0) {
           access = parts[parts.length - 1][0] === "." ? this._hidden ? "allow" : "ignore" : "allow";
         }
-        debug('%s dotfile "%s"', access, path3);
+        debug('%s dotfile "%s"', access, path5);
         switch (access) {
           case "allow":
             break;
@@ -20908,13 +20908,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path3);
+        this.sendIndex(path5);
         return res;
       }
-      this.sendFile(path3);
+      this.sendFile(path5);
       return res;
     };
-    SendStream.prototype.send = function send2(path3, stat) {
+    SendStream.prototype.send = function send2(path5, stat) {
       var len = stat.size;
       var options = this.options;
       var opts = {};
@@ -20926,9 +20926,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug('pipe "%s"', path3);
-      this.setHeader(path3, stat);
-      this.type(path3);
+      debug('pipe "%s"', path5);
+      this.setHeader(path5, stat);
+      this.type(path5);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -20977,28 +20977,28 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path3, opts);
+      this.stream(path5, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path3) {
+    SendStream.prototype.sendFile = function sendFile(path5) {
       var i = 0;
       var self2 = this;
-      debug('stat "%s"', path3);
-      fs.stat(path3, function onstat(err, stat) {
-        if (err && err.code === "ENOENT" && !extname(path3) && path3[path3.length - 1] !== sep) {
+      debug('stat "%s"', path5);
+      fs3.stat(path5, function onstat(err, stat) {
+        if (err && err.code === "ENOENT" && !extname3(path5) && path5[path5.length - 1] !== sep) {
           return next(err);
         }
         if (err) return self2.onStatError(err);
-        if (stat.isDirectory()) return self2.redirect(path3);
-        self2.emit("file", path3, stat);
-        self2.send(path3, stat);
+        if (stat.isDirectory()) return self2.redirect(path5);
+        self2.emit("file", path5, stat);
+        self2.send(path5, stat);
       });
       function next(err) {
         if (self2._extensions.length <= i) {
           return err ? self2.onStatError(err) : self2.error(404);
         }
-        var p = path3 + "." + self2._extensions[i++];
+        var p = path5 + "." + self2._extensions[i++];
         debug('stat "%s"', p);
-        fs.stat(p, function(err2, stat) {
+        fs3.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self2.emit("file", p, stat);
@@ -21006,7 +21006,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path3) {
+    SendStream.prototype.sendIndex = function sendIndex(path5) {
       var i = -1;
       var self2 = this;
       function next(err) {
@@ -21014,9 +21014,9 @@ var require_send = __commonJS({
           if (err) return self2.onStatError(err);
           return self2.error(404);
         }
-        var p = join(path3, self2._index[i]);
+        var p = join4(path5, self2._index[i]);
         debug('stat "%s"', p);
-        fs.stat(p, function(err2, stat) {
+        fs3.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self2.emit("file", p, stat);
@@ -21025,10 +21025,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream(path3, options) {
+    SendStream.prototype.stream = function stream(path5, options) {
       var self2 = this;
       var res = this.res;
-      var stream2 = fs.createReadStream(path3, options);
+      var stream2 = fs3.createReadStream(path5, options);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -21043,10 +21043,10 @@ var require_send = __commonJS({
         self2.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path3) {
+    SendStream.prototype.type = function type(path5) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var type2 = mime.lookup(path3);
+      var type2 = mime.lookup(path5);
       if (!type2) {
         debug("no content-type");
         return;
@@ -21055,9 +21055,9 @@ var require_send = __commonJS({
       debug("content-type %s", type2);
       res.setHeader("Content-Type", type2 + (charset ? "; charset=" + charset : ""));
     };
-    SendStream.prototype.setHeader = function setHeader2(path3, stat) {
+    SendStream.prototype.setHeader = function setHeader2(path5, stat) {
       var res = this.res;
-      this.emit("headers", res, path3, stat);
+      this.emit("headers", res, path5, stat);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -21116,9 +21116,9 @@ var require_send = __commonJS({
       }
       return err instanceof Error ? createError(status, err, { expose: false }) : createError(status, err);
     }
-    function decode(path3) {
+    function decode(path5) {
       try {
-        return decodeURIComponent(path3);
+        return decodeURIComponent(path5);
       } catch (err) {
         return -1;
       }
@@ -22043,10 +22043,10 @@ var require_utils2 = __commonJS({
     var querystring = __require("querystring");
     exports.etag = createETagGenerator({ weak: false });
     exports.wetag = createETagGenerator({ weak: true });
-    exports.isAbsolute = function(path2) {
-      if ("/" === path2[0]) return true;
-      if (":" === path2[1] && ("\\" === path2[2] || "/" === path2[2])) return true;
-      if ("\\\\" === path2.substring(0, 2)) return true;
+    exports.isAbsolute = function(path4) {
+      if ("/" === path4[0]) return true;
+      if (":" === path4[1] && ("\\" === path4[2] || "/" === path4[2])) return true;
+      if ("\\\\" === path4.substring(0, 2)) return true;
     };
     exports.flatten = deprecate.function(
       flatten,
@@ -22258,7 +22258,7 @@ var require_application = __commonJS({
     };
     app2.use = function use(fn) {
       var offset = 0;
-      var path2 = "/";
+      var path4 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -22266,7 +22266,7 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path2 = fn;
+          path4 = fn;
         }
       }
       var fns = flatten(slice.call(arguments, offset));
@@ -22277,12 +22277,12 @@ var require_application = __commonJS({
       var router = this._router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router.use(path2, fn2);
+          return router.use(path4, fn2);
         }
-        debug(".use app under %s", path2);
-        fn2.mountpath = path2;
+        debug(".use app under %s", path4);
+        fn2.mountpath = path4;
         fn2.parent = this;
-        router.use(path2, function mounted_app(req, res, next) {
+        router.use(path4, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             setPrototypeOf(req, orig.request);
@@ -22294,9 +22294,9 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app2.route = function route(path2) {
+    app2.route = function route(path4) {
       this.lazyrouter();
-      return this._router.route(path2);
+      return this._router.route(path4);
     };
     app2.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -22347,7 +22347,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.path = function path2() {
+    app2.path = function path4() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app2.enabled = function enabled(setting) {
@@ -22363,19 +22363,19 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app2[method] = function(path2) {
+      app2[method] = function(path4) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path2);
+          return this.set(path4);
         }
         this.lazyrouter();
-        var route = this._router.route(path2);
+        var route = this._router.route(path4);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app2.all = function all(path2) {
+    app2.all = function all(path4) {
       this.lazyrouter();
-      var route = this._router.route(path2);
+      var route = this._router.route(path4);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
@@ -23134,7 +23134,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP(hostname) ? hostname.split(".").reverse() : [hostname];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path2() {
+    defineGetter(req, "path", function path4() {
       return parse(this).pathname;
     });
     defineGetter(req, "hostname", function hostname() {
@@ -23456,7 +23456,7 @@ var require_response = __commonJS({
     var http = __require("http");
     var isAbsolute = require_utils2().isAbsolute;
     var onFinished = require_on_finished();
-    var path2 = __require("path");
+    var path4 = __require("path");
     var statuses = require_statuses();
     var merge = require_utils_merge();
     var sign = require_cookie_signature().sign;
@@ -23465,9 +23465,9 @@ var require_response = __commonJS({
     var setCharset = require_utils2().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path2.extname;
+    var extname3 = path4.extname;
     var mime = send.mime;
-    var resolve = path2.resolve;
+    var resolve = path4.resolve;
     var vary = require_vary();
     var res = Object.create(http.ServerResponse.prototype);
     module.exports = res;
@@ -23644,26 +23644,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path3, options, callback) {
+    res.sendFile = function sendFile(path5, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path3) {
+      if (!path5) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path3 !== "string") {
+      if (typeof path5 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !isAbsolute(path3)) {
+      if (!opts.root && !isAbsolute(path5)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path3);
+      var pathname = encodeURI(path5);
       var file = send(req, pathname, opts);
       sendfile(res2, file, opts, function(err) {
         if (done) return done(err);
@@ -23673,7 +23673,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.sendfile = function(path3, options, callback) {
+    res.sendfile = function(path5, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
@@ -23683,7 +23683,7 @@ var require_response = __commonJS({
         done = options;
         opts = {};
       }
-      var file = send(req, path3, opts);
+      var file = send(req, path5, opts);
       sendfile(res2, file, opts, function(err) {
         if (done) return done(err);
         if (err && err.code === "EISDIR") return next();
@@ -23696,7 +23696,7 @@ var require_response = __commonJS({
       res.sendfile,
       "res.sendfile: Use res.sendFile instead"
     );
-    res.download = function download(path3, filename, options, callback) {
+    res.download = function download(path5, filename, options, callback) {
       var done = callback;
       var name = filename;
       var opts = options || null;
@@ -23713,7 +23713,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition(name || path3)
+        "Content-Disposition": contentDisposition(name || path5)
       };
       if (opts && opts.headers) {
         var keys = Object.keys(opts.headers);
@@ -23726,7 +23726,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve(path3) : path3;
+      var fullPath = !opts.root ? resolve(path5) : path5;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -23757,7 +23757,7 @@ var require_response = __commonJS({
     };
     res.attachment = function attachment(filename) {
       if (filename) {
-        this.type(extname(filename));
+        this.type(extname3(filename));
       }
       this.set("Content-Disposition", contentDisposition(filename));
       return this;
@@ -24027,11 +24027,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl.original(req);
-        var path2 = parseUrl(req).pathname;
-        if (path2 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path2 = "";
+        var path4 = parseUrl(req).pathname;
+        if (path4 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path4 = "";
         }
-        var stream = send(req, path2, opts);
+        var stream = send(req, path4, opts);
         stream.on("directory", onDirectory);
         if (setHeaders) {
           stream.on("headers", setHeaders);
@@ -24516,8 +24516,8 @@ var require_package = __commonJS({
 // node_modules/dotenv/lib/main.js
 var require_main = __commonJS({
   "node_modules/dotenv/lib/main.js"(exports, module) {
-    var fs = __require("fs");
-    var path2 = __require("path");
+    var fs3 = __require("fs");
+    var path4 = __require("path");
     var os = __require("os");
     var crypto10 = __require("crypto");
     var packageJson = require_package();
@@ -24625,7 +24625,7 @@ var require_main = __commonJS({
       if (options && options.path && options.path.length > 0) {
         if (Array.isArray(options.path)) {
           for (const filepath of options.path) {
-            if (fs.existsSync(filepath)) {
+            if (fs3.existsSync(filepath)) {
               possibleVaultPath = filepath.endsWith(".vault") ? filepath : `${filepath}.vault`;
             }
           }
@@ -24633,15 +24633,15 @@ var require_main = __commonJS({
           possibleVaultPath = options.path.endsWith(".vault") ? options.path : `${options.path}.vault`;
         }
       } else {
-        possibleVaultPath = path2.resolve(process.cwd(), ".env.vault");
+        possibleVaultPath = path4.resolve(process.cwd(), ".env.vault");
       }
-      if (fs.existsSync(possibleVaultPath)) {
+      if (fs3.existsSync(possibleVaultPath)) {
         return possibleVaultPath;
       }
       return null;
     }
     function _resolveHome(envPath) {
-      return envPath[0] === "~" ? path2.join(os.homedir(), envPath.slice(1)) : envPath;
+      return envPath[0] === "~" ? path4.join(os.homedir(), envPath.slice(1)) : envPath;
     }
     function _configVault(options) {
       const debug = Boolean(options && options.debug);
@@ -24658,7 +24658,7 @@ var require_main = __commonJS({
       return { parsed };
     }
     function configDotenv(options) {
-      const dotenvPath = path2.resolve(process.cwd(), ".env");
+      const dotenvPath = path4.resolve(process.cwd(), ".env");
       let encoding = "utf8";
       const debug = Boolean(options && options.debug);
       const quiet = options && "quiet" in options ? options.quiet : true;
@@ -24682,13 +24682,13 @@ var require_main = __commonJS({
       }
       let lastError;
       const parsedAll = {};
-      for (const path3 of optionPaths) {
+      for (const path5 of optionPaths) {
         try {
-          const parsed = DotenvModule.parse(fs.readFileSync(path3, { encoding }));
+          const parsed = DotenvModule.parse(fs3.readFileSync(path5, { encoding }));
           DotenvModule.populate(parsedAll, parsed, options);
         } catch (e) {
           if (debug) {
-            _debug(`Failed to load ${path3} ${e.message}`);
+            _debug(`Failed to load ${path5} ${e.message}`);
           }
           lastError = e;
         }
@@ -24703,7 +24703,7 @@ var require_main = __commonJS({
         const shortPaths = [];
         for (const filePath of optionPaths) {
           try {
-            const relative = path2.relative(process.cwd(), filePath);
+            const relative = path4.relative(process.cwd(), filePath);
             shortPaths.push(relative);
           } catch (e) {
             if (debug) {
@@ -26412,15 +26412,15 @@ var require_pg_connection_string = __commonJS({
       if (config.sslnegotiation === "direct" && config.ssl === void 0) {
         config.ssl = true;
       }
-      const fs = config.sslcert || config.sslkey || config.sslrootcert ? __require("fs") : null;
+      const fs3 = config.sslcert || config.sslkey || config.sslrootcert ? __require("fs") : null;
       if (config.sslcert) {
-        config.ssl.cert = fs.readFileSync(config.sslcert).toString();
+        config.ssl.cert = fs3.readFileSync(config.sslcert).toString();
       }
       if (config.sslkey) {
-        config.ssl.key = fs.readFileSync(config.sslkey).toString();
+        config.ssl.key = fs3.readFileSync(config.sslkey).toString();
       }
       if (config.sslrootcert) {
-        config.ssl.ca = fs.readFileSync(config.sslrootcert).toString();
+        config.ssl.ca = fs3.readFileSync(config.sslrootcert).toString();
       }
       if (options.useLibpqCompat && config.uselibpqcompat) {
         throw new Error("Both useLibpqCompat and uselibpqcompat are set. Please use only one of them.");
@@ -28248,7 +28248,7 @@ var require_split2 = __commonJS({
 var require_helper = __commonJS({
   "node_modules/pgpass/lib/helper.js"(exports, module) {
     "use strict";
-    var path2 = __require("path");
+    var path4 = __require("path");
     var Stream = __require("stream").Stream;
     var split = require_split2();
     var util2 = __require("util");
@@ -28287,7 +28287,7 @@ var require_helper = __commonJS({
     };
     module.exports.getFileName = function(rawEnv) {
       var env2 = rawEnv || process.env;
-      var file = env2.PGPASSFILE || (isWin ? path2.join(env2.APPDATA || "./", "postgresql", "pgpass.conf") : path2.join(env2.HOME || "./", ".pgpass"));
+      var file = env2.PGPASSFILE || (isWin ? path4.join(env2.APPDATA || "./", "postgresql", "pgpass.conf") : path4.join(env2.HOME || "./", ".pgpass"));
       return file;
     };
     module.exports.usePgPass = function(stats, fname) {
@@ -28419,16 +28419,16 @@ var require_helper = __commonJS({
 var require_lib4 = __commonJS({
   "node_modules/pgpass/lib/index.js"(exports, module) {
     "use strict";
-    var path2 = __require("path");
-    var fs = __require("fs");
+    var path4 = __require("path");
+    var fs3 = __require("fs");
     var helper = require_helper();
     module.exports = function(connInfo, cb) {
       var file = helper.getFileName();
-      fs.stat(file, function(err, stat) {
+      fs3.stat(file, function(err, stat) {
         if (err || !helper.usePgPass(stat, file)) {
           return cb(void 0);
         }
-        var st = fs.createReadStream(file);
+        var st = fs3.createReadStream(file);
         helper.getPassword(connInfo, st, cb);
       });
     };
@@ -30148,7 +30148,7 @@ __export(tslib_es6_exports, {
   __spread: () => __spread,
   __spreadArray: () => __spreadArray,
   __spreadArrays: () => __spreadArrays,
-  __values: () => __values,
+  __values: () => __values2,
   default: () => tslib_es6_default
 });
 function __extends(d, b) {
@@ -30330,7 +30330,7 @@ function __generator(thisArg, body) {
 function __exportStar(m, o) {
   for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(o, p)) __createBinding(o, m, p);
 }
-function __values(o) {
+function __values2(o) {
   var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
   if (m) return m.call(o);
   if (o && typeof o.length === "number") return {
@@ -30439,7 +30439,7 @@ function __asyncDelegator(o) {
 function __asyncValues(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
   var m = o[Symbol.asyncIterator], i;
-  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+  return m ? m.call(o) : (o = typeof __values2 === "function" ? __values2(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
   }, i);
   function verb(n) {
@@ -30543,13 +30543,13 @@ function __disposeResources(env2) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path2, preserveJsx) {
-  if (typeof path2 === "string" && /^\.\.?\//.test(path2)) {
-    return path2.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path4, preserveJsx) {
+  if (typeof path4 === "string" && /^\.\.?\//.test(path4)) {
+    return path4.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
       return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : d + ext + "." + cm.toLowerCase() + "js";
     });
   }
-  return path2;
+  return path4;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default;
 var init_tslib_es6 = __esm({
@@ -30617,7 +30617,7 @@ var init_tslib_es6 = __esm({
       __generator,
       __createBinding,
       __exportStar,
-      __values,
+      __values: __values2,
       __read,
       __spread,
       __spreadArrays,
@@ -31064,7 +31064,7 @@ __export(tslib_es6_exports2, {
   __spread: () => __spread2,
   __spreadArray: () => __spreadArray2,
   __spreadArrays: () => __spreadArrays2,
-  __values: () => __values2,
+  __values: () => __values3,
   default: () => tslib_es6_default2
 });
 function __extends2(d, b) {
@@ -31246,7 +31246,7 @@ function __generator2(thisArg, body) {
 function __exportStar2(m, o) {
   for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(o, p)) __createBinding2(o, m, p);
 }
-function __values2(o) {
+function __values3(o) {
   var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
   if (m) return m.call(o);
   if (o && typeof o.length === "number") return {
@@ -31355,7 +31355,7 @@ function __asyncDelegator2(o) {
 function __asyncValues2(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
   var m = o[Symbol.asyncIterator], i;
-  return m ? m.call(o) : (o = typeof __values2 === "function" ? __values2(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+  return m ? m.call(o) : (o = typeof __values3 === "function" ? __values3(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
   }, i);
   function verb(n) {
@@ -31459,13 +31459,13 @@ function __disposeResources2(env2) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension2(path2, preserveJsx) {
-  if (typeof path2 === "string" && /^\.\.?\//.test(path2)) {
-    return path2.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension2(path4, preserveJsx) {
+  if (typeof path4 === "string" && /^\.\.?\//.test(path4)) {
+    return path4.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
       return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : d + ext + "." + cm.toLowerCase() + "js";
     });
   }
-  return path2;
+  return path4;
 }
 var extendStatics2, __assign2, __createBinding2, __setModuleDefault2, ownKeys3, _SuppressedError2, tslib_es6_default2;
 var init_tslib_es62 = __esm({
@@ -31533,7 +31533,7 @@ var init_tslib_es62 = __esm({
       __generator: __generator2,
       __createBinding: __createBinding2,
       __exportStar: __exportStar2,
-      __values: __values2,
+      __values: __values3,
       __read: __read2,
       __spread: __spread2,
       __spreadArrays: __spreadArrays2,
@@ -32007,7 +32007,7 @@ var require_transformers = __commonJS({
       return value;
     };
     exports.toNumber = toNumber;
-    var toJson = (value) => {
+    var toJson2 = (value) => {
       if (typeof value === "string") {
         try {
           return JSON.parse(value);
@@ -32017,7 +32017,7 @@ var require_transformers = __commonJS({
       }
       return value;
     };
-    exports.toJson = toJson;
+    exports.toJson = toJson2;
     var toArray = (value, type) => {
       if (typeof value !== "string") {
         return value;
@@ -35024,8 +35024,8 @@ var require_RealtimeChannel = __commonJS({
       }
       /** @internal */
       _notThisChannelEvent(event, ref) {
-        const { close, error, leave, join } = constants_1.CHANNEL_EVENTS;
-        const events = [close, error, leave, join];
+        const { close, error, leave, join: join4 } = constants_1.CHANNEL_EVENTS;
+        const events = [close, error, leave, join4];
         return ref && events.includes(event) && ref !== this.joinPush.ref;
       }
       /** @internal */
@@ -35972,7 +35972,7 @@ __export(tslib_es6_exports3, {
   __spread: () => __spread3,
   __spreadArray: () => __spreadArray3,
   __spreadArrays: () => __spreadArrays3,
-  __values: () => __values3,
+  __values: () => __values4,
   default: () => tslib_es6_default3
 });
 function __extends3(d, b) {
@@ -36154,7 +36154,7 @@ function __generator3(thisArg, body) {
 function __exportStar3(m, o) {
   for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(o, p)) __createBinding3(o, m, p);
 }
-function __values3(o) {
+function __values4(o) {
   var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
   if (m) return m.call(o);
   if (o && typeof o.length === "number") return {
@@ -36263,7 +36263,7 @@ function __asyncDelegator3(o) {
 function __asyncValues3(o) {
   if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
   var m = o[Symbol.asyncIterator], i;
-  return m ? m.call(o) : (o = typeof __values3 === "function" ? __values3(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+  return m ? m.call(o) : (o = typeof __values4 === "function" ? __values4(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
     return this;
   }, i);
   function verb(n) {
@@ -36367,13 +36367,13 @@ function __disposeResources3(env2) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension3(path2, preserveJsx) {
-  if (typeof path2 === "string" && /^\.\.?\//.test(path2)) {
-    return path2.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension3(path4, preserveJsx) {
+  if (typeof path4 === "string" && /^\.\.?\//.test(path4)) {
+    return path4.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
       return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : d + ext + "." + cm.toLowerCase() + "js";
     });
   }
-  return path2;
+  return path4;
 }
 var extendStatics3, __assign3, __createBinding3, __setModuleDefault3, ownKeys5, _SuppressedError3, tslib_es6_default3;
 var init_tslib_es63 = __esm({
@@ -36441,7 +36441,7 @@ var init_tslib_es63 = __esm({
       __generator: __generator3,
       __createBinding: __createBinding3,
       __exportStar: __exportStar3,
-      __values: __values3,
+      __values: __values4,
       __read: __read3,
       __spread: __spread3,
       __spreadArrays: __spreadArrays3,
@@ -37150,9 +37150,9 @@ var require_helpers = __commonJS({
       const fragment = hashIndex === -1 ? "" : redirectTo.slice(hashIndex);
       const queryIndex = base.indexOf("?");
       if (queryIndex !== -1) {
-        const path2 = base.slice(0, queryIndex);
+        const path4 = base.slice(0, queryIndex);
         const remaining = base.slice(queryIndex + 1).split("&").filter((pair) => pair !== "" && pair !== constants_1.PKCE_FLOW_ID_PARAM && !pair.startsWith(`${constants_1.PKCE_FLOW_ID_PARAM}=`));
-        base = remaining.length > 0 ? `${path2}?${remaining.join("&")}` : path2;
+        base = remaining.length > 0 ? `${path4}?${remaining.join("&")}` : path4;
       }
       const separator = base.includes("?") ? "&" : "?";
       return `${base}${separator}${constants_1.PKCE_FLOW_ID_PARAM}=${encodeURIComponent(flowId)}${fragment}`;
@@ -37364,7 +37364,7 @@ var require_fetch = __commonJS({
       params.body = JSON.stringify(body);
       return Object.assign(Object.assign({}, params), parameters);
     };
-    async function _request(fetcher, method, url, options) {
+    async function _request(fetcher2, method, url, options) {
       var _a;
       const headers = Object.assign({}, options === null || options === void 0 ? void 0 : options.headers);
       if (!headers[constants_1.API_VERSION_HEADER_NAME]) {
@@ -37378,17 +37378,17 @@ var require_fetch = __commonJS({
         qs["redirect_to"] = options.redirectTo;
       }
       const queryString = Object.keys(qs).length ? "?" + new URLSearchParams(qs).toString() : "";
-      const data = await _handleRequest2(fetcher, method, url + queryString, {
+      const data = await _handleRequest2(fetcher2, method, url + queryString, {
         headers,
         noResolveJson: options === null || options === void 0 ? void 0 : options.noResolveJson
       }, {}, options === null || options === void 0 ? void 0 : options.body);
       return (options === null || options === void 0 ? void 0 : options.xform) ? options === null || options === void 0 ? void 0 : options.xform(data) : { data: Object.assign({}, data), error: null };
     }
-    async function _handleRequest2(fetcher, method, url, options, parameters, body) {
+    async function _handleRequest2(fetcher2, method, url, options, parameters, body) {
       const requestParams = _getRequestParams2(method, options, parameters, body);
       let result;
       try {
-        result = await fetcher(url, Object.assign({}, requestParams));
+        result = await fetcher2(url, Object.assign({}, requestParams));
       } catch (e) {
         throw new errors_1.AuthRetryableFetchError(_getErrorMessage2(e), 0);
       }
@@ -39634,7 +39634,7 @@ var require_GoTrueClient = __commonJS({
     var ethereum_1 = require_ethereum();
     var webauthn_1 = require_webauthn();
     (0, polyfills_1.polyfillGlobalThis)();
-    var DEFAULT_OPTIONS = {
+    var DEFAULT_OPTIONS2 = {
       url: constants_1.GOTRUE_URL,
       storageKey: constants_1.STORAGE_KEY,
       autoRefreshToken: true,
@@ -39713,7 +39713,7 @@ var require_GoTrueClient = __commonJS({
         this.pendingInLock = [];
         this.broadcastChannel = null;
         this.logger = console.log;
-        const settings = Object.assign(Object.assign({}, DEFAULT_OPTIONS), options);
+        const settings = Object.assign(Object.assign({}, DEFAULT_OPTIONS2), options);
         this.storageKey = settings.storageKey;
         this.instanceID = (_a = _GoTrueClient.nextInstanceID[this.storageKey]) !== null && _a !== void 0 ? _a : 0;
         _GoTrueClient.nextInstanceID[this.storageKey] = this.instanceID + 1;
@@ -45825,11 +45825,11 @@ var require_validation = __commonJS({
       }
       return true;
     }
-    function isBlob(value) {
+    function isBlob2(value) {
       return hasBlob && typeof value === "object" && typeof value.arrayBuffer === "function" && typeof value.type === "string" && typeof value.stream === "function" && (value[Symbol.toStringTag] === "Blob" || value[Symbol.toStringTag] === "File");
     }
     module.exports = {
-      isBlob,
+      isBlob: isBlob2,
       isValidStatusCode,
       isValidUTF8: _isValidUTF8,
       tokenChars
@@ -46481,11 +46481,11 @@ var require_sender = __commonJS({
     var { Duplex } = __require("stream");
     var { randomFillSync } = __require("crypto");
     var {
-      types: { isUint8Array }
+      types: { isUint8Array: isUint8Array2 }
     } = __require("util");
     var PerMessageDeflate2 = require_permessage_deflate();
     var { EMPTY_BUFFER, kWebSocket, NOOP } = require_constants3();
-    var { isBlob, isValidStatusCode } = require_validation();
+    var { isBlob: isBlob2, isValidStatusCode } = require_validation();
     var { mask: applyMask, toBuffer } = require_buffer_util();
     var kByteLength = Symbol("kByteLength");
     var maskBuffer = Buffer.alloc(4);
@@ -46639,7 +46639,7 @@ var require_sender = __commonJS({
           buf.writeUInt16BE(code, 0);
           if (typeof data === "string") {
             buf.write(data, 2);
-          } else if (isUint8Array(data)) {
+          } else if (isUint8Array2(data)) {
             buf.set(data, 2);
           } else {
             throw new TypeError("Second argument must be a string or a Uint8Array");
@@ -46675,7 +46675,7 @@ var require_sender = __commonJS({
         if (typeof data === "string") {
           byteLength = Buffer.byteLength(data);
           readOnly = false;
-        } else if (isBlob(data)) {
+        } else if (isBlob2(data)) {
           byteLength = data.size;
           readOnly = false;
         } else {
@@ -46696,7 +46696,7 @@ var require_sender = __commonJS({
           readOnly,
           rsv1: false
         };
-        if (isBlob(data)) {
+        if (isBlob2(data)) {
           if (this._state !== DEFAULT) {
             this.enqueue([this.getBlobData, data, false, options, cb]);
           } else {
@@ -46722,7 +46722,7 @@ var require_sender = __commonJS({
         if (typeof data === "string") {
           byteLength = Buffer.byteLength(data);
           readOnly = false;
-        } else if (isBlob(data)) {
+        } else if (isBlob2(data)) {
           byteLength = data.size;
           readOnly = false;
         } else {
@@ -46743,7 +46743,7 @@ var require_sender = __commonJS({
           readOnly,
           rsv1: false
         };
-        if (isBlob(data)) {
+        if (isBlob2(data)) {
           if (this._state !== DEFAULT) {
             this.enqueue([this.getBlobData, data, false, options, cb]);
           } else {
@@ -46780,7 +46780,7 @@ var require_sender = __commonJS({
         if (typeof data === "string") {
           byteLength = Buffer.byteLength(data);
           readOnly = false;
-        } else if (isBlob(data)) {
+        } else if (isBlob2(data)) {
           byteLength = data.size;
           readOnly = false;
         } else {
@@ -46809,7 +46809,7 @@ var require_sender = __commonJS({
           readOnly,
           rsv1
         };
-        if (isBlob(data)) {
+        if (isBlob2(data)) {
           if (this._state !== DEFAULT) {
             this.enqueue([this.getBlobData, data, this._compress, opts, cb]);
           } else {
@@ -46983,7 +46983,7 @@ var require_event_target = __commonJS({
     var kTarget = Symbol("kTarget");
     var kType = Symbol("kType");
     var kWasClean = Symbol("kWasClean");
-    var Event = class {
+    var Event2 = class {
       /**
        * Create a new `Event`.
        *
@@ -47007,9 +47007,9 @@ var require_event_target = __commonJS({
         return this[kType];
       }
     };
-    Object.defineProperty(Event.prototype, "target", { enumerable: true });
-    Object.defineProperty(Event.prototype, "type", { enumerable: true });
-    var CloseEvent2 = class extends Event {
+    Object.defineProperty(Event2.prototype, "target", { enumerable: true });
+    Object.defineProperty(Event2.prototype, "type", { enumerable: true });
+    var CloseEvent3 = class extends Event2 {
       /**
        * Create a new `CloseEvent`.
        *
@@ -47048,10 +47048,10 @@ var require_event_target = __commonJS({
         return this[kWasClean];
       }
     };
-    Object.defineProperty(CloseEvent2.prototype, "code", { enumerable: true });
-    Object.defineProperty(CloseEvent2.prototype, "reason", { enumerable: true });
-    Object.defineProperty(CloseEvent2.prototype, "wasClean", { enumerable: true });
-    var ErrorEvent = class extends Event {
+    Object.defineProperty(CloseEvent3.prototype, "code", { enumerable: true });
+    Object.defineProperty(CloseEvent3.prototype, "reason", { enumerable: true });
+    Object.defineProperty(CloseEvent3.prototype, "wasClean", { enumerable: true });
+    var ErrorEvent2 = class extends Event2 {
       /**
        * Create a new `ErrorEvent`.
        *
@@ -47079,9 +47079,9 @@ var require_event_target = __commonJS({
         return this[kMessage];
       }
     };
-    Object.defineProperty(ErrorEvent.prototype, "error", { enumerable: true });
-    Object.defineProperty(ErrorEvent.prototype, "message", { enumerable: true });
-    var MessageEvent = class extends Event {
+    Object.defineProperty(ErrorEvent2.prototype, "error", { enumerable: true });
+    Object.defineProperty(ErrorEvent2.prototype, "message", { enumerable: true });
+    var MessageEvent = class extends Event2 {
       /**
        * Create a new `MessageEvent`.
        *
@@ -47132,7 +47132,7 @@ var require_event_target = __commonJS({
           };
         } else if (type === "close") {
           wrapper = function onClose(code, message) {
-            const event = new CloseEvent2("close", {
+            const event = new CloseEvent3("close", {
               code,
               reason: message.toString(),
               wasClean: this._closeFrameReceived && this._closeFrameSent
@@ -47142,7 +47142,7 @@ var require_event_target = __commonJS({
           };
         } else if (type === "error") {
           wrapper = function onError(error) {
-            const event = new ErrorEvent("error", {
+            const event = new ErrorEvent2("error", {
               error,
               message: error.message
             });
@@ -47151,7 +47151,7 @@ var require_event_target = __commonJS({
           };
         } else if (type === "open") {
           wrapper = function onOpen() {
-            const event = new Event("open");
+            const event = new Event2("open");
             event[kTarget] = this;
             callListener(handler, this, event);
           };
@@ -47183,9 +47183,9 @@ var require_event_target = __commonJS({
       }
     };
     module.exports = {
-      CloseEvent: CloseEvent2,
-      ErrorEvent,
-      Event,
+      CloseEvent: CloseEvent3,
+      ErrorEvent: ErrorEvent2,
+      Event: Event2,
       EventTarget,
       MessageEvent
     };
@@ -47368,7 +47368,7 @@ var require_websocket = __commonJS({
     var PerMessageDeflate2 = require_permessage_deflate();
     var Receiver2 = require_receiver();
     var Sender2 = require_sender();
-    var { isBlob } = require_validation();
+    var { isBlob: isBlob2 } = require_validation();
     var {
       BINARY_TYPES,
       CLOSE_TIMEOUT,
@@ -48151,7 +48151,7 @@ var require_websocket = __commonJS({
     }
     function sendAfterClose(websocket, data, cb) {
       if (data) {
-        const length = isBlob(data) ? data.size : toBuffer(data).length;
+        const length = isBlob2(data) ? data.size : toBuffer(data).length;
         if (websocket._socket) websocket._sender._bufferedBytes += length;
         else websocket._bufferedAmount += length;
       }
@@ -56150,10 +56150,10 @@ var require_segments = __commonJS({
       const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled());
       const nodes = buildNodes(segs);
       const graph = buildGraph(nodes, version3);
-      const path2 = dijkstra.find_path(graph.map, "start", "end");
+      const path4 = dijkstra.find_path(graph.map, "start", "end");
       const optimizedSegs = [];
-      for (let i = 1; i < path2.length - 1; i++) {
-        optimizedSegs.push(graph.table[path2[i]].node);
+      for (let i = 1; i < path4.length - 1; i++) {
+        optimizedSegs.push(graph.table[path4[i]].node);
       }
       return exports.fromArray(mergeSegments(optimizedSegs));
     };
@@ -58589,7 +58589,7 @@ var require_utils6 = __commonJS({
 // node_modules/qrcode/lib/renderer/png.js
 var require_png2 = __commonJS({
   "node_modules/qrcode/lib/renderer/png.js"(exports) {
-    var fs = __require("fs");
+    var fs3 = __require("fs");
     var PNG = require_png().PNG;
     var Utils = require_utils6();
     exports.render = function render(qrData, options) {
@@ -58630,7 +58630,7 @@ var require_png2 = __commonJS({
       });
       png.pack();
     };
-    exports.renderToFile = function renderToFile(path2, qrData, options, cb) {
+    exports.renderToFile = function renderToFile(path4, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
@@ -58641,7 +58641,7 @@ var require_png2 = __commonJS({
         called = true;
         cb.apply(null, args);
       };
-      const stream = fs.createWriteStream(path2);
+      const stream = fs3.createWriteStream(path4);
       stream.on("error", done);
       stream.on("close", done);
       exports.renderToFileStream(stream, qrData, options);
@@ -58703,14 +58703,14 @@ var require_utf8 = __commonJS({
       }
       return output;
     };
-    exports.renderToFile = function renderToFile(path2, qrData, options, cb) {
+    exports.renderToFile = function renderToFile(path4, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
       }
-      const fs = __require("fs");
+      const fs3 = __require("fs");
       const utf8 = exports.render(qrData, options);
-      fs.writeFile(path2, utf8, cb);
+      fs3.writeFile(path4, utf8, cb);
     };
   }
 });
@@ -58831,7 +58831,7 @@ var require_svg_tag = __commonJS({
       return str;
     }
     function qrToPath(data, size, margin) {
-      let path2 = "";
+      let path4 = "";
       let moveBy = 0;
       let newRow = false;
       let lineLength = 0;
@@ -58842,19 +58842,19 @@ var require_svg_tag = __commonJS({
         if (data[i]) {
           lineLength++;
           if (!(i > 0 && col > 0 && data[i - 1])) {
-            path2 += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
+            path4 += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
             moveBy = 0;
             newRow = false;
           }
           if (!(col + 1 < size && data[i + 1])) {
-            path2 += svgCmd("h", lineLength);
+            path4 += svgCmd("h", lineLength);
             lineLength = 0;
           }
         } else {
           moveBy++;
         }
       }
-      return path2;
+      return path4;
     }
     exports.render = function render(qrData, options, cb) {
       const opts = Utils.getOptions(options);
@@ -58862,10 +58862,10 @@ var require_svg_tag = __commonJS({
       const data = qrData.modules.data;
       const qrcodesize = size + opts.margin * 2;
       const bg = !opts.color.light.a ? "" : "<path " + getColorAttrib(opts.color.light, "fill") + ' d="M0 0h' + qrcodesize + "v" + qrcodesize + 'H0z"/>';
-      const path2 = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
+      const path4 = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
       const viewBox = 'viewBox="0 0 ' + qrcodesize + " " + qrcodesize + '"';
       const width = !opts.width ? "" : 'width="' + opts.width + '" height="' + opts.width + '" ';
-      const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path2 + "</svg>\n";
+      const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path4 + "</svg>\n";
       if (typeof cb === "function") {
         cb(null, svgTag);
       }
@@ -58879,15 +58879,15 @@ var require_svg = __commonJS({
   "node_modules/qrcode/lib/renderer/svg.js"(exports) {
     var svgTagRenderer = require_svg_tag();
     exports.render = svgTagRenderer.render;
-    exports.renderToFile = function renderToFile(path2, qrData, options, cb) {
+    exports.renderToFile = function renderToFile(path4, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
       }
-      const fs = __require("fs");
+      const fs3 = __require("fs");
       const svgTag = exports.render(qrData, options);
       const xmlStr = '<?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">' + svgTag;
-      fs.writeFile(path2, xmlStr, cb);
+      fs3.writeFile(path4, xmlStr, cb);
     };
   }
 });
@@ -59045,8 +59045,8 @@ var require_server = __commonJS({
         cb
       };
     }
-    function getTypeFromFilename(path2) {
-      return path2.slice((path2.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase();
+    function getTypeFromFilename(path4) {
+      return path4.slice((path4.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase();
     }
     function getRendererFromType(type) {
       switch (type) {
@@ -59110,17 +59110,17 @@ var require_server = __commonJS({
       const renderer = getRendererFromType(params.opts.type);
       return render(renderer.renderToBuffer, text, params);
     };
-    exports.toFile = function toFile(path2, text, opts, cb) {
-      if (typeof path2 !== "string" || !(typeof text === "string" || typeof text === "object")) {
+    exports.toFile = function toFile(path4, text, opts, cb) {
+      if (typeof path4 !== "string" || !(typeof text === "string" || typeof text === "object")) {
         throw new Error("Invalid argument");
       }
       if (arguments.length < 3 && !canPromise()) {
         throw new Error("Too few arguments provided");
       }
       const params = checkParams(text, opts, cb);
-      const type = params.opts.type || getTypeFromFilename(path2);
+      const type = params.opts.type || getTypeFromFilename(path4);
       const renderer = getRendererFromType(type);
-      const renderToFile = renderer.renderToFile.bind(null, path2);
+      const renderToFile = renderer.renderToFile.bind(null, path4);
       return render(renderToFile, text, params);
     };
     exports.toFileStream = function toFileStream(stream, text, opts) {
@@ -59167,8 +59167,8 @@ var env = {
   DEFAULT_COUNTRY_CODE: process.env.DEFAULT_COUNTRY_CODE || "+91",
   // Sarvam AI text-to-speech (voice announcements). Leave SARVAM_API_KEY empty to disable.
   SARVAM_API_KEY: process.env.SARVAM_API_KEY || "",
-  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || "bulbul:v3",
-  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || "aditya"
+  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
+  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational"
 };
 
 // node_modules/pg/esm/index.mjs
@@ -63165,8 +63165,8 @@ var IcebergError = class extends Error {
     return this.status === 419;
   }
 };
-function buildUrl(baseUrl, path2, query2) {
-  const url = new URL(path2, baseUrl);
+function buildUrl(baseUrl, path4, query2) {
+  const url = new URL(path4, baseUrl);
   if (query2) {
     for (const [key, value] of Object.entries(query2)) {
       if (value !== void 0) {
@@ -63196,12 +63196,12 @@ function createFetchClient(options) {
   return {
     async request({
       method,
-      path: path2,
+      path: path4,
       query: query2,
       body,
       headers
     }) {
-      const url = buildUrl(options.baseUrl, path2, query2);
+      const url = buildUrl(options.baseUrl, path4, query2);
       const authHeaders = await buildAuthHeaders(options.auth);
       const res = await fetchFn(url, {
         method,
@@ -63798,7 +63798,7 @@ var isValidBucketName = (bucketName) => {
   if (bucketName.includes("/") || bucketName.includes("\\")) return false;
   return /^[\w!.\*'() &$@=;:+,?-]+$/.test(bucketName);
 };
-var encodeStoragePath = (path2) => path2.split("/").map(encodeURIComponent).join("/");
+var encodeStoragePath = (path4) => path4.split("/").map(encodeURIComponent).join("/");
 var _getErrorMessage = (err) => {
   if (typeof err === "object" && err !== null) {
     const e = err;
@@ -63844,9 +63844,9 @@ var _getRequestParams = (method, options, parameters, body) => {
   if (options === null || options === void 0 ? void 0 : options.duplex) params.duplex = options.duplex;
   return _objectSpread22(_objectSpread22({}, params), parameters);
 };
-async function _handleRequest(fetcher, method, url, options, parameters, body, namespace) {
+async function _handleRequest(fetcher2, method, url, options, parameters, body, namespace) {
   return new Promise((resolve, reject) => {
-    fetcher(url, _getRequestParams(method, options, parameters, body)).then((result) => {
+    fetcher2(url, _getRequestParams(method, options, parameters, body)).then((result) => {
       if (!result.ok) throw result;
       if (options === null || options === void 0 ? void 0 : options.noResolveJson) return result;
       if (namespace === "vectors") {
@@ -63860,20 +63860,20 @@ async function _handleRequest(fetcher, method, url, options, parameters, body, n
 }
 function createFetchApi(namespace = "storage") {
   return {
-    get: async (fetcher, url, options, parameters) => {
-      return _handleRequest(fetcher, "GET", url, options, parameters, void 0, namespace);
+    get: async (fetcher2, url, options, parameters) => {
+      return _handleRequest(fetcher2, "GET", url, options, parameters, void 0, namespace);
     },
-    post: async (fetcher, url, body, options, parameters) => {
-      return _handleRequest(fetcher, "POST", url, options, parameters, body, namespace);
+    post: async (fetcher2, url, body, options, parameters) => {
+      return _handleRequest(fetcher2, "POST", url, options, parameters, body, namespace);
     },
-    put: async (fetcher, url, body, options, parameters) => {
-      return _handleRequest(fetcher, "PUT", url, options, parameters, body, namespace);
+    put: async (fetcher2, url, body, options, parameters) => {
+      return _handleRequest(fetcher2, "PUT", url, options, parameters, body, namespace);
     },
-    head: async (fetcher, url, options, parameters) => {
-      return _handleRequest(fetcher, "HEAD", url, _objectSpread22(_objectSpread22({}, options), {}, { noResolveJson: true }), parameters, void 0, namespace);
+    head: async (fetcher2, url, options, parameters) => {
+      return _handleRequest(fetcher2, "HEAD", url, _objectSpread22(_objectSpread22({}, options), {}, { noResolveJson: true }), parameters, void 0, namespace);
     },
-    remove: async (fetcher, url, body, options, parameters) => {
-      return _handleRequest(fetcher, "DELETE", url, options, parameters, body, namespace);
+    remove: async (fetcher2, url, body, options, parameters) => {
+      return _handleRequest(fetcher2, "DELETE", url, options, parameters, body, namespace);
     }
   };
 }
@@ -64069,7 +64069,7 @@ var StorageFileApi = class extends BaseApiClient {
   * @param path The relative file path. Should be of the format `folder/subfolder/filename.png`. The bucket must already exist before attempting to upload.
   * @param fileBody The body of the file to be stored in the bucket.
   */
-  async uploadOrUpdate(method, path2, fileBody, fileOptions) {
+  async uploadOrUpdate(method, path4, fileBody, fileOptions) {
     var _this = this;
     return _this.handleOperation(async () => {
       let body;
@@ -64086,7 +64086,7 @@ var StorageFileApi = class extends BaseApiClient {
         if ((typeof ReadableStream !== "undefined" && body instanceof ReadableStream || body && typeof body === "object" && "pipe" in body && typeof body.pipe === "function") && !options.duplex) options.duplex = "half";
       }
       if (fileOptions === null || fileOptions === void 0 ? void 0 : fileOptions.headers) for (const [key, value] of Object.entries(fileOptions.headers)) headers = setHeader(headers, key, value);
-      const cleanPath = _this._removeEmptyFolders(path2);
+      const cleanPath = _this._removeEmptyFolders(path4);
       const _path = _this._getFinalPath(cleanPath);
       const data = await (method == "PUT" ? put : post)(_this.fetch, `${_this.url}/object/${_path}`, body, _objectSpread22({ headers }, (options === null || options === void 0 ? void 0 : options.duplex) ? { duplex: options.duplex } : {}));
       return {
@@ -64163,8 +64163,8 @@ var StorageFileApi = class extends BaseApiClient {
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   * - For React Native, using either `Blob`, `File` or `FormData` does not work as intended. Upload file using `ArrayBuffer` from base64 file data instead, see example below.
   */
-  async upload(path2, fileBody, fileOptions) {
-    return this.uploadOrUpdate("POST", path2, fileBody, fileOptions);
+  async upload(path4, fileBody, fileOptions) {
+    return this.uploadOrUpdate("POST", path4, fileBody, fileOptions);
   }
   /**
   * Upload a file with a token generated from `createSignedUploadUrl`.
@@ -64204,9 +64204,9 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: none
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  async uploadToSignedUrl(path2, token, fileBody, fileOptions) {
+  async uploadToSignedUrl(path4, token, fileBody, fileOptions) {
     var _this3 = this;
-    const cleanPath = _this3._removeEmptyFolders(path2);
+    const cleanPath = _this3._removeEmptyFolders(path4);
     const _path = _this3._getFinalPath(cleanPath);
     const url = new URL(_this3.url + `/object/upload/sign/${_path}`);
     url.searchParams.set("token", token);
@@ -64268,10 +64268,10 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: `insert`
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  async createSignedUploadUrl(path2, options) {
+  async createSignedUploadUrl(path4, options) {
     var _this4 = this;
     return _this4.handleOperation(async () => {
-      let _path = _this4._getFinalPath(path2);
+      let _path = _this4._getFinalPath(path4);
       const headers = _objectSpread22({}, _this4.headers);
       if (options === null || options === void 0 ? void 0 : options.upsert) headers["x-upsert"] = "true";
       const data = await post(_this4.fetch, `${_this4.url}/object/upload/sign/${_path}`, {}, { headers });
@@ -64280,7 +64280,7 @@ var StorageFileApi = class extends BaseApiClient {
       if (!token) throw new StorageError("No token returned by API");
       return {
         signedUrl: url.toString(),
-        path: path2,
+        path: path4,
         token
       };
     });
@@ -64340,8 +64340,8 @@ var StorageFileApi = class extends BaseApiClient {
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   * - For React Native, using either `Blob`, `File` or `FormData` does not work as intended. Update file using `ArrayBuffer` from base64 file data instead, see example below.
   */
-  async update(path2, fileBody, fileOptions) {
-    return this.uploadOrUpdate("PUT", path2, fileBody, fileOptions);
+  async update(path4, fileBody, fileOptions) {
+    return this.uploadOrUpdate("PUT", path4, fileBody, fileOptions);
   }
   /**
   * Moves an existing file to a new path in the same bucket.
@@ -64514,10 +64514,10 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: `select`
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  async createSignedUrl(path2, expiresIn, options) {
+  async createSignedUrl(path4, expiresIn, options) {
     var _this8 = this;
     return _this8.handleOperation(async () => {
-      let _path = _this8._getFinalPath(path2);
+      let _path = _this8._getFinalPath(path4);
       const hasTransform = typeof (options === null || options === void 0 ? void 0 : options.transform) === "object" && options.transform !== null && Object.keys(options.transform).length > 0;
       let data = await post(_this8.fetch, `${_this8.url}/object/sign/${_path}`, _objectSpread22(_objectSpread22({ expiresIn }, hasTransform ? { transform: options.transform } : {}), (options === null || options === void 0 ? void 0 : options.versionId) != null ? { versionId: options.versionId } : {}), { headers: _this8.headers });
       const query2 = new URLSearchParams();
@@ -64652,14 +64652,14 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: `select`
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  download(path2, options, parameters) {
+  download(path4, options, parameters) {
     const renderPath = typeof (options === null || options === void 0 ? void 0 : options.transform) === "object" && options.transform !== null && Object.keys(options.transform).length > 0 ? "render/image/authenticated" : "object";
     const query2 = new URLSearchParams();
     if (options === null || options === void 0 ? void 0 : options.transform) this.applyTransformOptsToQuery(query2, options.transform);
     if ((options === null || options === void 0 ? void 0 : options.cacheNonce) != null) query2.set("cacheNonce", String(options.cacheNonce));
     if ((options === null || options === void 0 ? void 0 : options.versionId) != null) query2.set("versionId", String(options.versionId));
     const queryString = query2.toString();
-    const _path = this._getFinalPath(path2);
+    const _path = this._getFinalPath(path4);
     const downloadFn = () => get(this.fetch, `${this.url}/${renderPath}/${_path}${queryString ? `?${queryString}` : ""}`, {
       headers: this.headers,
       noResolveJson: true
@@ -64691,9 +64691,9 @@ var StorageFileApi = class extends BaseApiClient {
   * }
   * ```
   */
-  async info(path2, options) {
+  async info(path4, options) {
     var _this10 = this;
-    const _path = _this10._getFinalPath(path2);
+    const _path = _this10._getFinalPath(path4);
     const query2 = new URLSearchParams();
     if ((options === null || options === void 0 ? void 0 : options.versionId) != null) query2.set("versionId", String(options.versionId));
     const queryString = query2.toString();
@@ -64725,8 +64725,8 @@ var StorageFileApi = class extends BaseApiClient {
   *   .exists('folder/avatar1.png')
   * ```
   */
-  async exists(path2) {
-    const { error } = await this.info(path2);
+  async exists(path4) {
+    const { error } = await this.info(path4);
     if (!error) return {
       data: true,
       error: null
@@ -64797,8 +64797,8 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: none
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  getPublicUrl(path2, options) {
-    const _path = this._getFinalPath(path2);
+  getPublicUrl(path4, options) {
+    const _path = this._getFinalPath(path4);
     const query2 = new URLSearchParams();
     if (options === null || options === void 0 ? void 0 : options.download) query2.set("download", options.download === true ? "" : options.download);
     if (options === null || options === void 0 ? void 0 : options.transform) this.applyTransformOptsToQuery(query2, options.transform);
@@ -64898,10 +64898,10 @@ var StorageFileApi = class extends BaseApiClient {
   *   .purgeCache('folder/avatar1.png', { transformations: true })
   * ```
   */
-  async purgeCache(path2, options, parameters) {
+  async purgeCache(path4, options, parameters) {
     var _this13 = this;
     return _this13.handleOperation(async () => {
-      const _path = encodeStoragePath(_this13._getFinalPath(path2));
+      const _path = encodeStoragePath(_this13._getFinalPath(path4));
       const query2 = new URLSearchParams();
       if (options === null || options === void 0 ? void 0 : options.transformations) query2.set("transformations", "true");
       const queryString = query2.toString();
@@ -64999,13 +64999,13 @@ var StorageFileApi = class extends BaseApiClient {
   *   - `objects` table permissions: `select`
   * - Refer to the [Storage guide](/docs/guides/storage/security/access-control) on how access control works
   */
-  async list(path2, options, parameters) {
+  async list(path4, options, parameters) {
     var _this14 = this;
     return _this14.handleOperation(async () => {
       const sortBy = (options === null || options === void 0 ? void 0 : options.sortBy) ? _objectSpread22(_objectSpread22({}, DEFAULT_SEARCH_OPTIONS.sortBy), options.sortBy) : DEFAULT_SEARCH_OPTIONS.sortBy;
       const body = _objectSpread22(_objectSpread22(_objectSpread22({}, DEFAULT_SEARCH_OPTIONS), options), {}, {
         sortBy,
-        prefix: path2 || ""
+        prefix: path4 || ""
       });
       return await post(_this14.fetch, `${_this14.url}/object/list/${_this14.bucketId}`, body, { headers: _this14.headers }, parameters);
     });
@@ -65085,11 +65085,11 @@ var StorageFileApi = class extends BaseApiClient {
     if (typeof Buffer !== "undefined") return Buffer.from(data).toString("base64");
     return btoa(data);
   }
-  _getFinalPath(path2) {
-    return `${this.bucketId}/${path2.replace(/^\/+/, "")}`;
+  _getFinalPath(path4) {
+    return `${this.bucketId}/${path4.replace(/^\/+/, "")}`;
   }
-  _removeEmptyFolders(path2) {
-    return path2.replace(/^\/|\/$/g, "").replace(/\/+/g, "/");
+  _removeEmptyFolders(path4) {
+    return path4.replace(/^\/|\/$/g, "").replace(/\/+/g, "/");
   }
   /** Modifies the `query`, appending values the from `transform` */
   applyTransformOptsToQuery(query2, transform) {
@@ -68016,8 +68016,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path2, errorMaps, issueData } = params;
-  const fullPath = [...path2, ...issueData.path || []];
+  const { data, path: path4, errorMaps, issueData } = params;
+  const fullPath = [...path4, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -68133,11 +68133,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path2, key) {
+  constructor(parent, value, path4, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path2;
+    this._path = path4;
     this._key = key;
   }
   get path() {
@@ -74989,12 +74989,10232 @@ staffRouter.patch("/:id/status", resolveTenant, requireStaff(["manager"]), async
 // apps/api/src/modules/tts/tts.routes.ts
 var import_express12 = __toESM(require_express2());
 import crypto9 from "crypto";
+
+// node_modules/sarvamai/dist/esm/core/json.mjs
+var toJson = (value, replacer, space) => {
+  return JSON.stringify(value, replacer, space);
+};
+function fromJson(text, reviver) {
+  return JSON.parse(text, reviver);
+}
+
+// node_modules/sarvamai/dist/esm/errors/SarvamAIError.mjs
+var SarvamAIError = class extends Error {
+  constructor({ message, statusCode, body, rawResponse }) {
+    super(buildMessage({ message, statusCode, body }));
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+    this.statusCode = statusCode;
+    this.body = body;
+    this.rawResponse = rawResponse;
+  }
+};
+function buildMessage({ message, statusCode, body }) {
+  const lines = [];
+  if (message != null) {
+    lines.push(message);
+  }
+  if (statusCode != null) {
+    lines.push(`Status code: ${statusCode.toString()}`);
+  }
+  if (body != null) {
+    lines.push(`Body: ${toJson(body, void 0, 2)}`);
+  }
+  return lines.join("\n");
+}
+
+// node_modules/sarvamai/dist/esm/errors/SarvamAITimeoutError.mjs
+var SarvamAITimeoutError = class extends Error {
+  constructor(message) {
+    super(message);
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/BadGatewayError.mjs
+var BadGatewayError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "BadGatewayError",
+      statusCode: 502,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/BadRequestError.mjs
+var BadRequestError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "BadRequestError",
+      statusCode: 400,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/ConflictError.mjs
+var ConflictError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "ConflictError",
+      statusCode: 409,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/ContentTooLargeError.mjs
+var ContentTooLargeError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "ContentTooLargeError",
+      statusCode: 413,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/ForbiddenError.mjs
+var ForbiddenError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "ForbiddenError",
+      statusCode: 403,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/GatewayTimeoutError.mjs
+var GatewayTimeoutError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "GatewayTimeoutError",
+      statusCode: 504,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/InternalServerError.mjs
+var InternalServerError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "InternalServerError",
+      statusCode: 500,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/NotFoundError.mjs
+var NotFoundError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "NotFoundError",
+      statusCode: 404,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/PaymentRequiredError.mjs
+var PaymentRequiredError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "PaymentRequiredError",
+      statusCode: 402,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/ServiceUnavailableError.mjs
+var ServiceUnavailableError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "ServiceUnavailableError",
+      statusCode: 503,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/TooManyRequestsError.mjs
+var TooManyRequestsError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "TooManyRequestsError",
+      statusCode: 429,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/UnauthorizedError.mjs
+var UnauthorizedError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "UnauthorizedError",
+      statusCode: 401,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/errors/UnprocessableEntityError.mjs
+var UnprocessableEntityError = class extends SarvamAIError {
+  constructor(body, rawResponse) {
+    super({
+      message: "UnprocessableEntityError",
+      statusCode: 422,
+      body,
+      rawResponse
+    });
+    Object.setPrototypeOf(this, new.target.prototype);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
+    this.name = this.constructor.name;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/documentIntelligence/DocumentIntelligenceJob.mjs
+var __awaiter4 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DocumentIntelligenceJob = class {
+  constructor(client, jobId, options = {}) {
+    var _a, _b;
+    this._status = null;
+    this._client = client;
+    this._jobId = jobId;
+    this._pollingIntervalMs = (_a = options.pollingIntervalMs) !== null && _a !== void 0 ? _a : 2e3;
+    this._maxPollingAttempts = (_b = options.maxPollingAttempts) !== null && _b !== void 0 ? _b : 150;
+  }
+  /** The unique job ID */
+  get jobId() {
+    return this._jobId;
+  }
+  /** Alias for jobId (Python SDK compatibility) */
+  get job_id() {
+    return this._jobId;
+  }
+  /** The last fetched status (may be null if not yet polled) */
+  get status() {
+    return this._status;
+  }
+  /**
+   * Upload a file to the job using a presigned URL.
+   * Supports file path (Node.js) or File/Blob (browser).
+   */
+  uploadFile(file) {
+    return __awaiter4(this, void 0, void 0, function* () {
+      let filename;
+      let fileContent;
+      if (typeof file === "string") {
+        const fs3 = yield import("fs");
+        const path4 = yield import("path");
+        filename = path4.basename(file);
+        const buffer = yield fs3.promises.readFile(file);
+        fileContent = buffer;
+      } else if (file instanceof File) {
+        filename = file.name;
+        fileContent = file;
+      } else {
+        filename = "document.pdf";
+        fileContent = file;
+      }
+      const uploadResponse = yield this._client.getUploadLinks({
+        job_id: this._jobId,
+        files: [filename]
+      });
+      const uploadUrls = uploadResponse.upload_urls;
+      if (!uploadUrls || Object.keys(uploadUrls).length === 0) {
+        throw new Error("No upload URL returned from server");
+      }
+      const uploadInfo = Object.values(uploadUrls)[0];
+      if (!(uploadInfo === null || uploadInfo === void 0 ? void 0 : uploadInfo.file_url)) {
+        throw new Error("Invalid upload URL response");
+      }
+      const headers = {
+        "x-ms-blob-type": "BlockBlob"
+      };
+      if (uploadInfo.file_metadata) {
+        for (const [key, value] of Object.entries(uploadInfo.file_metadata)) {
+          if (typeof value === "string") {
+            headers[key] = value;
+          }
+        }
+      }
+      const response = yield fetch(uploadInfo.file_url, {
+        method: "PUT",
+        headers,
+        body: fileContent
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to upload file: ${response.status} ${response.statusText}`);
+      }
+    });
+  }
+  /**
+   * Start processing the job.
+   */
+  start() {
+    return __awaiter4(this, void 0, void 0, function* () {
+      const response = yield this._client.start(this._jobId);
+      this._status = response;
+      return response;
+    });
+  }
+  /**
+   * Get the current status of the job.
+   */
+  getStatus() {
+    return __awaiter4(this, void 0, void 0, function* () {
+      const response = yield this._client.getStatus(this._jobId);
+      this._status = response;
+      return response;
+    });
+  }
+  /**
+   * Poll until the job completes (Completed, PartiallyCompleted, or Failed).
+   */
+  waitUntilComplete() {
+    return __awaiter4(this, void 0, void 0, function* () {
+      const terminalStates = ["Completed", "PartiallyCompleted", "Failed"];
+      let attempts = 0;
+      while (attempts < this._maxPollingAttempts) {
+        const status = yield this.getStatus();
+        if (terminalStates.includes(status.job_state)) {
+          return status;
+        }
+        yield this._sleep(this._pollingIntervalMs);
+        attempts++;
+      }
+      throw new Error(`Job did not complete within ${this._maxPollingAttempts * this._pollingIntervalMs / 1e3} seconds`);
+    });
+  }
+  /**
+   * Get page-level metrics from the last status.
+   */
+  getPageMetrics() {
+    var _a, _b, _c, _d, _e, _f;
+    if (!this._status) {
+      throw new Error("No status available. Call getStatus() or waitUntilComplete() first.");
+    }
+    const jobDetails = (_a = this._status.job_details) === null || _a === void 0 ? void 0 : _a[0];
+    return {
+      totalPages: (_b = jobDetails === null || jobDetails === void 0 ? void 0 : jobDetails.total_pages) !== null && _b !== void 0 ? _b : 0,
+      pagesProcessed: (_c = jobDetails === null || jobDetails === void 0 ? void 0 : jobDetails.pages_processed) !== null && _c !== void 0 ? _c : 0,
+      pagesSucceeded: (_d = jobDetails === null || jobDetails === void 0 ? void 0 : jobDetails.pages_succeeded) !== null && _d !== void 0 ? _d : 0,
+      pagesFailed: (_e = jobDetails === null || jobDetails === void 0 ? void 0 : jobDetails.pages_failed) !== null && _e !== void 0 ? _e : 0,
+      pageErrors: (_f = jobDetails === null || jobDetails === void 0 ? void 0 : jobDetails.page_errors) !== null && _f !== void 0 ? _f : []
+    };
+  }
+  /**
+   * Download the output file(s) to the specified path.
+   * The output is a ZIP file containing the processed documents.
+   *
+   * @param outputPath - Path where the output file will be saved
+   * @returns The path to the downloaded file
+   */
+  downloadOutput(outputPath) {
+    return __awaiter4(this, void 0, void 0, function* () {
+      const downloadResponse = yield this._client.getDownloadLinks(this._jobId);
+      const downloadUrls = downloadResponse.download_urls;
+      if (!downloadUrls || Object.keys(downloadUrls).length === 0) {
+        throw new Error("No download URLs available. Job may not be complete.");
+      }
+      const downloadInfo = Object.values(downloadUrls)[0];
+      if (!(downloadInfo === null || downloadInfo === void 0 ? void 0 : downloadInfo.file_url)) {
+        throw new Error("Invalid download URL response");
+      }
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3e5);
+      try {
+        const response = yield fetch(downloadInfo.file_url, {
+          signal: controller.signal
+        });
+        if (!response.ok) {
+          throw new Error(`Failed to download file: ${response.status} ${response.statusText}`);
+        }
+        const arrayBuffer = yield response.arrayBuffer();
+        const content = new Uint8Array(arrayBuffer);
+        if (typeof window === "undefined") {
+          const fs3 = yield import("fs");
+          const path4 = yield import("path");
+          const outputDir = path4.dirname(outputPath);
+          if (outputDir) {
+            yield fs3.promises.mkdir(outputDir, { recursive: true });
+          }
+          yield fs3.promises.writeFile(outputPath, content);
+        } else {
+          const blob = new Blob([content], { type: "application/zip" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = outputPath;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        }
+        return outputPath;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    });
+  }
+  /**
+   * Get download links for the output files.
+   */
+  getDownloadLinks() {
+    return __awaiter4(this, void 0, void 0, function* () {
+      return this._client.getDownloadLinks(this._jobId);
+    });
+  }
+  _sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+};
+
+// node_modules/sarvamai/dist/esm/core/runtime/runtime.mjs
+var RUNTIME = evaluateRuntime();
+function evaluateRuntime() {
+  var _a, _b, _c, _d, _e;
+  const isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined";
+  if (isBrowser) {
+    return {
+      type: "browser",
+      version: window.navigator.userAgent
+    };
+  }
+  const isCloudflare = typeof globalThis !== "undefined" && ((_a = globalThis === null || globalThis === void 0 ? void 0 : globalThis.navigator) === null || _a === void 0 ? void 0 : _a.userAgent) === "Cloudflare-Workers";
+  if (isCloudflare) {
+    return {
+      type: "workerd"
+    };
+  }
+  const isEdgeRuntime = typeof EdgeRuntime === "string";
+  if (isEdgeRuntime) {
+    return {
+      type: "edge-runtime"
+    };
+  }
+  const isWebWorker = typeof self === "object" && typeof (self === null || self === void 0 ? void 0 : self.importScripts) === "function" && (((_b = self.constructor) === null || _b === void 0 ? void 0 : _b.name) === "DedicatedWorkerGlobalScope" || ((_c = self.constructor) === null || _c === void 0 ? void 0 : _c.name) === "ServiceWorkerGlobalScope" || ((_d = self.constructor) === null || _d === void 0 ? void 0 : _d.name) === "SharedWorkerGlobalScope");
+  if (isWebWorker) {
+    return {
+      type: "web-worker"
+    };
+  }
+  const isDeno = typeof Deno !== "undefined" && typeof Deno.version !== "undefined" && typeof Deno.version.deno !== "undefined";
+  if (isDeno) {
+    return {
+      type: "deno",
+      version: Deno.version.deno
+    };
+  }
+  const isBun = typeof Bun !== "undefined" && typeof Bun.version !== "undefined";
+  if (isBun) {
+    return {
+      type: "bun",
+      version: Bun.version
+    };
+  }
+  const isReactNative = typeof navigator !== "undefined" && (navigator === null || navigator === void 0 ? void 0 : navigator.product) === "ReactNative";
+  if (isReactNative) {
+    return {
+      type: "react-native"
+    };
+  }
+  const isNode = typeof process !== "undefined" && "version" in process && !!process.version && "versions" in process && !!((_e = process.versions) === null || _e === void 0 ? void 0 : _e.node);
+  if (isNode) {
+    return {
+      type: "node",
+      version: process.versions.node,
+      parsedVersion: Number(process.versions.node.split(".")[0])
+    };
+  }
+  return {
+    type: "unknown"
+  };
+}
+
+// node_modules/sarvamai/dist/esm/core/auth/NoOpAuthProvider.mjs
+var NoOpAuthProvider = class {
+  getAuthRequest() {
+    return Promise.resolve({ headers: {} });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/core/fetcher/EndpointSupplier.mjs
+var __awaiter5 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var EndpointSupplier = {
+  get: (supplier, arg) => __awaiter5(void 0, void 0, void 0, function* () {
+    if (typeof supplier === "function") {
+      return supplier(arg);
+    } else {
+      return supplier;
+    }
+  })
+};
+
+// node_modules/sarvamai/dist/esm/core/logging/logger.mjs
+var LogLevel = {
+  Debug: "debug",
+  Info: "info",
+  Warn: "warn",
+  Error: "error"
+};
+var logLevelMap = {
+  [LogLevel.Debug]: 1,
+  [LogLevel.Info]: 2,
+  [LogLevel.Warn]: 3,
+  [LogLevel.Error]: 4
+};
+var ConsoleLogger = class {
+  debug(message, ...args) {
+    console.debug(message, ...args);
+  }
+  info(message, ...args) {
+    console.info(message, ...args);
+  }
+  warn(message, ...args) {
+    console.warn(message, ...args);
+  }
+  error(message, ...args) {
+    console.error(message, ...args);
+  }
+};
+var Logger = class {
+  /**
+   * Creates a new logger instance.
+   * @param config - Logger configuration
+   */
+  constructor(config) {
+    this.level = logLevelMap[config.level];
+    this.logger = config.logger;
+    this.silent = config.silent;
+  }
+  /**
+   * Checks if a log level should be output based on configuration.
+   * @param level - The log level to check
+   * @returns True if the level should be logged
+   */
+  shouldLog(level) {
+    return !this.silent && this.level <= logLevelMap[level];
+  }
+  /**
+   * Checks if debug logging is enabled.
+   * @returns True if debug logs should be output
+   */
+  isDebug() {
+    return this.shouldLog(LogLevel.Debug);
+  }
+  /**
+   * Logs a debug message if debug logging is enabled.
+   * @param message - The message to log
+   * @param args - Additional arguments to log
+   */
+  debug(message, ...args) {
+    if (this.isDebug()) {
+      this.logger.debug(message, ...args);
+    }
+  }
+  /**
+   * Checks if info logging is enabled.
+   * @returns True if info logs should be output
+   */
+  isInfo() {
+    return this.shouldLog(LogLevel.Info);
+  }
+  /**
+   * Logs an info message if info logging is enabled.
+   * @param message - The message to log
+   * @param args - Additional arguments to log
+   */
+  info(message, ...args) {
+    if (this.isInfo()) {
+      this.logger.info(message, ...args);
+    }
+  }
+  /**
+   * Checks if warning logging is enabled.
+   * @returns True if warning logs should be output
+   */
+  isWarn() {
+    return this.shouldLog(LogLevel.Warn);
+  }
+  /**
+   * Logs a warning message if warning logging is enabled.
+   * @param message - The message to log
+   * @param args - Additional arguments to log
+   */
+  warn(message, ...args) {
+    if (this.isWarn()) {
+      this.logger.warn(message, ...args);
+    }
+  }
+  /**
+   * Checks if error logging is enabled.
+   * @returns True if error logs should be output
+   */
+  isError() {
+    return this.shouldLog(LogLevel.Error);
+  }
+  /**
+   * Logs an error message if error logging is enabled.
+   * @param message - The message to log
+   * @param args - Additional arguments to log
+   */
+  error(message, ...args) {
+    if (this.isError()) {
+      this.logger.error(message, ...args);
+    }
+  }
+};
+function createLogger(config) {
+  var _a, _b, _c;
+  if (config == null) {
+    return defaultLogger;
+  }
+  if (config instanceof Logger) {
+    return config;
+  }
+  config = config !== null && config !== void 0 ? config : {};
+  (_a = config.level) !== null && _a !== void 0 ? _a : config.level = LogLevel.Info;
+  (_b = config.logger) !== null && _b !== void 0 ? _b : config.logger = new ConsoleLogger();
+  (_c = config.silent) !== null && _c !== void 0 ? _c : config.silent = true;
+  return new Logger(config);
+}
+var defaultLogger = new Logger({
+  level: LogLevel.Info,
+  logger: new ConsoleLogger(),
+  silent: true
+});
+
+// node_modules/sarvamai/dist/esm/core/url/qs.mjs
+var defaultQsOptions = {
+  arrayFormat: "indices",
+  encode: true
+};
+function encodeValue(value, shouldEncode) {
+  if (value === void 0) {
+    return "";
+  }
+  if (value === null) {
+    return "";
+  }
+  const stringValue = String(value);
+  return shouldEncode ? encodeURIComponent(stringValue) : stringValue;
+}
+function stringifyObject(obj, prefix = "", options) {
+  const parts = [];
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}[${key}]` : key;
+    if (value === void 0) {
+      continue;
+    }
+    if (Array.isArray(value)) {
+      if (value.length === 0) {
+        continue;
+      }
+      for (let i = 0; i < value.length; i++) {
+        const item = value[i];
+        if (item === void 0) {
+          continue;
+        }
+        if (typeof item === "object" && !Array.isArray(item) && item !== null) {
+          const arrayKey = options.arrayFormat === "indices" ? `${fullKey}[${i}]` : fullKey;
+          parts.push(...stringifyObject(item, arrayKey, options));
+        } else {
+          const arrayKey = options.arrayFormat === "indices" ? `${fullKey}[${i}]` : fullKey;
+          const encodedKey = options.encode ? encodeURIComponent(arrayKey) : arrayKey;
+          parts.push(`${encodedKey}=${encodeValue(item, options.encode)}`);
+        }
+      }
+    } else if (typeof value === "object" && value !== null) {
+      if (Object.keys(value).length === 0) {
+        continue;
+      }
+      parts.push(...stringifyObject(value, fullKey, options));
+    } else {
+      const encodedKey = options.encode ? encodeURIComponent(fullKey) : fullKey;
+      parts.push(`${encodedKey}=${encodeValue(value, options.encode)}`);
+    }
+  }
+  return parts;
+}
+function toQueryString(obj, options) {
+  if (obj == null || typeof obj !== "object") {
+    return "";
+  }
+  const parts = stringifyObject(obj, "", Object.assign(Object.assign({}, defaultQsOptions), options));
+  return parts.join("&");
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/createRequestUrl.mjs
+function createRequestUrl(baseUrl, queryParameters) {
+  const queryString = toQueryString(queryParameters, { arrayFormat: "repeat" });
+  return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/BinaryResponse.mjs
+function getBinaryResponse(response) {
+  const binaryResponse = {
+    get bodyUsed() {
+      return response.bodyUsed;
+    },
+    stream: () => response.body,
+    arrayBuffer: response.arrayBuffer.bind(response),
+    blob: response.blob.bind(response)
+  };
+  if ("bytes" in response && typeof response.bytes === "function") {
+    binaryResponse.bytes = response.bytes.bind(response);
+  }
+  return binaryResponse;
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/getResponseBody.mjs
+var __awaiter6 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+function getResponseBody(response, responseType) {
+  return __awaiter6(this, void 0, void 0, function* () {
+    switch (responseType) {
+      case "binary-response":
+        return getBinaryResponse(response);
+      case "blob":
+        return yield response.blob();
+      case "arrayBuffer":
+        return yield response.arrayBuffer();
+      case "sse":
+        if (response.body == null) {
+          return {
+            ok: false,
+            error: {
+              reason: "body-is-null",
+              statusCode: response.status
+            }
+          };
+        }
+        return response.body;
+      case "streaming":
+        if (response.body == null) {
+          return {
+            ok: false,
+            error: {
+              reason: "body-is-null",
+              statusCode: response.status
+            }
+          };
+        }
+        return response.body;
+      case "text":
+        return yield response.text();
+    }
+    const text = yield response.text();
+    if (text.length > 0) {
+      try {
+        const responseBody = fromJson(text);
+        return responseBody;
+      } catch (_err) {
+        return {
+          ok: false,
+          error: {
+            reason: "non-json",
+            statusCode: response.status,
+            rawBody: text
+          }
+        };
+      }
+    }
+    return void 0;
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/getErrorResponseBody.mjs
+var __awaiter7 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+function getErrorResponseBody(response) {
+  return __awaiter7(this, void 0, void 0, function* () {
+    var _a, _b, _c;
+    let contentType = (_a = response.headers.get("Content-Type")) === null || _a === void 0 ? void 0 : _a.toLowerCase();
+    if (contentType == null || contentType.length === 0) {
+      return getResponseBody(response);
+    }
+    if (contentType.indexOf(";") !== -1) {
+      contentType = (_c = (_b = contentType.split(";")[0]) === null || _b === void 0 ? void 0 : _b.trim()) !== null && _c !== void 0 ? _c : "";
+    }
+    switch (contentType) {
+      case "application/hal+json":
+      case "application/json":
+      case "application/ld+json":
+      case "application/problem+json":
+      case "application/vnd.api+json":
+      case "text/json": {
+        const text = yield response.text();
+        return text.length > 0 ? fromJson(text) : void 0;
+      }
+      default:
+        if (contentType.startsWith("application/vnd.") && contentType.endsWith("+json")) {
+          const text = yield response.text();
+          return text.length > 0 ? fromJson(text) : void 0;
+        }
+        return yield response.text();
+    }
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/getFetchFn.mjs
+var __awaiter8 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+function getFetchFn() {
+  return __awaiter8(this, void 0, void 0, function* () {
+    return fetch;
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/getRequestBody.mjs
+var __awaiter9 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+function getRequestBody(_a) {
+  return __awaiter9(this, arguments, void 0, function* ({ body, type }) {
+    if (type === "form") {
+      return toQueryString(body, { arrayFormat: "repeat", encode: true });
+    }
+    if (type.includes("json")) {
+      return toJson(body);
+    } else {
+      return body;
+    }
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/Headers.mjs
+var Headers2;
+if (typeof globalThis.Headers !== "undefined") {
+  Headers2 = globalThis.Headers;
+} else {
+  Headers2 = class Headers3 {
+    constructor(init) {
+      this.headers = /* @__PURE__ */ new Map();
+      if (init) {
+        if (init instanceof Headers3) {
+          init.forEach((value, key) => this.append(key, value));
+        } else if (Array.isArray(init)) {
+          for (const [key, value] of init) {
+            if (typeof key === "string" && typeof value === "string") {
+              this.append(key, value);
+            } else {
+              throw new TypeError("Each header entry must be a [string, string] tuple");
+            }
+          }
+        } else {
+          for (const [key, value] of Object.entries(init)) {
+            if (typeof value === "string") {
+              this.append(key, value);
+            } else {
+              throw new TypeError("Header values must be strings");
+            }
+          }
+        }
+      }
+    }
+    append(name, value) {
+      const key = name.toLowerCase();
+      const existing = this.headers.get(key) || [];
+      this.headers.set(key, [...existing, value]);
+    }
+    delete(name) {
+      const key = name.toLowerCase();
+      this.headers.delete(key);
+    }
+    get(name) {
+      const key = name.toLowerCase();
+      const values = this.headers.get(key);
+      return values ? values.join(", ") : null;
+    }
+    has(name) {
+      const key = name.toLowerCase();
+      return this.headers.has(key);
+    }
+    set(name, value) {
+      const key = name.toLowerCase();
+      this.headers.set(key, [value]);
+    }
+    forEach(callbackfn, thisArg) {
+      const boundCallback = thisArg ? callbackfn.bind(thisArg) : callbackfn;
+      this.headers.forEach((values, key) => boundCallback(values.join(", "), key, this));
+    }
+    getSetCookie() {
+      return this.headers.get("set-cookie") || [];
+    }
+    *entries() {
+      for (const [key, values] of this.headers.entries()) {
+        yield [key, values.join(", ")];
+      }
+    }
+    *keys() {
+      yield* this.headers.keys();
+    }
+    *values() {
+      for (const values of this.headers.values()) {
+        yield values.join(", ");
+      }
+    }
+    [Symbol.iterator]() {
+      return this.entries();
+    }
+  };
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/signals.mjs
+var TIMEOUT = "timeout";
+function getTimeoutSignal(timeoutMs) {
+  const controller = new AbortController();
+  const abortId = setTimeout(() => controller.abort(TIMEOUT), timeoutMs);
+  return { signal: controller.signal, abortId };
+}
+function anySignal(...args) {
+  const signals = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+  const controller = new AbortController();
+  for (const signal of signals) {
+    if (signal.aborted) {
+      controller.abort(signal === null || signal === void 0 ? void 0 : signal.reason);
+      break;
+    }
+    signal.addEventListener("abort", () => controller.abort(signal === null || signal === void 0 ? void 0 : signal.reason), {
+      signal: controller.signal
+    });
+  }
+  return controller.signal;
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/makeRequest.mjs
+var __awaiter10 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var _cacheNoStoreSupported;
+function isCacheNoStoreSupported() {
+  if (_cacheNoStoreSupported != null) {
+    return _cacheNoStoreSupported;
+  }
+  try {
+    new Request("http://localhost", { cache: "no-store" });
+    _cacheNoStoreSupported = true;
+  } catch (_a) {
+    _cacheNoStoreSupported = false;
+  }
+  return _cacheNoStoreSupported;
+}
+var makeRequest = (fetchFn, url, method, headers, requestBody, timeoutMs, abortSignal, withCredentials, duplex, disableCache) => __awaiter10(void 0, void 0, void 0, function* () {
+  const signals = [];
+  let timeoutAbortId;
+  if (timeoutMs != null) {
+    const { signal, abortId } = getTimeoutSignal(timeoutMs);
+    timeoutAbortId = abortId;
+    signals.push(signal);
+  }
+  if (abortSignal != null) {
+    signals.push(abortSignal);
+  }
+  const newSignals = anySignal(signals);
+  const response = yield fetchFn(url, Object.assign({
+    method,
+    headers,
+    body: requestBody,
+    signal: newSignals,
+    credentials: withCredentials ? "include" : void 0,
+    // @ts-ignore
+    duplex
+  }, disableCache && isCacheNoStoreSupported() ? { cache: "no-store" } : {}));
+  if (timeoutAbortId != null) {
+    clearTimeout(timeoutAbortId);
+  }
+  return response;
+});
+
+// node_modules/sarvamai/dist/esm/core/fetcher/RawResponse.mjs
+var abortRawResponse = {
+  headers: new Headers2(),
+  redirected: false,
+  status: 499,
+  statusText: "Client Closed Request",
+  type: "error",
+  url: ""
+};
+var unknownRawResponse = {
+  headers: new Headers2(),
+  redirected: false,
+  status: 0,
+  statusText: "Unknown Error",
+  type: "error",
+  url: ""
+};
+function toRawResponse(response) {
+  return {
+    headers: response.headers,
+    redirected: response.redirected,
+    status: response.status,
+    statusText: response.statusText,
+    type: response.type,
+    url: response.url
+  };
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/requestWithRetries.mjs
+var __awaiter11 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var INITIAL_RETRY_DELAY = 1e3;
+var MAX_RETRY_DELAY = 6e4;
+var DEFAULT_MAX_RETRIES2 = 2;
+var JITTER_FACTOR = 0.2;
+function addPositiveJitter(delay) {
+  const jitterMultiplier = 1 + Math.random() * JITTER_FACTOR;
+  return delay * jitterMultiplier;
+}
+function addSymmetricJitter(delay) {
+  const jitterMultiplier = 1 + (Math.random() - 0.5) * JITTER_FACTOR;
+  return delay * jitterMultiplier;
+}
+function getRetryDelayFromHeaders(response, retryAttempt) {
+  const retryAfter = response.headers.get("Retry-After");
+  if (retryAfter) {
+    const retryAfterSeconds = parseInt(retryAfter, 10);
+    if (!Number.isNaN(retryAfterSeconds) && retryAfterSeconds > 0) {
+      return Math.min(retryAfterSeconds * 1e3, MAX_RETRY_DELAY);
+    }
+    const retryAfterDate = new Date(retryAfter);
+    if (!Number.isNaN(retryAfterDate.getTime())) {
+      const delay = retryAfterDate.getTime() - Date.now();
+      if (delay > 0) {
+        return Math.min(Math.max(delay, 0), MAX_RETRY_DELAY);
+      }
+    }
+  }
+  const rateLimitReset = response.headers.get("X-RateLimit-Reset");
+  if (rateLimitReset) {
+    const resetTime = parseInt(rateLimitReset, 10);
+    if (!Number.isNaN(resetTime)) {
+      const delay = resetTime * 1e3 - Date.now();
+      if (delay > 0) {
+        return addPositiveJitter(Math.min(delay, MAX_RETRY_DELAY));
+      }
+    }
+  }
+  return addSymmetricJitter(Math.min(INITIAL_RETRY_DELAY * Math.pow(2, retryAttempt), MAX_RETRY_DELAY));
+}
+function requestWithRetries(requestFn_1) {
+  return __awaiter11(this, arguments, void 0, function* (requestFn, maxRetries = DEFAULT_MAX_RETRIES2) {
+    let response = yield requestFn();
+    for (let i = 0; i < maxRetries; ++i) {
+      if ([408, 429].includes(response.status) || response.status >= 500) {
+        const delay = getRetryDelayFromHeaders(response, i);
+        yield new Promise((resolve) => setTimeout(resolve, delay));
+        response = yield requestFn();
+      } else {
+        break;
+      }
+    }
+    return response;
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/fetcher/Fetcher.mjs
+var __awaiter12 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SENSITIVE_HEADERS = /* @__PURE__ */ new Set([
+  "authorization",
+  "www-authenticate",
+  "x-api-key",
+  "api-key",
+  "apikey",
+  "x-api-token",
+  "x-auth-token",
+  "auth-token",
+  "cookie",
+  "set-cookie",
+  "proxy-authorization",
+  "proxy-authenticate",
+  "x-csrf-token",
+  "x-xsrf-token",
+  "x-session-token",
+  "x-access-token"
+]);
+function redactHeaders(headers) {
+  const filtered = {};
+  for (const [key, value] of headers instanceof Headers2 ? headers.entries() : Object.entries(headers)) {
+    if (SENSITIVE_HEADERS.has(key.toLowerCase())) {
+      filtered[key] = "[REDACTED]";
+    } else {
+      filtered[key] = value;
+    }
+  }
+  return filtered;
+}
+var SENSITIVE_QUERY_PARAMS = /* @__PURE__ */ new Set([
+  "api_key",
+  "api-key",
+  "apikey",
+  "token",
+  "access_token",
+  "access-token",
+  "auth_token",
+  "auth-token",
+  "password",
+  "passwd",
+  "secret",
+  "api_secret",
+  "api-secret",
+  "apisecret",
+  "key",
+  "session",
+  "session_id",
+  "session-id"
+]);
+function redactQueryParameters(queryParameters) {
+  if (queryParameters == null) {
+    return queryParameters;
+  }
+  const redacted = {};
+  for (const [key, value] of Object.entries(queryParameters)) {
+    if (SENSITIVE_QUERY_PARAMS.has(key.toLowerCase())) {
+      redacted[key] = "[REDACTED]";
+    } else {
+      redacted[key] = value;
+    }
+  }
+  return redacted;
+}
+function redactUrl(url) {
+  const protocolIndex = url.indexOf("://");
+  if (protocolIndex === -1)
+    return url;
+  const afterProtocol = protocolIndex + 3;
+  const pathStart = url.indexOf("/", afterProtocol);
+  let queryStart = url.indexOf("?", afterProtocol);
+  let fragmentStart = url.indexOf("#", afterProtocol);
+  const firstDelimiter = Math.min(pathStart === -1 ? url.length : pathStart, queryStart === -1 ? url.length : queryStart, fragmentStart === -1 ? url.length : fragmentStart);
+  let atIndex = -1;
+  for (let i = afterProtocol; i < firstDelimiter; i++) {
+    if (url[i] === "@") {
+      atIndex = i;
+    }
+  }
+  if (atIndex !== -1) {
+    url = `${url.slice(0, afterProtocol)}[REDACTED]@${url.slice(atIndex + 1)}`;
+  }
+  queryStart = url.indexOf("?");
+  if (queryStart === -1)
+    return url;
+  fragmentStart = url.indexOf("#", queryStart);
+  const queryEnd = fragmentStart !== -1 ? fragmentStart : url.length;
+  const queryString = url.slice(queryStart + 1, queryEnd);
+  if (queryString.length === 0)
+    return url;
+  const lower = queryString.toLowerCase();
+  const hasSensitive = lower.includes("token") || lower.includes("key") || lower.includes("password") || lower.includes("passwd") || lower.includes("secret") || lower.includes("session") || lower.includes("auth");
+  if (!hasSensitive) {
+    return url;
+  }
+  const redactedParams = [];
+  const params = queryString.split("&");
+  for (const param of params) {
+    const equalIndex = param.indexOf("=");
+    if (equalIndex === -1) {
+      redactedParams.push(param);
+      continue;
+    }
+    const key = param.slice(0, equalIndex);
+    let shouldRedact = SENSITIVE_QUERY_PARAMS.has(key.toLowerCase());
+    if (!shouldRedact && key.includes("%")) {
+      try {
+        const decodedKey = decodeURIComponent(key);
+        shouldRedact = SENSITIVE_QUERY_PARAMS.has(decodedKey.toLowerCase());
+      } catch (_a) {
+      }
+    }
+    redactedParams.push(shouldRedact ? `${key}=[REDACTED]` : param);
+  }
+  return url.slice(0, queryStart + 1) + redactedParams.join("&") + url.slice(queryEnd);
+}
+function getHeaders(args) {
+  return __awaiter12(this, void 0, void 0, function* () {
+    var _a;
+    const newHeaders = new Headers2();
+    newHeaders.set("Accept", args.responseType === "json" ? "application/json" : args.responseType === "text" ? "text/plain" : args.responseType === "sse" ? "text/event-stream" : "*/*");
+    if (args.body !== void 0 && args.contentType != null) {
+      newHeaders.set("Content-Type", args.contentType);
+    }
+    if (args.headers == null) {
+      return newHeaders;
+    }
+    for (const [key, value] of Object.entries(args.headers)) {
+      const result = yield EndpointSupplier.get(value, { endpointMetadata: (_a = args.endpointMetadata) !== null && _a !== void 0 ? _a : {} });
+      if (typeof result === "string") {
+        newHeaders.set(key, result);
+        continue;
+      }
+      if (result == null) {
+        continue;
+      }
+      newHeaders.set(key, `${result}`);
+    }
+    return newHeaders;
+  });
+}
+function fetcherImpl(args) {
+  return __awaiter12(this, void 0, void 0, function* () {
+    var _a, _b, _c;
+    const url = createRequestUrl(args.url, args.queryParameters);
+    const requestBody = yield getRequestBody({
+      body: args.body,
+      type: (_a = args.requestType) !== null && _a !== void 0 ? _a : "other"
+    });
+    const fetchFn = (_b = args.fetchFn) !== null && _b !== void 0 ? _b : yield getFetchFn();
+    const headers = yield getHeaders(args);
+    const logger = createLogger(args.logging);
+    if (logger.isDebug()) {
+      const metadata = {
+        method: args.method,
+        url: redactUrl(url),
+        headers: redactHeaders(headers),
+        queryParameters: redactQueryParameters(args.queryParameters),
+        hasBody: requestBody != null
+      };
+      logger.debug("Making HTTP request", metadata);
+    }
+    try {
+      const response = yield requestWithRetries(() => __awaiter12(this, void 0, void 0, function* () {
+        return makeRequest(fetchFn, url, args.method, headers, requestBody, args.timeoutMs, args.abortSignal, args.withCredentials, args.duplex, args.responseType === "streaming" || args.responseType === "sse");
+      }), args.maxRetries);
+      if (response.status >= 200 && response.status < 400) {
+        if (logger.isDebug()) {
+          const metadata = {
+            method: args.method,
+            url: redactUrl(url),
+            statusCode: response.status,
+            responseHeaders: redactHeaders(response.headers)
+          };
+          logger.debug("HTTP request succeeded", metadata);
+        }
+        const body = yield getResponseBody(response, args.responseType);
+        return {
+          ok: true,
+          body,
+          headers: response.headers,
+          rawResponse: toRawResponse(response)
+        };
+      } else {
+        if (logger.isError()) {
+          const metadata = {
+            method: args.method,
+            url: redactUrl(url),
+            statusCode: response.status,
+            responseHeaders: redactHeaders(Object.fromEntries(response.headers.entries()))
+          };
+          logger.error("HTTP request failed with error status", metadata);
+        }
+        return {
+          ok: false,
+          error: {
+            reason: "status-code",
+            statusCode: response.status,
+            body: yield getErrorResponseBody(response)
+          },
+          rawResponse: toRawResponse(response)
+        };
+      }
+    } catch (error) {
+      if ((_c = args.abortSignal) === null || _c === void 0 ? void 0 : _c.aborted) {
+        if (logger.isError()) {
+          const metadata = {
+            method: args.method,
+            url: redactUrl(url)
+          };
+          logger.error("HTTP request was aborted", metadata);
+        }
+        return {
+          ok: false,
+          error: {
+            reason: "unknown",
+            errorMessage: "The user aborted a request"
+          },
+          rawResponse: abortRawResponse
+        };
+      } else if (error instanceof Error && error.name === "AbortError") {
+        if (logger.isError()) {
+          const metadata = {
+            method: args.method,
+            url: redactUrl(url),
+            timeoutMs: args.timeoutMs
+          };
+          logger.error("HTTP request timed out", metadata);
+        }
+        return {
+          ok: false,
+          error: {
+            reason: "timeout"
+          },
+          rawResponse: abortRawResponse
+        };
+      } else if (error instanceof Error) {
+        if (logger.isError()) {
+          const metadata = {
+            method: args.method,
+            url: redactUrl(url),
+            errorMessage: error.message
+          };
+          logger.error("HTTP request failed with error", metadata);
+        }
+        return {
+          ok: false,
+          error: {
+            reason: "unknown",
+            errorMessage: error.message
+          },
+          rawResponse: unknownRawResponse
+        };
+      }
+      if (logger.isError()) {
+        const metadata = {
+          method: args.method,
+          url: redactUrl(url),
+          error: toJson(error)
+        };
+        logger.error("HTTP request failed with unknown error", metadata);
+      }
+      return {
+        ok: false,
+        error: {
+          reason: "unknown",
+          errorMessage: toJson(error)
+        },
+        rawResponse: unknownRawResponse
+      };
+    }
+  });
+}
+var fetcher = fetcherImpl;
+
+// node_modules/sarvamai/dist/esm/core/fetcher/HttpResponsePromise.mjs
+var __awaiter13 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var HttpResponsePromise = class _HttpResponsePromise extends Promise {
+  constructor(promise) {
+    super((resolve) => {
+      resolve(void 0);
+    });
+    this.innerPromise = promise;
+  }
+  /**
+   * Creates an `HttpResponsePromise` from a function that returns a promise.
+   *
+   * @param fn - A function that returns a promise resolving to a `WithRawResponse` object.
+   * @param args - Arguments to pass to the function.
+   * @returns An `HttpResponsePromise` instance.
+   */
+  static fromFunction(fn, ...args) {
+    return new _HttpResponsePromise(fn(...args));
+  }
+  /**
+   * Creates a function that returns an `HttpResponsePromise` from a function that returns a promise.
+   *
+   * @param fn - A function that returns a promise resolving to a `WithRawResponse` object.
+   * @returns A function that returns an `HttpResponsePromise` instance.
+   */
+  static interceptFunction(fn) {
+    return (...args) => {
+      return _HttpResponsePromise.fromPromise(fn(...args));
+    };
+  }
+  /**
+   * Creates an `HttpResponsePromise` from an existing promise.
+   *
+   * @param promise - A promise resolving to a `WithRawResponse` object.
+   * @returns An `HttpResponsePromise` instance.
+   */
+  static fromPromise(promise) {
+    return new _HttpResponsePromise(promise);
+  }
+  /**
+   * Creates an `HttpResponsePromise` from an executor function.
+   *
+   * @param executor - A function that takes resolve and reject callbacks to create a promise.
+   * @returns An `HttpResponsePromise` instance.
+   */
+  static fromExecutor(executor) {
+    const promise = new Promise(executor);
+    return new _HttpResponsePromise(promise);
+  }
+  /**
+   * Creates an `HttpResponsePromise` from a resolved result.
+   *
+   * @param result - A `WithRawResponse` object to resolve immediately.
+   * @returns An `HttpResponsePromise` instance.
+   */
+  static fromResult(result) {
+    const promise = Promise.resolve(result);
+    return new _HttpResponsePromise(promise);
+  }
+  unwrap() {
+    if (!this.unwrappedPromise) {
+      this.unwrappedPromise = this.innerPromise.then(({ data }) => data);
+    }
+    return this.unwrappedPromise;
+  }
+  /** @inheritdoc */
+  then(onfulfilled, onrejected) {
+    return this.unwrap().then(onfulfilled, onrejected);
+  }
+  /** @inheritdoc */
+  catch(onrejected) {
+    return this.unwrap().catch(onrejected);
+  }
+  /** @inheritdoc */
+  finally(onfinally) {
+    return this.unwrap().finally(onfinally);
+  }
+  /**
+   * Retrieves the data and raw response.
+   *
+   * @returns A promise resolving to a `WithRawResponse` object.
+   */
+  withRawResponse() {
+    return __awaiter13(this, void 0, void 0, function* () {
+      return yield this.innerPromise;
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/core/fetcher/Supplier.mjs
+var __awaiter14 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var Supplier = {
+  get: (supplier) => __awaiter14(void 0, void 0, void 0, function* () {
+    if (typeof supplier === "function") {
+      return supplier();
+    } else {
+      return supplier;
+    }
+  })
+};
+
+// node_modules/sarvamai/dist/esm/core/file/file.mjs
+var __awaiter15 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+function toMultipartDataPart(file) {
+  return __awaiter15(this, void 0, void 0, function* () {
+    const { data, filename, contentType } = yield getFileWithMetadata(file, {
+      noSniffFileSize: true
+    });
+    return {
+      data,
+      filename,
+      contentType
+    };
+  });
+}
+function getFileWithMetadata(file_1) {
+  return __awaiter15(this, arguments, void 0, function* (file, { noSniffFileSize } = {}) {
+    var _a, _b, _c, _d, _e;
+    if (isFileLike(file)) {
+      return getFileWithMetadata({
+        data: file
+      }, { noSniffFileSize });
+    }
+    if ("path" in file) {
+      const fs3 = yield import("fs");
+      if (!fs3 || !fs3.createReadStream) {
+        throw new Error("File path uploads are not supported in this environment.");
+      }
+      const data = fs3.createReadStream(file.path);
+      const contentLength = (_a = file.contentLength) !== null && _a !== void 0 ? _a : noSniffFileSize === true ? void 0 : yield tryGetFileSizeFromPath(file.path);
+      const filename = (_b = file.filename) !== null && _b !== void 0 ? _b : getNameFromPath(file.path);
+      return {
+        data,
+        filename,
+        contentType: file.contentType,
+        contentLength
+      };
+    }
+    if ("data" in file) {
+      const data = file.data;
+      const contentLength = (_c = file.contentLength) !== null && _c !== void 0 ? _c : yield tryGetContentLengthFromFileLike(data, {
+        noSniffFileSize
+      });
+      const filename = (_d = file.filename) !== null && _d !== void 0 ? _d : tryGetNameFromFileLike(data);
+      return {
+        data,
+        filename,
+        contentType: (_e = file.contentType) !== null && _e !== void 0 ? _e : tryGetContentTypeFromFileLike(data),
+        contentLength
+      };
+    }
+    throw new Error(`Invalid FileUpload of type ${typeof file}: ${JSON.stringify(file)}`);
+  });
+}
+function isFileLike(value) {
+  return isBuffer(value) || isArrayBufferView(value) || isArrayBuffer(value) || isUint8Array(value) || isBlob(value) || isFile(value) || isStreamLike(value) || isReadableStream(value);
+}
+function tryGetFileSizeFromPath(path4) {
+  return __awaiter15(this, void 0, void 0, function* () {
+    try {
+      const fs3 = yield import("fs");
+      if (!fs3 || !fs3.promises || !fs3.promises.stat) {
+        return void 0;
+      }
+      const fileStat = yield fs3.promises.stat(path4);
+      return fileStat.size;
+    } catch (_fallbackError) {
+      return void 0;
+    }
+  });
+}
+function tryGetNameFromFileLike(data) {
+  if (isNamedValue(data)) {
+    return data.name;
+  }
+  if (isPathedValue(data)) {
+    return getNameFromPath(data.path.toString());
+  }
+  return void 0;
+}
+function tryGetContentLengthFromFileLike(data_1) {
+  return __awaiter15(this, arguments, void 0, function* (data, { noSniffFileSize } = {}) {
+    if (isBuffer(data)) {
+      return data.length;
+    }
+    if (isArrayBufferView(data)) {
+      return data.byteLength;
+    }
+    if (isArrayBuffer(data)) {
+      return data.byteLength;
+    }
+    if (isBlob(data)) {
+      return data.size;
+    }
+    if (isFile(data)) {
+      return data.size;
+    }
+    if (noSniffFileSize === true) {
+      return void 0;
+    }
+    if (isPathedValue(data)) {
+      return yield tryGetFileSizeFromPath(data.path.toString());
+    }
+    return void 0;
+  });
+}
+function tryGetContentTypeFromFileLike(data) {
+  if (isBlob(data)) {
+    return data.type;
+  }
+  if (isFile(data)) {
+    return data.type;
+  }
+  return void 0;
+}
+function getNameFromPath(path4) {
+  const lastForwardSlash = path4.lastIndexOf("/");
+  const lastBackSlash = path4.lastIndexOf("\\");
+  const lastSlashIndex = Math.max(lastForwardSlash, lastBackSlash);
+  return lastSlashIndex >= 0 ? path4.substring(lastSlashIndex + 1) : path4;
+}
+function isNamedValue(value) {
+  return typeof value === "object" && value != null && "name" in value;
+}
+function isPathedValue(value) {
+  return typeof value === "object" && value != null && "path" in value;
+}
+function isStreamLike(value) {
+  return typeof value === "object" && value != null && ("read" in value || "pipe" in value);
+}
+function isReadableStream(value) {
+  return typeof value === "object" && value != null && "getReader" in value;
+}
+function isBuffer(value) {
+  return typeof Buffer !== "undefined" && Buffer.isBuffer && Buffer.isBuffer(value);
+}
+function isArrayBufferView(value) {
+  return typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView(value);
+}
+function isArrayBuffer(value) {
+  return typeof ArrayBuffer !== "undefined" && value instanceof ArrayBuffer;
+}
+function isUint8Array(value) {
+  return typeof Uint8Array !== "undefined" && value instanceof Uint8Array;
+}
+function isBlob(value) {
+  return typeof Blob !== "undefined" && value instanceof Blob;
+}
+function isFile(value) {
+  return typeof File !== "undefined" && value instanceof File;
+}
+
+// node_modules/sarvamai/dist/esm/core/form-data-utils/FormDataWrapper.mjs
+var __awaiter16 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var __asyncValues4 = function(o) {
+  if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+  var m = o[Symbol.asyncIterator], i;
+  return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+    return this;
+  }, i);
+  function verb(n) {
+    i[n] = o[n] && function(v) {
+      return new Promise(function(resolve, reject) {
+        v = o[n](v), settle(resolve, reject, v.done, v.value);
+      });
+    };
+  }
+  function settle(resolve, reject, d, v) {
+    Promise.resolve(v).then(function(v2) {
+      resolve({ value: v2, done: d });
+    }, reject);
+  }
+};
+function newFormData() {
+  return __awaiter16(this, void 0, void 0, function* () {
+    return new FormDataWrapper();
+  });
+}
+var FormDataWrapper = class {
+  constructor() {
+    this.fd = new FormData();
+  }
+  setup() {
+    return __awaiter16(this, void 0, void 0, function* () {
+    });
+  }
+  append(key, value) {
+    this.fd.append(key, String(value));
+  }
+  appendFile(key, value) {
+    return __awaiter16(this, void 0, void 0, function* () {
+      const { data, filename, contentType } = yield toMultipartDataPart(value);
+      const blob = yield convertToBlob(data, contentType);
+      if (filename) {
+        this.fd.append(key, blob, filename);
+      } else {
+        this.fd.append(key, blob);
+      }
+    });
+  }
+  getRequest() {
+    return {
+      body: this.fd,
+      headers: {},
+      duplex: "half"
+    };
+  }
+};
+function isStreamLike2(value) {
+  return typeof value === "object" && value != null && ("read" in value || "pipe" in value);
+}
+function isReadableStream2(value) {
+  return typeof value === "object" && value != null && "getReader" in value;
+}
+function isBuffer2(value) {
+  return typeof Buffer !== "undefined" && Buffer.isBuffer && Buffer.isBuffer(value);
+}
+function isArrayBufferView2(value) {
+  return ArrayBuffer.isView(value);
+}
+function streamToBuffer(stream) {
+  return __awaiter16(this, void 0, void 0, function* () {
+    var _a, stream_1, stream_1_1;
+    var _b, e_1, _c, _d;
+    if (RUNTIME.type === "node") {
+      const { Readable } = yield import("stream");
+      if (stream instanceof Readable) {
+        const chunks = [];
+        try {
+          for (_a = true, stream_1 = __asyncValues4(stream); stream_1_1 = yield stream_1.next(), _b = stream_1_1.done, !_b; _a = true) {
+            _d = stream_1_1.value;
+            _a = false;
+            const chunk = _d;
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          }
+        } catch (e_1_1) {
+          e_1 = { error: e_1_1 };
+        } finally {
+          try {
+            if (!_a && !_b && (_c = stream_1.return)) yield _c.call(stream_1);
+          } finally {
+            if (e_1) throw e_1.error;
+          }
+        }
+        return Buffer.concat(chunks);
+      }
+    }
+    if (isReadableStream2(stream)) {
+      const reader = stream.getReader();
+      const chunks = [];
+      try {
+        while (true) {
+          const { done, value } = yield reader.read();
+          if (done)
+            break;
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      const totalLength = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const result = new Uint8Array(totalLength);
+      let offset = 0;
+      for (const chunk of chunks) {
+        result.set(chunk, offset);
+        offset += chunk.length;
+      }
+      return Buffer.from(result);
+    }
+    throw new Error(`Unsupported stream type: ${typeof stream}. Expected Node.js Readable stream or Web ReadableStream.`);
+  });
+}
+function convertToBlob(value, contentType) {
+  return __awaiter16(this, void 0, void 0, function* () {
+    if (isStreamLike2(value) || isReadableStream2(value)) {
+      const buffer = yield streamToBuffer(value);
+      return new Blob([buffer], { type: contentType });
+    }
+    if (value instanceof Blob) {
+      return value;
+    }
+    if (isBuffer2(value)) {
+      return new Blob([value], { type: contentType });
+    }
+    if (value instanceof ArrayBuffer) {
+      return new Blob([value], { type: contentType });
+    }
+    if (isArrayBufferView2(value)) {
+      return new Blob([value], { type: contentType });
+    }
+    if (typeof value === "string") {
+      return new Blob([value], { type: contentType });
+    }
+    if (typeof value === "object" && value !== null) {
+      return new Blob([toJson(value)], { type: contentType !== null && contentType !== void 0 ? contentType : "application/json" });
+    }
+    return new Blob([String(value)], { type: contentType });
+  });
+}
+
+// node_modules/sarvamai/dist/esm/core/logging/index.mjs
+var logging_exports = {};
+__export(logging_exports, {
+  ConsoleLogger: () => ConsoleLogger,
+  LogLevel: () => LogLevel,
+  Logger: () => Logger,
+  createLogger: () => createLogger
+});
+
+// node_modules/sarvamai/dist/esm/core/url/index.mjs
+var url_exports = {};
+__export(url_exports, {
+  encodePathParam: () => encodePathParam,
+  join: () => join,
+  toQueryString: () => toQueryString
+});
+
+// node_modules/sarvamai/dist/esm/core/url/encodePathParam.mjs
+function encodePathParam(param) {
+  if (param === null) {
+    return "null";
+  }
+  const typeofParam = typeof param;
+  switch (typeofParam) {
+    case "undefined":
+      return "undefined";
+    case "string":
+    case "number":
+    case "boolean":
+      break;
+    default:
+      param = String(param);
+      break;
+  }
+  return encodeURIComponent(param);
+}
+
+// node_modules/sarvamai/dist/esm/core/url/join.mjs
+function join(base, ...segments) {
+  if (!base) {
+    return "";
+  }
+  if (segments.length === 0) {
+    return base;
+  }
+  if (base.includes("://")) {
+    let url;
+    try {
+      url = new URL(base);
+    } catch (_a) {
+      return joinPath(base, ...segments);
+    }
+    const lastSegment = segments[segments.length - 1];
+    const shouldPreserveTrailingSlash = lastSegment === null || lastSegment === void 0 ? void 0 : lastSegment.endsWith("/");
+    for (const segment of segments) {
+      const cleanSegment = trimSlashes(segment);
+      if (cleanSegment) {
+        url.pathname = joinPathSegments(url.pathname, cleanSegment);
+      }
+    }
+    if (shouldPreserveTrailingSlash && !url.pathname.endsWith("/")) {
+      url.pathname += "/";
+    }
+    return url.toString();
+  }
+  return joinPath(base, ...segments);
+}
+function joinPath(base, ...segments) {
+  if (segments.length === 0) {
+    return base;
+  }
+  let result = base;
+  const lastSegment = segments[segments.length - 1];
+  const shouldPreserveTrailingSlash = lastSegment === null || lastSegment === void 0 ? void 0 : lastSegment.endsWith("/");
+  for (const segment of segments) {
+    const cleanSegment = trimSlashes(segment);
+    if (cleanSegment) {
+      result = joinPathSegments(result, cleanSegment);
+    }
+  }
+  if (shouldPreserveTrailingSlash && !result.endsWith("/")) {
+    result += "/";
+  }
+  return result;
+}
+function joinPathSegments(left, right) {
+  if (left.endsWith("/")) {
+    return left + right;
+  }
+  return `${left}/${right}`;
+}
+function trimSlashes(str) {
+  if (!str)
+    return str;
+  let start = 0;
+  let end = str.length;
+  if (str.startsWith("/"))
+    start = 1;
+  if (str.endsWith("/"))
+    end = str.length - 1;
+  return start === 0 && end === str.length ? str : str.slice(start, end);
+}
+
+// node_modules/sarvamai/dist/esm/core/websocket/events.mjs
+var Event = class {
+  constructor(type, target) {
+    this.target = target;
+    this.type = type;
+  }
+};
+var ErrorEvent = class extends Event {
+  constructor(error, target) {
+    super("error", target);
+    this.message = error.message;
+    this.error = error;
+  }
+};
+var CloseEvent2 = class extends Event {
+  constructor(code = 1e3, reason = "", target) {
+    super("close", target);
+    this.wasClean = true;
+    this.code = code;
+    this.reason = reason;
+  }
+};
+
+// node_modules/sarvamai/dist/esm/core/websocket/ws.mjs
+var getGlobalWebSocket = () => {
+  if (typeof WebSocket !== "undefined") {
+    return WebSocket;
+  } else if (RUNTIME.type === "node") {
+    return import_websocket.default;
+  }
+  return void 0;
+};
+var isWebSocket = (w) => typeof w !== "undefined" && !!w && w.CLOSING === 2;
+var DEFAULT_OPTIONS = {
+  maxReconnectionDelay: 1e4,
+  minReconnectionDelay: 1e3 + Math.random() * 4e3,
+  minUptime: 5e3,
+  reconnectionDelayGrowFactor: 1.3,
+  connectionTimeout: 4e3,
+  maxRetries: Infinity,
+  maxEnqueuedMessages: Infinity,
+  startClosed: false,
+  debug: false
+};
+var ReconnectingWebSocket = class _ReconnectingWebSocket {
+  constructor({ url, protocols, options, headers, queryParameters }) {
+    this._listeners = {
+      error: [],
+      message: [],
+      open: [],
+      close: []
+    };
+    this._retryCount = -1;
+    this._shouldReconnect = true;
+    this._connectLock = false;
+    this._binaryType = "blob";
+    this._closeCalled = false;
+    this._messageQueue = [];
+    this.CONNECTING = _ReconnectingWebSocket.CONNECTING;
+    this.OPEN = _ReconnectingWebSocket.OPEN;
+    this.CLOSING = _ReconnectingWebSocket.CLOSING;
+    this.CLOSED = _ReconnectingWebSocket.CLOSED;
+    this.onclose = null;
+    this.onerror = null;
+    this.onmessage = null;
+    this.onopen = null;
+    this._handleOpen = (event) => {
+      this._debug("open event");
+      const { minUptime = DEFAULT_OPTIONS.minUptime } = this._options;
+      clearTimeout(this._connectTimeout);
+      this._uptimeTimeout = setTimeout(() => this._acceptOpen(), minUptime);
+      this._ws.binaryType = this._binaryType;
+      this._messageQueue.forEach((message) => {
+        var _a;
+        return (_a = this._ws) === null || _a === void 0 ? void 0 : _a.send(message);
+      });
+      this._messageQueue = [];
+      if (this.onopen) {
+        this.onopen(event);
+      }
+      this._listeners.open.forEach((listener) => this._callEventListener(event, listener));
+    };
+    this._handleMessage = (event) => {
+      this._debug("message event");
+      if (this.onmessage) {
+        this.onmessage(event);
+      }
+      this._listeners.message.forEach((listener) => this._callEventListener(event, listener));
+    };
+    this._handleError = (event) => {
+      this._debug("error event", event.message);
+      this._disconnect(void 0, event.message === "TIMEOUT" ? "timeout" : void 0);
+      if (this.onerror) {
+        this.onerror(event);
+      }
+      this._debug("exec error listeners");
+      this._listeners.error.forEach((listener) => this._callEventListener(event, listener));
+      this._connect();
+    };
+    this._handleClose = (event) => {
+      this._debug("close event");
+      this._clearTimeouts();
+      if (event.code === 1e3) {
+        this._shouldReconnect = false;
+      }
+      if (this._shouldReconnect) {
+        this._connect();
+      }
+      if (this.onclose) {
+        this.onclose(event);
+      }
+      this._listeners.close.forEach((listener) => this._callEventListener(event, listener));
+    };
+    this._url = url;
+    this._protocols = protocols;
+    this._options = options !== null && options !== void 0 ? options : DEFAULT_OPTIONS;
+    this._headers = headers;
+    this._queryParameters = queryParameters;
+    if (this._options.startClosed) {
+      this._shouldReconnect = false;
+    }
+    this._connect();
+  }
+  get binaryType() {
+    return this._ws ? this._ws.binaryType : this._binaryType;
+  }
+  set binaryType(value) {
+    this._binaryType = value;
+    if (this._ws) {
+      this._ws.binaryType = value;
+    }
+  }
+  /**
+   * Returns the number or connection retries
+   */
+  get retryCount() {
+    return Math.max(this._retryCount, 0);
+  }
+  /**
+   * The number of bytes of data that have been queued using calls to send() but not yet
+   * transmitted to the network. This value resets to zero once all queued data has been sent.
+   * This value does not reset to zero when the connection is closed; if you keep calling send(),
+   * this will continue to climb. Read only
+   */
+  get bufferedAmount() {
+    const bytes = this._messageQueue.reduce((acc, message) => {
+      if (typeof message === "string") {
+        acc += message.length;
+      } else if (message instanceof Blob) {
+        acc += message.size;
+      } else {
+        acc += message.byteLength;
+      }
+      return acc;
+    }, 0);
+    return bytes + (this._ws ? this._ws.bufferedAmount : 0);
+  }
+  /**
+   * The extensions selected by the server. This is currently only the empty string or a list of
+   * extensions as negotiated by the connection
+   */
+  get extensions() {
+    return this._ws ? this._ws.extensions : "";
+  }
+  /**
+   * A string indicating the name of the sub-protocol the server selected;
+   * this will be one of the strings specified in the protocols parameter when creating the
+   * WebSocket object
+   */
+  get protocol() {
+    return this._ws ? this._ws.protocol : "";
+  }
+  /**
+   * The current state of the connection; this is one of the Ready state constants
+   */
+  get readyState() {
+    if (this._ws) {
+      return this._ws.readyState;
+    }
+    return this._options.startClosed ? _ReconnectingWebSocket.CLOSED : _ReconnectingWebSocket.CONNECTING;
+  }
+  /**
+   * The URL as resolved by the constructor
+   */
+  get url() {
+    return this._ws ? this._ws.url : "";
+  }
+  /**
+   * Closes the WebSocket connection or connection attempt, if any. If the connection is already
+   * CLOSED, this method does nothing
+   */
+  close(code = 1e3, reason) {
+    this._closeCalled = true;
+    this._shouldReconnect = false;
+    this._clearTimeouts();
+    if (!this._ws) {
+      this._debug("close enqueued: no ws instance");
+      return;
+    }
+    if (this._ws.readyState === this.CLOSED) {
+      this._debug("close: already closed");
+      return;
+    }
+    this._ws.close(code, reason);
+  }
+  /**
+   * Closes the WebSocket connection or connection attempt and connects again.
+   * Resets retry counter;
+   */
+  reconnect(code, reason) {
+    this._shouldReconnect = true;
+    this._closeCalled = false;
+    this._retryCount = -1;
+    if (!this._ws || this._ws.readyState === this.CLOSED) {
+      this._connect();
+    } else {
+      this._disconnect(code, reason);
+      this._connect();
+    }
+  }
+  /**
+   * Enqueue specified data to be transmitted to the server over the WebSocket connection
+   */
+  send(data) {
+    if (this._ws && this._ws.readyState === this.OPEN) {
+      this._debug("send", data);
+      this._ws.send(data);
+    } else {
+      const { maxEnqueuedMessages = DEFAULT_OPTIONS.maxEnqueuedMessages } = this._options;
+      if (this._messageQueue.length < maxEnqueuedMessages) {
+        this._debug("enqueue", data);
+        this._messageQueue.push(data);
+      }
+    }
+  }
+  /**
+   * Register an event handler of a specific event type
+   */
+  addEventListener(type, listener) {
+    if (this._listeners[type]) {
+      this._listeners[type].push(listener);
+    }
+  }
+  dispatchEvent(event) {
+    const listeners = this._listeners[event.type];
+    if (listeners) {
+      for (const listener of listeners) {
+        this._callEventListener(event, listener);
+      }
+    }
+    return true;
+  }
+  /**
+   * Removes an event listener
+   */
+  removeEventListener(type, listener) {
+    if (this._listeners[type]) {
+      this._listeners[type] = this._listeners[type].filter(
+        // @ts-ignore
+        (l) => l !== listener
+      );
+    }
+  }
+  _debug(...args) {
+    if (this._options.debug) {
+      console.log.apply(console, ["RWS>", ...args]);
+    }
+  }
+  _getNextDelay() {
+    const { reconnectionDelayGrowFactor = DEFAULT_OPTIONS.reconnectionDelayGrowFactor, minReconnectionDelay = DEFAULT_OPTIONS.minReconnectionDelay, maxReconnectionDelay = DEFAULT_OPTIONS.maxReconnectionDelay } = this._options;
+    let delay = 0;
+    if (this._retryCount > 0) {
+      delay = minReconnectionDelay * Math.pow(reconnectionDelayGrowFactor, this._retryCount - 1);
+      if (delay > maxReconnectionDelay) {
+        delay = maxReconnectionDelay;
+      }
+    }
+    this._debug("next delay", delay);
+    return delay;
+  }
+  _wait() {
+    return new Promise((resolve) => {
+      setTimeout(resolve, this._getNextDelay());
+    });
+  }
+  _getNextUrl(urlProvider) {
+    if (typeof urlProvider === "string") {
+      return Promise.resolve(urlProvider);
+    }
+    if (typeof urlProvider === "function") {
+      const url = urlProvider();
+      if (typeof url === "string") {
+        return Promise.resolve(url);
+      }
+      if (url.then) {
+        return url;
+      }
+    }
+    throw Error("Invalid URL");
+  }
+  _connect() {
+    if (this._connectLock || !this._shouldReconnect) {
+      return;
+    }
+    this._connectLock = true;
+    const { maxRetries = DEFAULT_OPTIONS.maxRetries, connectionTimeout = DEFAULT_OPTIONS.connectionTimeout, WebSocket: WebSocket3 = getGlobalWebSocket() } = this._options;
+    if (this._retryCount >= maxRetries) {
+      this._debug("max retries reached", this._retryCount, ">=", maxRetries);
+      return;
+    }
+    this._retryCount++;
+    this._debug("connect", this._retryCount);
+    this._removeListeners();
+    if (!isWebSocket(WebSocket3)) {
+      throw Error("No valid WebSocket class provided");
+    }
+    this._wait().then(() => this._getNextUrl(this._url)).then((url) => {
+      if (this._closeCalled) {
+        return;
+      }
+      const options = {};
+      if (this._headers) {
+        options.headers = this._headers;
+      }
+      if (this._queryParameters && Object.keys(this._queryParameters).length > 0) {
+        const queryString = toQueryString(this._queryParameters, { arrayFormat: "repeat" });
+        if (queryString) {
+          url = `${url}?${queryString}`;
+        }
+      }
+      this._ws = new WebSocket3(url, this._protocols, options);
+      this._ws.binaryType = this._binaryType;
+      this._connectLock = false;
+      this._addListeners();
+      this._connectTimeout = setTimeout(() => this._handleTimeout(), connectionTimeout);
+    });
+  }
+  _handleTimeout() {
+    this._debug("timeout event");
+    this._handleError(new ErrorEvent(Error("TIMEOUT"), this));
+  }
+  _disconnect(code = 1e3, reason) {
+    this._clearTimeouts();
+    if (!this._ws) {
+      return;
+    }
+    this._removeListeners();
+    try {
+      this._ws.close(code, reason);
+      this._handleClose(new CloseEvent2(code, reason, this));
+    } catch (_error) {
+    }
+  }
+  _acceptOpen() {
+    this._debug("accept open");
+    this._retryCount = 0;
+  }
+  _callEventListener(event, listener) {
+    if ("handleEvent" in listener) {
+      listener.handleEvent(event);
+    } else {
+      listener(event);
+    }
+  }
+  _removeListeners() {
+    if (!this._ws) {
+      return;
+    }
+    this._debug("removeListeners");
+    this._ws.removeEventListener("open", this._handleOpen);
+    this._ws.removeEventListener("close", this._handleClose);
+    this._ws.removeEventListener("message", this._handleMessage);
+    this._ws.removeEventListener("error", this._handleError);
+  }
+  _addListeners() {
+    if (!this._ws) {
+      return;
+    }
+    this._debug("addListeners");
+    this._ws.addEventListener("open", this._handleOpen);
+    this._ws.addEventListener("close", this._handleClose);
+    this._ws.addEventListener("message", this._handleMessage);
+    this._ws.addEventListener("error", this._handleError);
+  }
+  _clearTimeouts() {
+    clearTimeout(this._connectTimeout);
+    clearTimeout(this._uptimeTimeout);
+  }
+};
+ReconnectingWebSocket.CONNECTING = 0;
+ReconnectingWebSocket.OPEN = 1;
+ReconnectingWebSocket.CLOSING = 2;
+ReconnectingWebSocket.CLOSED = 3;
+
+// node_modules/sarvamai/dist/esm/auth/HeaderAuthProvider.mjs
+var __awaiter17 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var PARAM_KEY = "apiSubscriptionKey";
+var ENV_HEADER_KEY = "SARVAM_API_KEY";
+var HEADER_NAME = "api-subscription-key";
+var HeaderAuthProvider = class _HeaderAuthProvider {
+  constructor(options) {
+    this.options = options;
+  }
+  static canCreate(options) {
+    var _a;
+    return (options === null || options === void 0 ? void 0 : options[PARAM_KEY]) != null || ((_a = process.env) === null || _a === void 0 ? void 0 : _a[ENV_HEADER_KEY]) != null;
+  }
+  getAuthRequest() {
+    return __awaiter17(this, arguments, void 0, function* ({ endpointMetadata } = {}) {
+      var _a, _b;
+      const headerValue = (_a = yield Supplier.get(this.options[PARAM_KEY])) !== null && _a !== void 0 ? _a : (_b = process.env) === null || _b === void 0 ? void 0 : _b[ENV_HEADER_KEY];
+      if (headerValue == null) {
+        throw new SarvamAIError({
+          message: _HeaderAuthProvider.AUTH_CONFIG_ERROR_MESSAGE
+        });
+      }
+      return {
+        headers: { [HEADER_NAME]: headerValue }
+      };
+    });
+  }
+};
+(function(HeaderAuthProvider2) {
+  HeaderAuthProvider2.AUTH_SCHEME = "ApiKeyAuth";
+  HeaderAuthProvider2.AUTH_CONFIG_ERROR_MESSAGE = `Please provide '${PARAM_KEY}' when initializing the client, or set the '${ENV_HEADER_KEY}' environment variable`;
+  function createInstance(options) {
+    return new HeaderAuthProvider2(options);
+  }
+  HeaderAuthProvider2.createInstance = createInstance;
+})(HeaderAuthProvider || (HeaderAuthProvider = {}));
+
+// node_modules/sarvamai/dist/esm/core/headers.mjs
+function mergeHeaders(...headersArray) {
+  const result = {};
+  for (const [key, value] of headersArray.filter((headers) => headers != null).flatMap((headers) => Object.entries(headers))) {
+    const insensitiveKey = key.toLowerCase();
+    if (value != null) {
+      result[insensitiveKey] = value;
+    } else if (insensitiveKey in result) {
+      delete result[insensitiveKey];
+    }
+  }
+  return result;
+}
+function mergeOnlyDefinedHeaders(...headersArray) {
+  const result = {};
+  for (const [key, value] of headersArray.filter((headers) => headers != null).flatMap((headers) => Object.entries(headers))) {
+    const insensitiveKey = key.toLowerCase();
+    if (value != null) {
+      result[insensitiveKey] = value;
+    }
+  }
+  return result;
+}
+
+// node_modules/sarvamai/dist/esm/BaseClient.mjs
+function normalizeClientOptions(options) {
+  const headers = mergeHeaders({
+    "X-Fern-Language": "JavaScript",
+    "X-Fern-SDK-Name": "sarvamai",
+    "X-Fern-SDK-Version": "1.1.19",
+    "User-Agent": "sarvamai/1.1.19",
+    "X-Fern-Runtime": RUNTIME.type,
+    "X-Fern-Runtime-Version": RUNTIME.version
+  }, options === null || options === void 0 ? void 0 : options.headers);
+  return Object.assign(Object.assign({}, options), { logging: logging_exports.createLogger(options === null || options === void 0 ? void 0 : options.logging), headers });
+}
+function normalizeClientOptionsWithAuth(options) {
+  var _a;
+  const normalized = normalizeClientOptions(options);
+  const normalizedWithNoOpAuthProvider = withNoOpAuthProvider(normalized);
+  (_a = normalized.authProvider) !== null && _a !== void 0 ? _a : normalized.authProvider = new HeaderAuthProvider(normalizedWithNoOpAuthProvider);
+  return normalized;
+}
+function withNoOpAuthProvider(options) {
+  return Object.assign(Object.assign({}, options), { authProvider: new NoOpAuthProvider() });
+}
+
+// node_modules/sarvamai/dist/esm/environments.mjs
+var SarvamAIEnvironment = {
+  Production: {
+    base: "https://api.sarvam.ai",
+    creative: "https://api.sarvam.ai/dubbing",
+    production: "wss://api.sarvam.ai"
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/chat/client/Client.mjs
+var __awaiter18 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var __await4 = function(v) {
+  return this instanceof __await4 ? (this.v = v, this) : new __await4(v);
+};
+var __asyncGenerator4 = function(thisArg, _arguments, generator) {
+  if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+  var g = generator.apply(thisArg, _arguments || []), i, q = [];
+  return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
+    return this;
+  }, i;
+  function awaitReturn(f) {
+    return function(v) {
+      return Promise.resolve(v).then(f, reject);
+    };
+  }
+  function verb(n, f) {
+    if (g[n]) {
+      i[n] = function(v) {
+        return new Promise(function(a, b) {
+          q.push([n, v, a, b]) > 1 || resume(n, v);
+        });
+      };
+      if (f) i[n] = f(i[n]);
+    }
+  }
+  function resume(n, v) {
+    try {
+      step(g[n](v));
+    } catch (e) {
+      settle(q[0][3], e);
+    }
+  }
+  function step(r) {
+    r.value instanceof __await4 ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r);
+  }
+  function fulfill(value) {
+    resume("next", value);
+  }
+  function reject(value) {
+    resume("throw", value);
+  }
+  function settle(f, v) {
+    if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
+  }
+};
+var ChatClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  completions(request, requestOptions) {
+    if (request.stream === true) {
+      return this.__completionsStream(request, requestOptions);
+    }
+    return HttpResponsePromise.fromPromise(this.__completions(request, requestOptions));
+  }
+  completionsV2(request, requestOptions) {
+    if (request.stream === true) {
+      return this.__completionsV2Stream(request, requestOptions);
+    }
+    return HttpResponsePromise.fromPromise(this.__completionsV2(request, requestOptions));
+  }
+  __completionsV2(request, requestOptions) {
+    return __awaiter18(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "v2/chat/completions"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        this._throwStatusCodeError(_response.error.statusCode, _response.error.body, _response.rawResponse);
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /v2/chat/completions.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  __completionsV2Stream(request, requestOptions) {
+    return __awaiter18(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = {};
+      for (const headers of [_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers]) {
+        if (!headers)
+          continue;
+        for (const [key, value] of Object.entries(headers)) {
+          if (value != null) {
+            _headers[key] = String(value);
+          }
+        }
+      }
+      _headers["Content-Type"] = "application/json";
+      _headers["Accept"] = "text/event-stream";
+      const baseUrl = (_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base;
+      const url = url_exports.join(baseUrl, "v2/chat/completions");
+      const fetchFn = (_e = (_d = this._options) === null || _d === void 0 ? void 0 : _d.fetch) !== null && _e !== void 0 ? _e : typeof fetch !== "undefined" ? fetch : void 0;
+      if (!fetchFn) {
+        throw new Error("No fetch function available. Please provide a fetch function in client options.");
+      }
+      const response = yield fetchFn(url, {
+        method: "POST",
+        headers: _headers,
+        body: JSON.stringify(request),
+        signal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal
+      });
+      if (!response.ok) {
+        let errorBody;
+        try {
+          errorBody = yield response.json();
+        } catch (_f) {
+          errorBody = yield response.text();
+        }
+        this._throwStatusCodeError(response.status, errorBody, toRawResponse(response));
+      }
+      if (!response.body) {
+        throw new SarvamAIError({ message: "Response body is null for streaming request." });
+      }
+      return this._parseSSEStream(response.body);
+    });
+  }
+  __completions(request, requestOptions) {
+    return __awaiter18(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "v1/chat/completions"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        this._throwStatusCodeError(_response.error.statusCode, _response.error.body, _response.rawResponse);
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /v1/chat/completions.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  __completionsStream(request, requestOptions) {
+    return __awaiter18(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = {};
+      if (_authRequest.headers) {
+        for (const [key, value] of Object.entries(_authRequest.headers)) {
+          if (value != null) {
+            _headers[key] = String(value);
+          }
+        }
+      }
+      if ((_a = this._options) === null || _a === void 0 ? void 0 : _a.headers) {
+        for (const [key, value] of Object.entries(this._options.headers)) {
+          if (value != null) {
+            _headers[key] = String(value);
+          }
+        }
+      }
+      if (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers) {
+        for (const [key, value] of Object.entries(requestOptions.headers)) {
+          if (value != null) {
+            _headers[key] = String(value);
+          }
+        }
+      }
+      _headers["Content-Type"] = "application/json";
+      _headers["Accept"] = "text/event-stream";
+      const baseUrl = (_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base;
+      const url = url_exports.join(baseUrl, "v1/chat/completions");
+      const fetchFn = (_e = (_d = this._options) === null || _d === void 0 ? void 0 : _d.fetch) !== null && _e !== void 0 ? _e : typeof fetch !== "undefined" ? fetch : void 0;
+      if (!fetchFn) {
+        throw new Error("No fetch function available. Please provide a fetch function in client options.");
+      }
+      const response = yield fetchFn(url, {
+        method: "POST",
+        headers: _headers,
+        body: JSON.stringify(request),
+        signal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal
+      });
+      if (!response.ok) {
+        let errorBody;
+        try {
+          errorBody = yield response.json();
+        } catch (_f) {
+          errorBody = yield response.text();
+        }
+        this._throwStatusCodeError(response.status, errorBody, toRawResponse(response));
+      }
+      if (!response.body) {
+        throw new SarvamAIError({
+          message: "Response body is null for streaming request."
+        });
+      }
+      return this._parseSSEStream(response.body);
+    });
+  }
+  _parseSSEStream(body) {
+    return __asyncGenerator4(this, arguments, function* _parseSSEStream_1() {
+      var _a;
+      const reader = body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      try {
+        while (true) {
+          const { done, value } = yield __await4(reader.read());
+          if (done)
+            break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = (_a = lines.pop()) !== null && _a !== void 0 ? _a : "";
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed)
+              continue;
+            if (trimmed.startsWith("data: ")) {
+              const dataStr = trimmed.slice(6);
+              if (dataStr.trim() === "[DONE]") {
+                return yield __await4(void 0);
+              }
+              try {
+                const chunk = JSON.parse(dataStr);
+                yield yield __await4(chunk);
+              } catch (_b) {
+                continue;
+              }
+            }
+          }
+        }
+        if (buffer.trim()) {
+          const trimmed = buffer.trim();
+          if (trimmed.startsWith("data: ")) {
+            const dataStr = trimmed.slice(6);
+            if (dataStr.trim() !== "[DONE]") {
+              try {
+                const chunk = JSON.parse(dataStr);
+                yield yield __await4(chunk);
+              } catch (_c) {
+              }
+            }
+          }
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    });
+  }
+  _throwStatusCodeError(statusCode, body, rawResponse) {
+    switch (statusCode) {
+      case 400:
+        throw new BadRequestError(body, rawResponse);
+      case 401:
+        throw new UnauthorizedError(body, rawResponse);
+      case 402:
+        throw new PaymentRequiredError(body, rawResponse);
+      case 403:
+        throw new ForbiddenError(body, rawResponse);
+      case 404:
+        throw new NotFoundError(body, rawResponse);
+      case 413:
+        throw new ContentTooLargeError(body, rawResponse);
+      case 422:
+        throw new UnprocessableEntityError(body, rawResponse);
+      case 429:
+        throw new TooManyRequestsError(body, rawResponse);
+      case 500:
+        throw new InternalServerError(body, rawResponse);
+      case 502:
+        throw new BadGatewayError(body, rawResponse);
+      case 503:
+        throw new ServiceUnavailableError(body, rawResponse);
+      case 504:
+        throw new GatewayTimeoutError(body, rawResponse);
+      default:
+        throw new SarvamAIError({
+          statusCode,
+          body,
+          rawResponse
+        });
+    }
+  }
+};
+
+// node_modules/sarvamai/dist/esm/errors/handleNonStatusCodeError.mjs
+function handleNonStatusCodeError(error, rawResponse, method, path4) {
+  switch (error.reason) {
+    case "non-json":
+      throw new SarvamAIError({
+        statusCode: error.statusCode,
+        body: error.rawBody,
+        rawResponse
+      });
+    case "body-is-null":
+      throw new SarvamAIError({
+        statusCode: error.statusCode,
+        rawResponse
+      });
+    case "timeout":
+      throw new SarvamAITimeoutError(`Timeout exceeded when calling ${method} ${path4}.`);
+    case "unknown":
+      throw new SarvamAIError({
+        message: error.errorMessage,
+        rawResponse
+      });
+    default:
+      throw new SarvamAIError({
+        message: "Unknown error",
+        rawResponse
+      });
+  }
+}
+
+// node_modules/sarvamai/dist/esm/api/resources/chatCompletion/client/Client.mjs
+var __awaiter19 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var ChatCompletionClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Lists the model IDs available for the V2 Chat Completion API.
+   *
+   * @param {ChatCompletionClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @example
+   *     await client.chatCompletion.listModelsV2()
+   */
+  listModelsV2(requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__listModelsV2(requestOptions));
+  }
+  __listModelsV2(requestOptions) {
+    return __awaiter19(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "v2/models"),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        throw new SarvamAIError({
+          statusCode: _response.error.statusCode,
+          body: _response.error.body,
+          rawResponse: _response.rawResponse
+        });
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/models");
+    });
+  }
+  /**
+   * Retrieves one served model by ID.
+   *
+   * @param {string} model_id - A model ID from `GET /v2/models`, e.g. `glm5.3`.
+   * @param {ChatCompletionClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.NotFoundError}
+   *
+   * @example
+   *     await client.chatCompletion.getModelV2("model_id")
+   */
+  getModelV2(model_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getModelV2(model_id, requestOptions));
+  }
+  __getModelV2(model_id, requestOptions) {
+    return __awaiter19(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `v2/models/${url_exports.encodePathParam(model_id)}`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/models/{model_id}");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/decisions/client/Client.mjs
+var __awaiter20 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DecisionsClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Answers a set of typed questions about one input and returns a calibrated probability for every allowed option. The model does not generate text, so there is nothing to parse.
+   *
+   * **Models:** `sarvam-prism` (serverless) and `clef` (Provisioned Throughput; also reads images).
+   *
+   * Requires `api-subscription-key`, or `Authorization: Bearer <key>`.
+   *
+   * **Question types:** `noul` (yes/no), `choice` (one of your options) and `score` (a level on your ordered scale).
+   *
+   * **Repeatability:** on `sarvam-prism`, probabilities can vary slightly between identical requests and the top answer is stable; the order of `choice` options does not affect the answer. On `clef`, identical requests return identical probabilities.
+   *
+   * **Images:** `clef` reads base64 images in `images`; image URLs return `400`. `sarvam-prism` refuses `images` (image URLs return `400`, inline images `422`).
+   *
+   * **Not supported:** streaming. `temperature` returns `422` on both models. `sarvam-prism` also refuses `max_tokens` and `stream` with `422`; `clef` accepts and ignores them. Unknown keys inside a question return `422`.
+   *
+   * **Limits:**
+   * - `sarvam-prism`: 32,768 tokens per question (state + question + options), 2–255 options per `choice`, and 2–10 levels per `score`. If any one question breaks a limit, the whole request fails with `422`.
+   * - `clef`: 65,536 tokens per request (state, every question and its options, and images), 1–255 options per `choice`, and 1–10 levels per `score`. A longer request fails with `400`.
+   *
+   * There is no cap on the number of questions, and the state is never truncated.
+   *
+   * **Timeout:** each request must finish within 60 seconds. A longer request fails with `503 model_overloaded`; split very large batches across several requests before retrying.
+   *
+   * **Errors:** every error carries a `message`, a `code` and a `request_id`. Validation errors also carry `param`, the path to the field at fault, such as `questions.urgent.noul.instruction`.
+   *
+   * @param {SarvamAI.SystemOneRequest} request
+   * @param {DecisionsClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.BadGatewayError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.decisions.create({
+   *         model: "sarvam-prism",
+   *         state: "My Stripe integration stopped working and all checkout payments are failing.",
+   *         questions: {
+   *             "urgent": {
+   *                 type: "noul"
+   *             },
+   *             "department": {
+   *                 type: "choice",
+   *                 criteria: {}
+   *             },
+   *             "severity": {
+   *                 type: "score",
+   *                 criteria: ["trivial", "minor", "moderate", "major", "critical"]
+   *             }
+   *         }
+   *     })
+   */
+  create(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+  }
+  __create(request, requestOptions) {
+    return __awaiter20(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "v2/systemone"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 502:
+            throw new BadGatewayError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/systemone");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/docAi/client/Client.mjs
+var __awaiter21 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DocAiClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Creates a direct-upload handle for a file to be processed later.
+   *
+   * **Flow:**
+   * 1. Call this endpoint with the MIME type you will upload (e.g. `application/pdf`).
+   * 2. Upload the file using the returned `method`, `url` and `headers` before `expires_at`.
+   * 3. Pass the returned `upload_id` through the `upload_ids` field on a later parse or extract job request.
+   *
+   * When `content_type` is set, the upload's `Content-Type` header must match it.
+   *
+   * @param {SarvamAI.DocAiPresignUploadRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.docAi.createUploadUrl()
+   */
+  createUploadUrl(request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__createUploadUrl(request, requestOptions));
+  }
+  __createUploadUrl() {
+    return __awaiter21(this, arguments, void 0, function* (request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/job/upload"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/doc-ai/v1/job/upload");
+    });
+  }
+  /**
+   * Creates and starts a parse job from files or pre-uploaded handles. Parse converts documents into structured HTML, Markdown, or JSON while preserving layout.
+   *
+   * **Input:** Exactly one of `file` and `upload_ids` must be provided. Use `POST /doc-ai/v1/job/upload` to obtain upload IDs.
+   *
+   * **Processing:** the job runs asynchronously. Poll `GET /doc-ai/v1/job/{job_id}/status` until a terminal status (`completed`, `partially_completed`, `failed`, `rejected`), then fetch output via the results or download-url endpoints.
+   *
+   * Parse JSON results include blocks with text, tag and bounding box.
+   *
+   * @param {SarvamAI.DocAiParseRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.ContentTooLargeError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.docAi.parse({})
+   */
+  parse(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__parse(request, requestOptions));
+  }
+  __parse(request, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      if (request.file != null) {
+        for (const _file of request.file) {
+          yield _body.appendFile("file", _file);
+        }
+      }
+      if (request.upload_ids != null) {
+        _body.append("upload_ids", request.upload_ids);
+      }
+      if (request.language != null) {
+        _body.append("language", request.language);
+      }
+      if (request.content_type != null) {
+        _body.append("content_type", request.content_type);
+      }
+      if (request.model != null) {
+        _body.append("model", request.model);
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/job/parse"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 413:
+            throw new ContentTooLargeError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/doc-ai/v1/job/parse");
+    });
+  }
+  /**
+   * Creates and starts an extract job from files or pre-uploaded handles. Extract pulls structured fields out of documents according to a schema.
+   *
+   * **Input:** Exactly one of `file` and `upload_ids` must be provided.
+   *
+   * **Schema:** exactly one of `schema` (inline JSON schema) and `config_id` (saved extraction configuration) is required.
+   *
+   * **Processing:** the job runs asynchronously. Poll `GET /doc-ai/v1/job/{job_id}/status` until a terminal status (`completed`, `partially_completed`, `failed`, `rejected`), then fetch output via the results or download-url endpoints.
+   *
+   * Extract results include `result`, plus `annotations` mirroring the result shape where every leaf has `confidence` and `sources`.
+   *
+   * @param {SarvamAI.DocAiExtractRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.ContentTooLargeError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.docAi.extract({
+   *         schema: "{\"type\":\"object\",\"properties\":{\"policy_number\":{\"type\":\"string\",\"description\":\"Insurance policy number\"},\"insured_name\":{\"type\":\"string\",\"description\":\"Name of the insured person\"},\"sum_insured\":{\"type\":\"number\",\"description\":\"Total sum insured, in INR\"}}}",
+   *         output_format: "json"
+   *     })
+   */
+  extract(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__extract(request, requestOptions));
+  }
+  __extract(request, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      if (request.file != null) {
+        for (const _file of request.file) {
+          yield _body.appendFile("file", _file);
+        }
+      }
+      if (request.upload_ids != null) {
+        _body.append("upload_ids", request.upload_ids);
+      }
+      if (request.schema != null) {
+        _body.append("schema", request.schema);
+      }
+      if (request.config_id != null) {
+        _body.append("config_id", request.config_id);
+      }
+      if (request.output_format != null) {
+        _body.append("output_format", request.output_format);
+      }
+      if (request.classification != null) {
+        _body.append("classification", request.classification);
+      }
+      if (request.model != null) {
+        _body.append("model", request.model);
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/job/extract"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 413:
+            throw new ContentTooLargeError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/doc-ai/v1/job/extract");
+    });
+  }
+  /**
+   * Creates a Classify job. Classify labels a document, or each page, against the categories you define, or suggests a document type when you supply none.
+   *
+   * **Input:** send `file` (PDF, PNG, JPEG or TIFF; repeat the field for up to 10 documents) or `upload_ids`, plus a JSON `request` with the options below. You can also send a JSON body with `input` set to `{"document_ref": "..."}` to classify a child document returned by Split.
+   *
+   * **Processing:** the job runs asynchronously. Poll `GET /doc-ai/v1/job/{job_id}/status` until it is `completed`, then fetch `GET /doc-ai/v1/job/{job_id}/results`. Add `?include=details` to the results for inspected pages, provenance and evidence.
+   *
+   * **Review:** `review_required` tells you whether a person should check the answer. `confidence` can be `null`; it is a token-based score, not a measured probability.
+   *
+   * @param {SarvamAI.DocAiClassifyRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ConflictError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.docAi.classify({
+   *         request: {}
+   *     })
+   */
+  classify(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__classify(request, requestOptions));
+  }
+  __classify(request, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      if (request.file != null) {
+        for (const _file of request.file) {
+          yield _body.appendFile("file", _file);
+        }
+      }
+      if (request.upload_ids != null) {
+        _body.append("upload_ids", request.upload_ids);
+      }
+      _body.append("request", toJson(request.request));
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({ "Idempotency-Key": request["Idempotency-Key"] }, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/job/classify"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 409:
+            throw new ConflictError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/doc-ai/v1/job/classify");
+    });
+  }
+  /**
+   * Creates a Split job. Split divides a bundle of pages into separate child documents, each with its original page numbers and a `document_ref` you can reuse in other requests.
+   *
+   * **Methods:** `fixed_pages` (equal page groups), `page_ranges` (you give the boundaries), `triggers` (split at QR codes, barcodes, blank pages, text or photos) and `semantic` (the model finds the boundaries).
+   *
+   * **Input:** send `file` (PDF, PNG, JPEG or TIFF; repeat the field for up to 10 documents) or `upload_ids`, plus a JSON `request`.
+   *
+   * **Processing:** the job runs asynchronously. Poll `GET /doc-ai/v1/job/{job_id}/status` until it is `completed`, then fetch `GET /doc-ai/v1/job/{job_id}/results`. `completed` means processing finished, not that every segment passed review: check each segment's `review.required`.
+   *
+   * @param {SarvamAI.DocAiSplitRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ConflictError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.docAi.split({
+   *         request: {}
+   *     })
+   */
+  split(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__split(request, requestOptions));
+  }
+  __split(request, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      if (request.file != null) {
+        for (const _file of request.file) {
+          yield _body.appendFile("file", _file);
+        }
+      }
+      if (request.upload_ids != null) {
+        _body.append("upload_ids", request.upload_ids);
+      }
+      _body.append("request", toJson(request.request));
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({ "Idempotency-Key": request["Idempotency-Key"] }, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/job/split"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 409:
+            throw new ConflictError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/doc-ai/v1/job/split");
+    });
+  }
+  /**
+   * Returns a job's status and page-level usage.
+   *
+   * **Terminal statuses:** `completed`, `partially_completed`, `failed`, `rejected`. Results and download URLs are only available after the job reaches a terminal status.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.NotFoundError}
+   *
+   * @example
+   *     await client.docAi.getStatus("job_id")
+   */
+  getStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getStatus(job_id, requestOptions));
+  }
+  __getStatus(job_id, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-ai/v1/job/${url_exports.encodePathParam(job_id)}/status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/doc-ai/v1/job/{job_id}/status");
+    });
+  }
+  /**
+   * Returns terminal job results. Results are never available while a job is running; requesting them before a terminal status returns `409`.
+   *
+   * **Parse results** include `job_id`, `type`, `status`, `usage` and `documents`.
+   *
+   * **Extract results** include `job_id`, `type`, `status`, `usage`, `result`, `annotations` and `version`. `annotations` mirrors the result shape; every leaf has `confidence` and `sources`.
+   *
+   * @param {string} job_id - The unique identifier of the job.
+   * @param {SarvamAI.DocAiGetResultsRequest} request
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ConflictError}
+   *
+   * @example
+   *     await client.docAi.getResults("20260707_6eb74174-e2c3-490d-afe5-d2e7e9e2b6c7", {
+   *         format: "json"
+   *     })
+   *
+   * @example
+   *     await client.docAi.getResults("20260707_9f1c2b3a-4d5e-6f70-8a9b-c0d1e2f3a4b5", {
+   *         format: "json"
+   *     })
+   *
+   * @example
+   *     await client.docAi.getResults("01a17998-120b-73dc-ad42-5cd66e0fe0ff")
+   *
+   * @example
+   *     await client.docAi.getResults("01a17998-07ef-7040-800d-745a95140cf5")
+   */
+  getResults(job_id, request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getResults(job_id, request, requestOptions));
+  }
+  __getResults(job_id_1) {
+    return __awaiter21(this, arguments, void 0, function* (job_id, request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { format, include } = request;
+      const _queryParams = {
+        format: format != null ? format : void 0,
+        include: include != null ? include : void 0
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-ai/v1/job/${url_exports.encodePathParam(job_id)}/results`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 409:
+            throw new ConflictError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/doc-ai/v1/job/{job_id}/results");
+    });
+  }
+  /**
+   * Creates a download URL for a completed job's output. Download the output using the returned `method`, `url` and `headers` before `expires_at`.
+   *
+   * Requesting a download URL before the job reaches a terminal status returns `409`.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ConflictError}
+   *
+   * @example
+   *     await client.docAi.getDownloadUrl("job_id")
+   */
+  getDownloadUrl(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getDownloadUrl(job_id, requestOptions));
+  }
+  __getDownloadUrl(job_id, requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-ai/v1/job/${url_exports.encodePathParam(job_id)}/download-url`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 409:
+            throw new ConflictError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/doc-ai/v1/job/{job_id}/download-url");
+    });
+  }
+  /**
+   * Returns the Classify and Split features, input formats, limits and options enabled on this deployment. Check it before using options such as `reasoning_input` image modes or photo triggers.
+   *
+   * @param {DocAiClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.UnauthorizedError}
+   *
+   * @example
+   *     await client.docAi.getCapabilities()
+   */
+  getCapabilities(requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getCapabilities(requestOptions));
+  }
+  __getCapabilities(requestOptions) {
+    return __awaiter21(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-ai/v1/capabilities"),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/doc-ai/v1/capabilities");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/documentIntelligence/client/Client.mjs
+var __awaiter22 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DocumentIntelligenceClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Creates a new document intelligence job.
+   *
+   * **Supported Languages (BCP-47 format):**
+   * - `hi-IN`: Hindi (default)
+   * - `en-IN`: English
+   * - `bn-IN`: Bengali
+   * - `gu-IN`: Gujarati
+   * - `kn-IN`: Kannada
+   * - `ml-IN`: Malayalam
+   * - `mr-IN`: Marathi
+   * - `or-IN`: Odia
+   * - `pa-IN`: Punjabi
+   * - `ta-IN`: Tamil
+   * - `te-IN`: Telugu
+   * - `ur-IN`: Urdu
+   * - `as-IN`: Assamese
+   * - `bodo-IN`: Bodo
+   * - `doi-IN`: Dogri
+   * - `ks-IN`: Kashmiri
+   * - `kok-IN`: Konkani
+   * - `mai-IN`: Maithili
+   * - `mni-IN`: Manipuri
+   * - `ne-IN`: Nepali
+   * - `sa-IN`: Sanskrit
+   * - `sat-IN`: Santali
+   * - `sd-IN`: Sindhi
+   *
+   * **Output Formats:**
+   * - `html`: Structured HTML with layout preservation (default)
+   * - `md`: Markdown format
+   *
+   * **Prompt Types:**
+   * Customize how specific content types are processed:
+   * - `default_ocr`: Standard text extraction (default for all text blocks)
+   * - `table_to_html`: Convert tables to HTML format
+   * - `table_to_markdown`: Convert tables to Markdown format
+   * - `chart_to_markdown`: Extract chart data as Markdown table
+   * - `chart_to_json`: Extract chart data as JSON
+   * - `describe_image`: Generate image caption
+   * - `caption_en`: Same as describe_image (English)
+   * - `caption_in`: Caption in document language
+   *
+   * **Webhook Callback:**
+   * Optionally provide a callback URL to receive notification when processing completes.
+   *
+   * @param {SarvamAI.DocumentIntelligenceJobRequest} request
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentIntelligence.initialise()
+   */
+  initialise(request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__initialise(request, requestOptions));
+  }
+  /**
+   * Creates a new document intelligence job with a fluent API (matching Python SDK).
+   *
+   * Returns a {@link DocumentIntelligenceJob} instance with convenience methods:
+   * - `uploadFile(path)` - Upload a file
+   * - `start()` - Start processing
+   * - `waitUntilComplete()` - Poll until done
+   * - `getPageMetrics()` - Get processing metrics
+   * - `downloadOutput(path)` - Download results
+   *
+   * @param {DocumentIntelligenceJobOptions} options - Job configuration options
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration
+   *
+   * @example
+   * ```typescript
+   * const job = await client.documentIntelligence.createJob({
+   *     language: "hi-IN",
+   *     outputFormat: "html"
+   * });
+   *
+   * await job.uploadFile("./document.pdf");
+   * await job.start();
+   * const status = await job.waitUntilComplete();
+   * console.log(`Completed: ${status.job_state}`);
+   *
+   * const metrics = job.getPageMetrics();
+   * console.log(`Processed ${metrics.pagesSucceeded} pages`);
+   *
+   * await job.downloadOutput("./output.html");
+   * ```
+   */
+  createJob() {
+    return __awaiter22(this, arguments, void 0, function* (options = {}, requestOptions) {
+      const request = {};
+      if (options.language || options.outputFormat) {
+        request.job_parameters = {
+          language: options.language,
+          output_format: options.outputFormat
+        };
+      }
+      const response = yield this.initialise(request, requestOptions);
+      return new DocumentIntelligenceJob(this, response.job_id, options);
+    });
+  }
+  __initialise() {
+    return __awaiter22(this, arguments, void 0, function* (request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-digitization/job/v1"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /doc-digitization/job/v1.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Returns presigned URLs for uploading input files.
+   *
+   * **File Constraints:**
+   * - Exactly one file required (PDF or ZIP)
+   * - PDF files: `.pdf` extension
+   * - ZIP files: `.zip` extension
+   *
+   * @param {SarvamAI.DocDigitizationUploadFilesRequest} request
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentIntelligence.getUploadLinks({
+   *         job_id: "job_id",
+   *         files: ["files"]
+   *     })
+   */
+  getUploadLinks(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getUploadLinks(request, requestOptions));
+  }
+  __getUploadLinks(request, requestOptions) {
+    return __awaiter22(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "doc-digitization/job/v1/upload-files"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /doc-digitization/job/v1/upload-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Validates the uploaded file and starts processing.
+   *
+   * **Validation Checks:**
+   * - File must be uploaded before starting
+   * - File size must not exceed 200 MB
+   * - PDF must be parseable by the PDF parser
+   * - ZIP must contain only JPEG/PNG images
+   * - ZIP must be flat (no nested folders beyond one level)
+   * - ZIP must contain at least one valid image
+   * - Page/image count must not exceed 500
+   * - User must have sufficient credits
+   *
+   * **Processing:**
+   * Job runs asynchronously. Poll the status endpoint or use webhook callback for completion notification.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentIntelligence.start("job_id")
+   */
+  start(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__start(job_id, requestOptions));
+  }
+  __start(job_id, requestOptions) {
+    return __awaiter22(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-digitization/job/v1/${url_exports.encodePathParam(job_id)}/start`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /doc-digitization/job/v1/{job_id}/start.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Returns the current status of a job with page-level metrics.
+   *
+   * **Job States:**
+   * - `Accepted`: Job created, awaiting file upload
+   * - `Pending`: File uploaded, waiting to start
+   * - `Running`: Processing in progress
+   * - `Completed`: All pages processed successfully
+   * - `PartiallyCompleted`: Some pages succeeded, some failed
+   * - `Failed`: All pages failed or job-level error
+   *
+   * **Page Metrics:**
+   * Response includes detailed progress: total pages, pages processed, succeeded, failed, and per-page errors.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentIntelligence.getStatus("job_id")
+   */
+  getStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getStatus(job_id, requestOptions));
+  }
+  __getStatus(job_id, requestOptions) {
+    return __awaiter22(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-digitization/job/v1/${url_exports.encodePathParam(job_id)}/status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling GET /doc-digitization/job/v1/{job_id}/status.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Returns presigned URLs for downloading output files.
+   *
+   * **Prerequisites:**
+   * - Job must be in `Completed` or `PartiallyCompleted` state
+   * - Failed jobs have no output available
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {DocumentIntelligenceClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentIntelligence.getDownloadLinks("job_id")
+   */
+  getDownloadLinks(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getDownloadLinks(job_id, requestOptions));
+  }
+  __getDownloadLinks(job_id, requestOptions) {
+    return __awaiter22(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `doc-digitization/job/v1/${url_exports.encodePathParam(job_id)}/download-files`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /doc-digitization/job/v1/{job_id}/download-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/documentTranslation/client/Client.mjs
+var __awaiter23 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DocumentTranslationClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * ## Document Translation
+   *
+   * Create a document translation job. Returns a `job_id` and a short-lived signed `upload_url`.
+   *
+   * **Flow:**
+   * 1. `POST /translate/document/jobs` with source/target languages and options.
+   * 2. `PUT` the raw file bytes to `upload_url` with header `Content-Type: <mime>`.
+   * 3. `POST /translate/document/jobs/{job_id}/start` to begin the pipeline.
+   * 4. Poll `GET /translate/document/jobs/{job_id}/live-status` until translation completes.
+   * 5. `POST /translate/document/jobs/{job_id}/export?lang=<code>` to enqueue an async export for each target language (exports in the uploaded file's format by default).
+   * 6. Poll `GET /translate/document/jobs/{job_id}/export/status` until `export_state` is `Completed`, then download from `download_url`.
+   *
+   * A single job translates into every language in `target_language_codes`. Exports run asynchronously — do not expect the download URL in the trigger response.
+   *
+   * @param {SarvamAI.CreateDocumentJobRequest} request
+   * @param {DocumentTranslationClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.documentTranslation.create({
+   *         job_name: "chapter1",
+   *         source_language_code: "en-IN",
+   *         target_language_codes: ["hi-IN", "ta-IN"],
+   *         original_filename: "chapter1.pdf",
+   *         genre: "NON_FICTION",
+   *         use_native_numerals: true
+   *     })
+   */
+  create(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+  }
+  __create(request, requestOptions) {
+    return __awaiter23(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "translate/document/jobs"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/translate/document/jobs");
+    });
+  }
+  /**
+   * Start the translation pipeline after the file has been uploaded to the signed `upload_url`. Idempotent.
+   *
+   * @param {string} job_id - The `job_id` returned by POST /translate/document/jobs.
+   * @param {DocumentTranslationClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.documentTranslation.start("550e8400-e29b-41d4-a716-446655440000")
+   */
+  start(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__start(job_id, requestOptions));
+  }
+  __start(job_id, requestOptions) {
+    return __awaiter23(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `translate/document/jobs/${url_exports.encodePathParam(job_id)}/start`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/translate/document/jobs/{job_id}/start");
+    });
+  }
+  /**
+   * Poll the progress of a document translation job.
+   *
+   * @param {string} job_id - The `job_id` returned by POST /translate/document/jobs.
+   * @param {DocumentTranslationClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.documentTranslation.getLiveStatus("550e8400-e29b-41d4-a716-446655440000")
+   *
+   * @example
+   *     await client.documentTranslation.getLiveStatus("660e8400-e29b-41d4-a716-446655440001")
+   */
+  getLiveStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getLiveStatus(job_id, requestOptions));
+  }
+  __getLiveStatus(job_id, requestOptions) {
+    return __awaiter23(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `translate/document/jobs/${url_exports.encodePathParam(job_id)}/live-status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/translate/document/jobs/{job_id}/live-status");
+    });
+  }
+  /**
+   * Enqueue an async export for one target language.
+   *
+   * Returns `202 Accepted` with `export_state=Pending`. Poll `GET /translate/document/jobs/{job_id}/export/status` until `export_state` is `Completed`, then download from `download_url`.
+   *
+   * - When `format` is omitted, the export uses the uploaded file's native format.
+   * - **PDF uploads** may optionally set `format` to `pdf`, `docx`, `html`, `txt`, or `epub`.
+   * - **Microsoft Office uploads** always export in the original format only (for example, xlsx in → xlsx out).
+   * - Optional `fit_line_height` / `fit_font_shrink` tune PDF/DOCX shrink-to-fit.
+   * - Returns `409` when an export for the same language and format is already `Pending` or `Running`.
+   *
+   * @param {string} job_id - The `job_id` returned by POST /translate/document/jobs.
+   * @param {SarvamAI.DocumentTranslationTriggerExportRequest} request
+   * @param {DocumentTranslationClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ConflictError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.documentTranslation.triggerExport("550e8400-e29b-41d4-a716-446655440000", {
+   *         lang: "hi-IN"
+   *     })
+   */
+  triggerExport(job_id, request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__triggerExport(job_id, request, requestOptions));
+  }
+  __triggerExport(job_id, request, requestOptions) {
+    return __awaiter23(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { lang, format, fit_line_height: fitLineHeight, fit_font_shrink: fitFontShrink } = request;
+      const _queryParams = {
+        lang,
+        format: format != null ? format : void 0,
+        fit_line_height: fitLineHeight,
+        fit_font_shrink: fitFontShrink
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `translate/document/jobs/${url_exports.encodePathParam(job_id)}/export`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 409:
+            throw new ConflictError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/translate/document/jobs/{job_id}/export");
+    });
+  }
+  /**
+   * Poll async export status and retrieve a signed `download_url` when `export_state` is `Completed`.
+   *
+   * Provide either `export_id` (from the trigger response) or `lang` (returns the latest export for that language).
+   *
+   * > Signed download URLs are time-limited (~24h). Re-fetch this endpoint for a fresh URL rather than caching long-term.
+   *
+   * @param {string} job_id - The `job_id` returned by POST /translate/document/jobs.
+   * @param {SarvamAI.DocumentTranslationGetExportStatusRequest} request
+   * @param {DocumentTranslationClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.documentTranslation.getExportStatus("550e8400-e29b-41d4-a716-446655440000", {
+   *         export_id: "exp_1a2b3c4d"
+   *     })
+   *
+   * @example
+   *     await client.documentTranslation.getExportStatus("550e8400-e29b-41d4-a716-446655440000", {
+   *         lang: "hi-IN"
+   *     })
+   */
+  getExportStatus(job_id, request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getExportStatus(job_id, request, requestOptions));
+  }
+  __getExportStatus(job_id_1) {
+    return __awaiter23(this, arguments, void 0, function* (job_id, request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { lang, export_id: exportId } = request;
+      const _queryParams = {
+        lang: lang != null ? lang : void 0,
+        export_id: exportId
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `translate/document/jobs/${url_exports.encodePathParam(job_id)}/export/status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/translate/document/jobs/{job_id}/export/status");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/dubbing/client/Client.mjs
+var __awaiter24 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var DubbingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * ## Creative Agents - Dubbing
+   *
+   * Create a dubbing job that translates a source video or audio file into one or more Indian languages, with optional voice cloning, watermark control, and translation-style (register) control.
+   *
+   * **Base URL:** `https://api.sarvam.ai/dubbing`.
+   * **Auth:** send your key in the `api-subscription-key` header, not `Authorization: Bearer`.
+   *
+   * This call only creates the job. It does not accept the media file. The response returns `data.job_id` and a short-lived signed `data.upload_url`. After that:
+   * 1. `PUT` the raw media bytes to `upload_url` with headers `Content-Type: <mime>` (e.g. `video/mp4`) and `x-ms-blob-type: BlockBlob`.
+   * 2. `POST /jobs/{job_id}/start` to begin the pipeline.
+   *
+   * A single job dubs into every language in `target_langs`, so you don't need a separate job per language.
+   *
+   * @param {SarvamAI.CreateDubbingJobRequest} request
+   * @param {DubbingClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.dubbing.create({
+   *         src_lang: "en-IN",
+   *         target_langs: ["hi-IN", "ta-IN", "te-IN"],
+   *         export_options: ["video", "audio", "srt"],
+   *         voice_cloning: true,
+   *         num_speakers: 1,
+   *         disable_watermark: true,
+   *         register: "modern-colloquial",
+   *         job_name: "segment1"
+   *     })
+   */
+  create(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+  }
+  __create(request, requestOptions) {
+    return __awaiter24(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).creative, "jobs"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/jobs");
+    });
+  }
+  /**
+   * Start a dubbing job once the media file has been uploaded to the signed `upload_url` returned by `POST /jobs`. The job status then moves from `queued` to `in_progress`, and finally to `completed` or `failed`.
+   *
+   * Keep `editor_flow` set to `false` (the default) when creating the job so exports auto-produce once the pipeline finishes.
+   *
+   * @param {string} job_id - The `job_id` returned by `POST /jobs`.
+   * @param {DubbingClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.dubbing.start("dub_5cb7faa6")
+   */
+  start(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__start(job_id, requestOptions));
+  }
+  __start(job_id, requestOptions) {
+    return __awaiter24(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).creative, `jobs/${url_exports.encodePathParam(job_id)}/start`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/jobs/{job_id}/start");
+    });
+  }
+  /**
+   * Poll the pipeline progress of a dubbing job. `data.status` moves from `queued` to `in_progress`, then to `completed` or `failed`.
+   *
+   * > **Note:** `live-status` is a progress signal only. The source of truth for downloadable outputs is `GET /jobs/{job_id}/export-status`. Each `(target_language, export_type)` export completes independently and carries its own `status` and `download_url`.
+   *
+   * @param {string} job_id - The `job_id` returned by `POST /jobs`.
+   * @param {DubbingClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.dubbing.getLiveStatus("dub_5cb7faa6")
+   */
+  getLiveStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getLiveStatus(job_id, requestOptions));
+  }
+  __getLiveStatus(job_id, requestOptions) {
+    return __awaiter24(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).creative, `jobs/${url_exports.encodePathParam(job_id)}/live-status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/jobs/{job_id}/live-status");
+    });
+  }
+  /**
+   * Retrieve the per-output export status for a dubbing job. Returns `data.exports[]`, one entry per `(target_language, export_type)` combination, each with its own `status` and signed `download_url`.
+   *
+   * **This is the source of truth for downloads.** Before downloading, confirm an entry's `status == "completed"` and use its `download_url`.
+   *
+   * > Signed download URLs are time-limited (~24h). Re-fetch this endpoint for a fresh URL rather than caching long-term.
+   *
+   * @param {string} job_id - The `job_id` returned by `POST /jobs`.
+   * @param {SarvamAI.DubbingGetExportStatusRequest} request
+   * @param {DubbingClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.dubbing.getExportStatus("dub_5cb7faa6", {
+   *         limit: 5
+   *     })
+   */
+  getExportStatus(job_id, request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getExportStatus(job_id, request, requestOptions));
+  }
+  __getExportStatus(job_id_1) {
+    return __awaiter24(this, arguments, void 0, function* (job_id, request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { limit } = request;
+      const _queryParams = {
+        limit
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).creative, `jobs/${url_exports.encodePathParam(job_id)}/export-status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/jobs/{job_id}/export-status");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/pronunciationDictionary/client/Client.mjs
+var __awaiter25 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var PronunciationDictionaryClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Retrieve a list of all pronunciation dictionary IDs associated with the authenticated user.
+   *
+   * @param {PronunciationDictionaryClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.pronunciationDictionary.list()
+   */
+  list(requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__list(requestOptions));
+  }
+  __list(requestOptions) {
+    return __awaiter25(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech/pronunciation-dictionary"),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/text-to-speech/pronunciation-dictionary");
+    });
+  }
+  /**
+   * Upload a `.json` file to create a new pronunciation dictionary. Only supported by **bulbul:v3** and **bulbul:v4-flash**.
+   *
+   * The file should contain a JSON object with a `pronunciations` key mapping language codes to word-pronunciation pairs. See the [Pronunciation Dictionary guide](/api-reference-docs/api-guides-tutorials/text-to-speech/pronunciation-dictionary) for format details and examples.
+   *
+   * The returned `dictionary_id` can be passed as `dict_id` in text-to-speech requests (REST, HTTP Stream, and WebSocket).
+   *
+   * **Limits:** Max 10 dictionaries per user, 100 words per dictionary, 1 MB file size.
+   *
+   * @param {SarvamAI.CreatePronunciationDictionaryRequest} request
+   * @param {PronunciationDictionaryClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.ContentTooLargeError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.pronunciationDictionary.create({
+   *         file: fs.createReadStream("/path/to/your/file")
+   *     })
+   */
+  create(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+  }
+  __create(request, requestOptions) {
+    return __awaiter25(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech/pronunciation-dictionary"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 413:
+            throw new ContentTooLargeError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/text-to-speech/pronunciation-dictionary");
+    });
+  }
+  /**
+   * Update an existing pronunciation dictionary by uploading a JSON file. You can add new words, change existing pronunciations, or both — entries not included in the uploaded file remain unchanged.
+   *
+   * **Limits:** Max 100 words per dictionary, 1 MB file size.
+   *
+   * The response includes the `dictionary_id` and the updated pronunciation mappings for verification.
+   *
+   * @param {SarvamAI.UpdatePronunciationDictionaryRequest} request
+   * @param {PronunciationDictionaryClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.ContentTooLargeError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.pronunciationDictionary.update({
+   *         file: fs.createReadStream("/path/to/your/file"),
+   *         dict_id: "p_5cb7faa6"
+   *     })
+   */
+  update(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
+  }
+  __update(request, requestOptions) {
+    return __awaiter25(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _queryParams = {
+        dict_id: request.dict_id
+      };
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech/pronunciation-dictionary"),
+        method: "PUT",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 413:
+            throw new ContentTooLargeError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/text-to-speech/pronunciation-dictionary");
+    });
+  }
+  /**
+   * Delete a pronunciation dictionary by its ID. Once deleted, the dictionary can no longer be referenced in text-to-speech requests.
+   *
+   * @param {SarvamAI.PronunciationDictionaryDeleteRequest} request
+   * @param {PronunciationDictionaryClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.pronunciationDictionary.delete({
+   *         dict_id: "dict_id"
+   *     })
+   */
+  delete(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
+  }
+  __delete(request, requestOptions) {
+    return __awaiter25(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { dict_id: dictId } = request;
+      const _queryParams = {
+        dict_id: dictId
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech/pronunciation-dictionary"),
+        method: "DELETE",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/text-to-speech/pronunciation-dictionary");
+    });
+  }
+  /**
+   * Retrieve the full pronunciation mappings for a specific dictionary by its ID.
+   *
+   * Returns the pronunciation data organized by language code, where each language contains word-to-pronunciation pairs.
+   *
+   * @param {string} dict_id
+   * @param {PronunciationDictionaryClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.pronunciationDictionary.get("dict_id")
+   */
+  get(dict_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__get(dict_id, requestOptions));
+  }
+  __get(dict_id, requestOptions) {
+    return __awaiter25(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `text-to-speech/pronunciation-dictionary/${url_exports.encodePathParam(dict_id)}`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/text-to-speech/pronunciation-dictionary/{dict_id}");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/responses/client/Client.mjs
+var __awaiter26 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var __await5 = function(v) {
+  return this instanceof __await5 ? (this.v = v, this) : new __await5(v);
+};
+var __asyncGenerator5 = function(thisArg, _arguments, generator) {
+  if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+  var g = generator.apply(thisArg, _arguments || []), i, q = [];
+  return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
+    return this;
+  }, i;
+  function awaitReturn(f) {
+    return function(v) {
+      return Promise.resolve(v).then(f, reject);
+    };
+  }
+  function verb(n, f) {
+    if (g[n]) {
+      i[n] = function(v) {
+        return new Promise(function(a, b) {
+          q.push([n, v, a, b]) > 1 || resume(n, v);
+        });
+      };
+      if (f) i[n] = f(i[n]);
+    }
+  }
+  function resume(n, v) {
+    try {
+      step(g[n](v));
+    } catch (e) {
+      settle(q[0][3], e);
+    }
+  }
+  function step(r) {
+    r.value instanceof __await5 ? Promise.resolve(r.value.v).then(fulfill, reject) : settle(q[0][2], r);
+  }
+  function fulfill(value) {
+    resume("next", value);
+  }
+  function reject(value) {
+    resume("throw", value);
+  }
+  function settle(f, v) {
+    if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
+  }
+};
+var ResponsesClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  create(request, requestOptions) {
+    if (request.stream === true) {
+      return this.__createStream(request, requestOptions);
+    }
+    return HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+  }
+  /**
+   * Create a streaming response. Prefer `create({ ..., stream: true })`; this
+   * alias is retained for parity with Fern-generated streaming clients.
+   */
+  createStream(request, requestOptions) {
+    return this.__createStream(Object.assign(Object.assign({}, request), { stream: true }), requestOptions);
+  }
+  __createStream(request, requestOptions) {
+    return __awaiter26(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = {};
+      for (const headers of [_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers]) {
+        if (!headers)
+          continue;
+        for (const [key, value] of Object.entries(headers)) {
+          if (value != null) {
+            _headers[key] = String(value);
+          }
+        }
+      }
+      _headers["Content-Type"] = "application/json";
+      _headers.Accept = "text/event-stream";
+      const baseUrl = (_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base;
+      const url = url_exports.join(baseUrl, "v2/responses");
+      const fetchFn = (_e = (_d = this._options) === null || _d === void 0 ? void 0 : _d.fetch) !== null && _e !== void 0 ? _e : typeof fetch !== "undefined" ? fetch : void 0;
+      if (!fetchFn) {
+        throw new Error("No fetch function available. Please provide a fetch function in client options.");
+      }
+      const response = yield fetchFn(url, {
+        method: "POST",
+        headers: _headers,
+        body: JSON.stringify(Object.assign(Object.assign({}, request), { stream: true })),
+        signal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal
+      });
+      const contentType = (_f = response.headers.get("content-type")) !== null && _f !== void 0 ? _f : "";
+      if (!response.ok && !contentType.includes("text/event-stream")) {
+        const errorText = yield response.text();
+        let errorBody = errorText;
+        try {
+          errorBody = JSON.parse(errorText);
+        } catch (_g) {
+        }
+        this._throwStatusCodeError(response.status, errorBody, toRawResponse(response));
+      }
+      if (!response.body) {
+        throw new SarvamAIError({ message: "Response body is null for streaming request." });
+      }
+      return this._parseSSEStream(response.body);
+    });
+  }
+  _parseSSEStream(body) {
+    return __asyncGenerator5(this, arguments, function* _parseSSEStream_1() {
+      var _a;
+      const reader = body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      try {
+        while (true) {
+          const { done, value } = yield __await5(reader.read());
+          if (done)
+            break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = (_a = lines.pop()) !== null && _a !== void 0 ? _a : "";
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith("data: "))
+              continue;
+            try {
+              yield yield __await5(JSON.parse(trimmed.slice(6)));
+            } catch (_b) {
+            }
+          }
+        }
+        const trailing = buffer.trim();
+        if (trailing.startsWith("data: ")) {
+          try {
+            yield yield __await5(JSON.parse(trailing.slice(6)));
+          } catch (_c) {
+          }
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    });
+  }
+  _throwStatusCodeError(statusCode, body, rawResponse) {
+    switch (statusCode) {
+      case 400:
+        throw new BadRequestError(body, rawResponse);
+      case 401:
+        throw new UnauthorizedError(body, rawResponse);
+      case 402:
+        throw new PaymentRequiredError(body, rawResponse);
+      case 403:
+        throw new ForbiddenError(body, rawResponse);
+      case 404:
+        throw new NotFoundError(body, rawResponse);
+      case 413:
+        throw new ContentTooLargeError(body, rawResponse);
+      case 422:
+        throw new UnprocessableEntityError(body, rawResponse);
+      case 429:
+        throw new TooManyRequestsError(body, rawResponse);
+      case 502:
+        throw new BadGatewayError(body, rawResponse);
+      case 503:
+        throw new ServiceUnavailableError(body, rawResponse);
+      default:
+        throw new SarvamAIError({ statusCode, body, rawResponse });
+    }
+  }
+  __create(request, requestOptions) {
+    return __awaiter26(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "v2/responses"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: Object.assign(Object.assign({}, request), { stream: false }),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 413:
+            throw new ContentTooLargeError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 502:
+            throw new BadGatewayError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/responses");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToText/client/Client.mjs
+var __awaiter27 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * ## Speech to Text API
+   *
+   * This API transcribes speech to text in multiple Indian languages and English. Supports transcription for interactive applications.
+   *
+   * ### Available Options:
+   * - **REST API** (Current Endpoint): For quick responses under 30 seconds with immediate results
+   * - **Batch API**: For longer audio files, [Follow This Documentation](https://docs.sarvam.ai/api-reference-docs/api-guides-tutorials/speech-to-text/batch-api)
+   *   - Supports diarization (speaker identification)
+   *
+   * ### Note:
+   * - Pricing differs for REST and Batch APIs
+   * - Diarization is only available in Batch API with separate pricing
+   * - Please refer to [here](https://docs.sarvam.ai/api-reference-docs/pricing) for detailed pricing information
+   *
+   * @param {SarvamAI.SpeechToTextTranscriptionRequest} request
+   * @param {SpeechToTextClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.speechToText.transcribe({
+   *         file: fs.createReadStream("/path/to/your/file")
+   *     })
+   */
+  transcribe(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__transcribe(request, requestOptions));
+  }
+  __transcribe(request, requestOptions) {
+    return __awaiter27(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      if (request.model != null) {
+        _body.append("model", request.model);
+      }
+      if (request.mode != null) {
+        _body.append("mode", request.mode);
+      }
+      if (request.language_code != null) {
+        _body.append("language_code", request.language_code);
+      }
+      if (request.with_timestamps != null) {
+        _body.append("with_timestamps", (_a = request.with_timestamps) === null || _a === void 0 ? void 0 : _a.toString());
+      }
+      if (request.input_audio_codec != null) {
+        _body.append("input_audio_codec", request.input_audio_codec);
+      }
+      if (request.keyterms != null) {
+        _body.append("keyterms", JSON.stringify(request.keyterms));
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_b = this._options) === null || _b === void 0 ? void 0 : _b.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_c = yield Supplier.get(this._options.baseUrl)) !== null && _c !== void 0 ? _c : ((_d = yield Supplier.get(this._options.environment)) !== null && _d !== void 0 ? _d : SarvamAIEnvironment.Production).base, "speech-to-text"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_g = (_e = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _e !== void 0 ? _e : (_f = this._options) === null || _f === void 0 ? void 0 : _f.timeoutInSeconds) !== null && _g !== void 0 ? _g : 60) * 1e3,
+        maxRetries: (_h = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _h !== void 0 ? _h : (_j = this._options) === null || _j === void 0 ? void 0 : _j.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_k = this._options) === null || _k === void 0 ? void 0 : _k.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/speech-to-text");
+    });
+  }
+  /**
+   * ## Speech to Text Translation API
+   *
+   * This API automatically detects the input language, transcribes the speech, and translates the text to English.
+   *
+   * ### Available Options:
+   * - **REST API** (Current Endpoint): For quick responses under 30 seconds with immediate results
+   * - **Batch API**: For longer audio files [Follow this documentation](https://docs.sarvam.ai/api-reference-docs/api-guides-tutorials/speech-to-text/batch-api)
+   *   - Supports diarization (speaker identification)
+   *
+   * ### Note:
+   * - Pricing differs for REST and Batch APIs
+   * - Diarization is only available in Batch API with separate pricing
+   * - Please refer to [here](https://docs.sarvam.ai/api-reference-docs/pricing) for detailed pricing information
+   *
+   * @param {SarvamAI.SpeechToTextTranslationRequest} request
+   * @param {SpeechToTextClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.speechToText.translate({
+   *         file: fs.createReadStream("/path/to/your/file")
+   *     })
+   */
+  translate(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__translate(request, requestOptions));
+  }
+  __translate(request, requestOptions) {
+    return __awaiter27(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      if (request.prompt != null) {
+        _body.append("prompt", request.prompt);
+      }
+      if (request.model != null) {
+        _body.append("model", request.model);
+      }
+      if (request.input_audio_codec != null) {
+        _body.append("input_audio_codec", request.input_audio_codec);
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text-translate"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/speech-to-text-translate");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextJob/client/SpeechToTextJobInstance.mjs
+import * as fs from "fs";
+import * as path2 from "path";
+var __awaiter28 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextJobInstance = class {
+  constructor(jobId, client) {
+    this._jobId = jobId;
+    this._client = client;
+  }
+  /**
+   * Returns the job ID associated with this job instance.
+   */
+  get jobId() {
+    return this._jobId;
+  }
+  /**
+   * Upload input audio files for the speech-to-text job.
+   *
+   * @param filePaths - Array of full paths to local audio files
+   * @param timeoutInSeconds - The maximum time to wait for the upload to complete (default: 60)
+   * @returns Promise<boolean> - True if all files are uploaded successfully
+   */
+  uploadFiles(filePaths_1) {
+    return __awaiter28(this, arguments, void 0, function* (filePaths, _timeoutInSeconds = 60) {
+      const fileNames = filePaths.map((p) => path2.basename(p));
+      const uploadLinksResponse = yield this._client.getUploadLinks({
+        job_id: this._jobId,
+        files: fileNames
+      });
+      for (const filePath of filePaths) {
+        const fileName = path2.basename(filePath);
+        const url = uploadLinksResponse.upload_urls[fileName].file_url;
+        const fileBuffer = fs.readFileSync(filePath);
+        const mimeType = this.getMimeType(filePath);
+        const response = yield fetch(url, {
+          method: "PUT",
+          body: fileBuffer,
+          headers: {
+            "x-ms-blob-type": "BlockBlob",
+            "Content-Type": mimeType
+          }
+        });
+        if (response.status < 200 || response.status > 226) {
+          throw new Error(`Upload failed for ${fileName}: ${response.status}`);
+        }
+      }
+      return true;
+    });
+  }
+  /**
+   * Polls job status until it completes or fails.
+   *
+   * @param pollIntervalSeconds - Time in seconds between polling attempts (default: 5)
+   * @param timeoutSeconds - Maximum time to wait for completion in seconds (default: 600)
+   * @returns Promise<SarvamAI.JobStatusResponse> - Final job status
+   * @throws Error if the job does not complete within the given timeout
+   */
+  waitUntilComplete() {
+    return __awaiter28(this, arguments, void 0, function* (pollIntervalSeconds = 5, timeoutSeconds = 600) {
+      const startTime = Date.now();
+      while (true) {
+        const status = yield this.getStatus();
+        const state = status.job_state.toLowerCase();
+        if (state === "completed" || state === "failed") {
+          return status;
+        }
+        if (Date.now() - startTime > timeoutSeconds * 1e3) {
+          throw new Error(`Job ${this._jobId} did not complete within ${timeoutSeconds} seconds.`);
+        }
+        yield new Promise((resolve) => setTimeout(resolve, pollIntervalSeconds * 1e3));
+      }
+    });
+  }
+  /**
+   * Get the mapping of input files to their corresponding output files.
+   *
+   * @returns Promise<Array<{input_file: string, output_file: string}>> - List of mappings
+   */
+  getOutputMappings() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const jobStatus = yield this.getStatus();
+      return (jobStatus.job_details || []).filter((detail) => detail.inputs && detail.outputs && detail.inputs.length > 0 && detail.outputs.length > 0 && detail.state === "Success").map((detail) => ({
+        input_file: detail.inputs[0].file_name,
+        output_file: detail.outputs[0].file_name
+      }));
+    });
+  }
+  /**
+   * Get detailed results for each file in the batch job.
+   *
+   * @returns Promise<{successful: Array<FileResult>, failed: Array<FileResult>}>
+   *   Object with 'successful' and 'failed' keys, each containing a list of file details.
+   *   Each file detail includes:
+   *   - file_name: Name of the input file
+   *   - status: Status of processing ('Success' or other states)
+   *   - error_message: Error message if failed (undefined if successful)
+   *   - output_file: Name of output file if successful (undefined if failed)
+   */
+  getFileResults() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const jobStatus = yield this.getStatus();
+      const results = {
+        successful: [],
+        failed: []
+      };
+      for (const detail of jobStatus.job_details || []) {
+        if (!detail.inputs || detail.inputs.length === 0) {
+          continue;
+        }
+        try {
+          const fileInfo = {
+            file_name: detail.inputs[0].file_name,
+            status: detail.state || "Unknown",
+            error_message: detail.error_message,
+            output_file: detail.outputs && detail.outputs.length > 0 ? detail.outputs[0].file_name : void 0
+          };
+          if (detail.state === "Success") {
+            results.successful.push(fileInfo);
+          } else {
+            results.failed.push(fileInfo);
+          }
+        } catch (error) {
+          continue;
+        }
+      }
+      return results;
+    });
+  }
+  /**
+   * Download output files to the specified directory.
+   *
+   * @param outputDir - Local directory where outputs will be saved
+   * @returns Promise<boolean> - True if all files downloaded successfully
+   * @throws Error if a file fails to download
+   */
+  downloadOutputs(outputDir) {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const mappings = yield this.getOutputMappings();
+      const fileNames = mappings.map((m) => m.output_file);
+      const downloadLinksResponse = yield this._client.getDownloadLinks({
+        job_id: this._jobId,
+        files: fileNames
+      });
+      if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+      }
+      for (const mapping of mappings) {
+        const url = downloadLinksResponse.download_urls[mapping.output_file].file_url;
+        const response = yield fetch(url);
+        if (response.status < 200 || response.status > 226) {
+          throw new Error(`Download failed for ${mapping.output_file}: ${response.status}`);
+        }
+        const outputPath = path2.join(outputDir, `${mapping.input_file}.json`);
+        const buffer = yield response.arrayBuffer();
+        fs.writeFileSync(outputPath, Buffer.from(buffer));
+      }
+      return true;
+    });
+  }
+  /**
+   * Retrieve the current status of the job.
+   */
+  getStatus() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const response = yield this._client.getStatus(this._jobId);
+      return response;
+    });
+  }
+  /**
+   * Start the speech-to-text job processing.
+   */
+  start() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const response = yield this._client.start(this._jobId);
+      return response;
+    });
+  }
+  /**
+   * Check if the job exists in the system.
+   */
+  exists() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      try {
+        yield this.getStatus();
+        return true;
+      } catch (error) {
+        if (error.statusCode && (error.statusCode === 404 || error.statusCode === 400)) {
+          return false;
+        }
+        throw error;
+      }
+    });
+  }
+  /**
+   * Check if the job is either completed or failed.
+   */
+  isComplete() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      const state = status.job_state.toLowerCase();
+      return state === "completed" || state === "failed";
+    });
+  }
+  /**
+   * Check if the job completed successfully.
+   */
+  isSuccessful() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      return status.job_state.toLowerCase() === "completed";
+    });
+  }
+  /**
+   * Check if the job has failed.
+   */
+  isFailed() {
+    return __awaiter28(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      return status.job_state.toLowerCase() === "failed";
+    });
+  }
+  getMimeType(filePath) {
+    const ext = path2.extname(filePath).toLowerCase();
+    const mimeTypes = {
+      ".wav": "audio/wav",
+      ".mp3": "audio/mpeg",
+      ".m4a": "audio/mp4",
+      ".aac": "audio/aac",
+      ".ogg": "audio/ogg",
+      ".flac": "audio/flac"
+    };
+    return mimeTypes[ext] || "audio/wav";
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextJob/client/Client.mjs
+var __awaiter29 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextJobClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Create a new speech to text bulk job and receive a job UUID and storage folder details for processing multiple audio files
+   *
+   * @param {SarvamAI.SpeechToTextJobRequest} request
+   * @param {SpeechToTextJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextJob.initialise({
+   *         job_parameters: {}
+   *     })
+   */
+  initialise(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__initialise(request, requestOptions));
+  }
+  __initialise(request, requestOptions) {
+    return __awaiter29(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text/job/v1"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text/job/v1.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Retrieve the current status and details of a speech to text bulk job, including progress and file-level information.
+   *
+   * **Rate Limiting Best Practice:** To prevent rate limit errors and ensure optimal server performance, we recommend implementing a minimum 5-millisecond delay between consecutive status polling requests. This helps maintain system stability while still providing timely status updates.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {SpeechToTextJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextJob.getStatus("job_id")
+   */
+  getStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getStatus(job_id, requestOptions));
+  }
+  __getStatus(job_id, requestOptions) {
+    return __awaiter29(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `speech-to-text/job/v1/${url_exports.encodePathParam(job_id)}/status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling GET /speech-to-text/job/v1/{job_id}/status.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Start processing a speech to text bulk job after all audio files have been uploaded
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {SarvamAI.SpeechToTextJobStartRequest} request
+   * @param {SpeechToTextJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextJob.start("job_id", {
+   *         ptu_id: 1
+   *     })
+   */
+  start(job_id, request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__start(job_id, request, requestOptions));
+  }
+  __start(job_id_1) {
+    return __awaiter29(this, arguments, void 0, function* (job_id, request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { ptu_id: ptuId } = request;
+      const _queryParams = {};
+      if (ptuId != null) {
+        _queryParams.ptu_id = ptuId.toString();
+      }
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `speech-to-text/job/v1/${url_exports.encodePathParam(job_id)}/start`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text/job/v1/{job_id}/start.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Generate presigned upload URLs for audio files that will be processed in a speech to text bulk job
+   *
+   * @param {SarvamAI.FilesRequest} request
+   * @param {SpeechToTextJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextJob.getUploadLinks({
+   *         job_id: "job_id",
+   *         files: ["files"]
+   *     })
+   */
+  getUploadLinks(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getUploadLinks(request, requestOptions));
+  }
+  __getUploadLinks(request, requestOptions) {
+    return __awaiter29(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text/job/v1/upload-files"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text/job/v1/upload-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Generate presigned download URLs for the transcription output files of a completed speech to text bulk job
+   *
+   * @param {SarvamAI.FilesRequest} request
+   * @param {SpeechToTextJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextJob.getDownloadLinks({
+   *         job_id: "job_id",
+   *         files: ["files"]
+   *     })
+   */
+  getDownloadLinks(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getDownloadLinks(request, requestOptions));
+  }
+  __getDownloadLinks(request, requestOptions) {
+    return __awaiter29(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text/job/v1/download-files"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text/job/v1/download-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Create a new Speech-to-Text bulk job.
+   *
+   * @param params - Job creation parameters
+   * @param params.model - The model to use for transcription (default: "saaras:v3")
+   * @param params.withDiarization - Whether to enable speaker diarization (default: false)
+   * @param params.withTimestamps - Whether to include word-level timestamps (default: false)
+   * @param params.languageCode - The language code of the input audio (e.g., "hi-IN", "bn-IN")
+   * @param params.numSpeakers - The number of distinct speakers in the audio, if known
+   * @param params.mode - Output mode for **saaras:v3** / **saaras:v4** (e.g. transcribe, translate, verbatim)
+   * @param params.keyterms - List of up to 50 domain-specific terms (names, places, brands, technical terms) to bias recognition toward. Only supported with model="saaras:v4"
+   * @param params.callback - Optional callback configuration to receive job completion events
+   * @param requestOptions - Request-specific configuration
+   * @returns A handle to the newly created Speech-to-Text job
+   */
+  createJob() {
+    return __awaiter29(this, arguments, void 0, function* (params = {}, requestOptions) {
+      const { model = "saaras:v3", withDiarization = false, withTimestamps = false, languageCode, numSpeakers, mode, keyterms, callback } = params;
+      const response = yield this.initialise({
+        job_parameters: Object.assign(Object.assign({ language_code: languageCode, model, num_speakers: numSpeakers, with_diarization: withDiarization, with_timestamps: withTimestamps }, mode !== void 0 ? { mode } : {}), keyterms !== void 0 ? { keyterms } : {}),
+        callback
+      }, requestOptions);
+      return new SpeechToTextJobInstance(response.job_id, this);
+    });
+  }
+  /**
+   * Get an existing Speech-to-Text job handle by job ID.
+   *
+   * @param jobId - The job ID of the previously created Speech-to-Text job
+   * @returns A job handle which can be used to check status or retrieve results
+   */
+  getJob(jobId) {
+    return new SpeechToTextJobInstance(jobId, this);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextRealtimeStreaming/client/Socket.mjs
+var __awaiter30 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextRealtimeStreamingSocket = class {
+  constructor(args) {
+    this.eventHandlers = {};
+    this.handleOpen = () => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).open) === null || _b === void 0 ? void 0 : _b.call(_a);
+    };
+    this.handleMessage = (event) => {
+      var _a, _b;
+      const data = fromJson(event.data);
+      (_b = (_a = this.eventHandlers).message) === null || _b === void 0 ? void 0 : _b.call(_a, data);
+    };
+    this.handleClose = (event) => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).close) === null || _b === void 0 ? void 0 : _b.call(_a, event);
+    };
+    this.handleError = (event) => {
+      var _a, _b;
+      const message = event.message;
+      (_b = (_a = this.eventHandlers).error) === null || _b === void 0 ? void 0 : _b.call(_a, new Error(message));
+    };
+    this.socket = args.socket;
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+  }
+  /** The current state of the connection; this is one of the readyState constants. */
+  get readyState() {
+    return this.socket.readyState;
+  }
+  /**
+   * @param event - The event to attach to.
+   * @param callback - The callback to run when the event is triggered.
+   * Usage:
+   * ```typescript
+   * this.on('open', () => {
+   *     console.log('The websocket is open');
+   * });
+   * ```
+   */
+  on(event, callback) {
+    this.eventHandlers[event] = callback;
+  }
+  sendRealtimeAudioInput(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimeSpeechStart(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimeSpeechEnd(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimeFlush(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimeConfigUpdate(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimeEnd(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  sendRealtimePing(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  /** Connect to the websocket and register event handlers. */
+  connect() {
+    this.socket.reconnect();
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+    return this;
+  }
+  /** Close the websocket and unregister event handlers. */
+  close() {
+    this.socket.close();
+    this.handleClose({ code: 1e3 });
+    this.socket.removeEventListener("open", this.handleOpen);
+    this.socket.removeEventListener("message", this.handleMessage);
+    this.socket.removeEventListener("close", this.handleClose);
+    this.socket.removeEventListener("error", this.handleError);
+  }
+  /** Returns a promise that resolves when the websocket is open. */
+  waitForOpen() {
+    return __awaiter30(this, void 0, void 0, function* () {
+      if (this.socket.readyState === ReconnectingWebSocket.OPEN) {
+        return this.socket;
+      }
+      return new Promise((resolve, reject) => {
+        this.socket.addEventListener("open", () => {
+          resolve(this.socket);
+        });
+        this.socket.addEventListener("error", (event) => {
+          reject(event);
+        });
+      });
+    });
+  }
+  /** Asserts that the websocket is open. */
+  assertSocketIsOpen() {
+    if (!this.socket) {
+      throw new Error("Socket is not connected.");
+    }
+    if (this.socket.readyState !== ReconnectingWebSocket.OPEN) {
+      throw new Error("Socket is not open.");
+    }
+  }
+  /** Send a binary payload to the websocket. */
+  sendBinary(payload) {
+    this.socket.send(payload);
+  }
+  /** Send a JSON payload to the websocket. */
+  sendJson(payload) {
+    const jsonPayload = toJson(payload);
+    this.socket.send(jsonPayload);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextRealtimeStreaming/client/Client.mjs
+var __awaiter31 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextRealtimeStreamingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptions(options);
+  }
+  connect(args) {
+    return __awaiter31(this, void 0, void 0, function* () {
+      var _a, _b;
+      const { language_code: languageCode, model, stream_type: streamType, mode, prompt, keyterms, endpointing, encoding, sample_rate: sampleRate, return_timestamps: returnTimestamps, threshold, prefix_padding_ms: prefixPaddingMs, silence_duration_ms: silenceDurationMs, min_speech_duration_ms: minSpeechDurationMs, queryParams, headers, debug, reconnectAttempts } = args;
+      const _queryParams = {
+        language_code: languageCode,
+        model: model != null ? model : void 0,
+        stream_type: streamType != null ? streamType : void 0,
+        mode: mode != null ? mode : void 0,
+        prompt,
+        keyterms,
+        endpointing: endpointing != null ? endpointing : void 0,
+        encoding: encoding != null ? encoding : void 0,
+        sample_rate: sampleRate,
+        return_timestamps: returnTimestamps != null ? returnTimestamps : void 0,
+        threshold,
+        prefix_padding_ms: prefixPaddingMs,
+        silence_duration_ms: silenceDurationMs,
+        min_speech_duration_ms: minSpeechDurationMs
+      };
+      const _headers = mergeHeaders(mergeOnlyDefinedHeaders({ "Api-Subscription-Key": args["Api-Subscription-Key"] }), headers);
+      const socket = new ReconnectingWebSocket({
+        url: url_exports.join((_a = yield Supplier.get(this._options.baseUrl)) !== null && _a !== void 0 ? _a : ((_b = yield Supplier.get(this._options.environment)) !== null && _b !== void 0 ? _b : SarvamAIEnvironment.Production).production, "/speech-to-text-realtime/ws"),
+        protocols: [],
+        queryParameters: Object.assign(Object.assign({}, _queryParams), queryParams),
+        headers: _headers,
+        options: { debug: debug !== null && debug !== void 0 ? debug : false, maxRetries: reconnectAttempts !== null && reconnectAttempts !== void 0 ? reconnectAttempts : 30 }
+      });
+      return new SpeechToTextRealtimeStreamingSocket({ socket });
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextStreaming/client/Socket.mjs
+var __awaiter32 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextStreamingSocket = class {
+  constructor(args) {
+    this.eventHandlers = {};
+    this.handleOpen = () => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).open) === null || _b === void 0 ? void 0 : _b.call(_a);
+    };
+    this.handleMessage = (event) => {
+      var _a, _b;
+      const data = fromJson(event.data);
+      (_b = (_a = this.eventHandlers).message) === null || _b === void 0 ? void 0 : _b.call(_a, data);
+    };
+    this.handleClose = (event) => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).close) === null || _b === void 0 ? void 0 : _b.call(_a, event);
+    };
+    this.handleError = (event) => {
+      var _a, _b;
+      const message = event.message;
+      (_b = (_a = this.eventHandlers).error) === null || _b === void 0 ? void 0 : _b.call(_a, new Error(message));
+    };
+    this.socket = args.socket;
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+  }
+  /** The current state of the connection; this is one of the readyState constants. */
+  get readyState() {
+    return this.socket.readyState;
+  }
+  /**
+   * @param event - The event to attach to.
+   * @param callback - The callback to run when the event is triggered.
+   * Usage:
+   * ```typescript
+   * this.on('open', () => {
+   *     console.log('The websocket is open');
+   * });
+   * ```
+   */
+  on(event, callback) {
+    this.eventHandlers[event] = callback;
+  }
+  /** @param params - Object containing audio (base64), sample_rate, and encoding*/
+  transcribe(params) {
+    var _a, _b;
+    this.assertSocketIsOpen();
+    const message = {
+      audio: {
+        data: params.audio,
+        sample_rate: (_a = params.sample_rate) !== null && _a !== void 0 ? _a : 16e3,
+        encoding: (_b = params.encoding) !== null && _b !== void 0 ? _b : "audio/wav"
+      }
+    };
+    this.sendJson(message);
+  }
+  sendConfigMessage(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  /**
+   * Set a prompt (e.g. domain-specific words) to improve transcription accuracy.
+   * Convenience wrapper over `sendConfigMessage`.
+   */
+  setPrompt(prompt) {
+    this.sendConfigMessage({ type: "config", prompt });
+  }
+  /** Signal to flush the audio buffer and force finalize partial transcriptions */
+  flush() {
+    this.assertSocketIsOpen();
+    const flushMessage = {
+      type: "flush"
+    };
+    this.sendJson(flushMessage);
+  }
+  /** Connect to the websocket and register event handlers. */
+  connect() {
+    this.socket.reconnect();
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+    return this;
+  }
+  /** Close the websocket and unregister event handlers. */
+  close() {
+    this.socket.close();
+    this.handleClose({ code: 1e3 });
+    this.socket.removeEventListener("open", this.handleOpen);
+    this.socket.removeEventListener("message", this.handleMessage);
+    this.socket.removeEventListener("close", this.handleClose);
+    this.socket.removeEventListener("error", this.handleError);
+  }
+  /** Returns a promise that resolves when the websocket is open. */
+  waitForOpen() {
+    return __awaiter32(this, void 0, void 0, function* () {
+      if (this.socket.readyState === ReconnectingWebSocket.OPEN) {
+        return this.socket;
+      }
+      return new Promise((resolve, reject) => {
+        this.socket.addEventListener("open", () => {
+          resolve(this.socket);
+        });
+        this.socket.addEventListener("error", (event) => {
+          reject(event);
+        });
+      });
+    });
+  }
+  /** Asserts that the websocket is open. */
+  assertSocketIsOpen() {
+    if (!this.socket) {
+      throw new Error("Socket is not connected.");
+    }
+    if (this.socket.readyState !== ReconnectingWebSocket.OPEN) {
+      throw new Error("Socket is not open.");
+    }
+  }
+  /** Send a binary payload to the websocket. */
+  sendBinary(payload) {
+    this.socket.send(payload);
+  }
+  /** Send a JSON payload to the websocket. */
+  sendJson(payload) {
+    const jsonPayload = toJson(payload);
+    this.socket.send(jsonPayload);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextStreaming/client/Client.mjs
+var __awaiter33 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextStreamingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  connect(args) {
+    return __awaiter33(this, void 0, void 0, function* () {
+      var _a, _b;
+      const { "language-code": languageCode, model, mode, input_audio_codec: inputAudioCodec, sample_rate: sampleRate, high_vad_sensitivity: highVadSensitivity, vad_signals: vadSignals, flush_signal: flushSignal, headers, debug, reconnectAttempts } = args;
+      const _queryParams = {};
+      _queryParams["language-code"] = languageCode;
+      if (model != null) {
+        _queryParams.model = model;
+      }
+      if (mode != null) {
+        _queryParams.mode = mode;
+      }
+      if (inputAudioCodec != null) {
+        _queryParams.input_audio_codec = inputAudioCodec;
+      }
+      if (sampleRate != null) {
+        _queryParams.sample_rate = sampleRate;
+      }
+      if (highVadSensitivity != null) {
+        _queryParams.high_vad_sensitivity = highVadSensitivity;
+      }
+      if (vadSignals != null) {
+        _queryParams.vad_signals = vadSignals;
+      }
+      if (flushSignal != null) {
+        _queryParams.flush_signal = flushSignal;
+      }
+      let _authRequest;
+      try {
+        _authRequest = yield this._options.authProvider.getAuthRequest();
+      } catch (error) {
+        if (args["Api-Subscription-Key"] == null) {
+          throw error;
+        }
+      }
+      const _headers = mergeHeaders(_authRequest === null || _authRequest === void 0 ? void 0 : _authRequest.headers, mergeOnlyDefinedHeaders({ "Api-Subscription-Key": args["Api-Subscription-Key"] }), headers);
+      const apiSubscriptionKeyValue = _headers["api-subscription-key"];
+      const socket = new ReconnectingWebSocket({
+        url: url_exports.join((_a = yield Supplier.get(this._options.baseUrl)) !== null && _a !== void 0 ? _a : ((_b = yield Supplier.get(this._options.environment)) !== null && _b !== void 0 ? _b : SarvamAIEnvironment.Production).production, "/speech-to-text/ws"),
+        protocols: [`api-subscription-key.${apiSubscriptionKeyValue}`],
+        queryParameters: _queryParams,
+        headers: _headers,
+        options: { debug: debug !== null && debug !== void 0 ? debug : false, maxRetries: reconnectAttempts !== null && reconnectAttempts !== void 0 ? reconnectAttempts : 30 }
+      });
+      return new SpeechToTextStreamingSocket({ socket });
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextTranslateJob/client/SpeechToTextTranslateJobInstance.mjs
+import * as fs2 from "fs";
+import * as path3 from "path";
+var __awaiter34 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextTranslateJobInstance = class {
+  constructor(jobId, client) {
+    this._jobId = jobId;
+    this._client = client;
+  }
+  /**
+   * Returns the job ID associated with this job instance.
+   */
+  get jobId() {
+    return this._jobId;
+  }
+  /**
+   * Upload input audio files for the speech-to-text-translate job.
+   *
+   * @param filePaths - Array of full paths to local audio files
+   * @param timeoutInSeconds - The maximum time to wait for the upload to complete (default: 60)
+   * @returns Promise<boolean> - True if all files are uploaded successfully
+   */
+  uploadFiles(filePaths_1) {
+    return __awaiter34(this, arguments, void 0, function* (filePaths, _timeoutInSeconds = 60) {
+      const fileNames = filePaths.map((p) => path3.basename(p));
+      const uploadLinksResponse = yield this._client.getUploadLinks({
+        body: {
+          job_id: this._jobId,
+          files: fileNames
+        }
+      });
+      for (const filePath of filePaths) {
+        const fileName = path3.basename(filePath);
+        const url = uploadLinksResponse.upload_urls[fileName].file_url;
+        const fileBuffer = fs2.readFileSync(filePath);
+        const mimeType = this.getMimeType(filePath);
+        const response = yield fetch(url, {
+          method: "PUT",
+          body: fileBuffer,
+          headers: {
+            "x-ms-blob-type": "BlockBlob",
+            "Content-Type": mimeType
+          }
+        });
+        if (response.status < 200 || response.status > 226) {
+          throw new Error(`Upload failed for ${fileName}: ${response.status}`);
+        }
+      }
+      return true;
+    });
+  }
+  /**
+   * Polls job status until it completes or fails.
+   *
+   * @param pollIntervalSeconds - Time in seconds between polling attempts (default: 5)
+   * @param timeoutSeconds - Maximum time to wait for completion in seconds (default: 600)
+   * @returns Promise<SarvamAI.JobStatusResponse> - Final job status
+   * @throws Error if the job does not complete within the given timeout
+   */
+  waitUntilComplete() {
+    return __awaiter34(this, arguments, void 0, function* (pollIntervalSeconds = 5, timeoutSeconds = 600) {
+      const startTime = Date.now();
+      while (true) {
+        const status = yield this.getStatus();
+        const state = status.job_state.toLowerCase();
+        if (state === "completed" || state === "failed") {
+          return status;
+        }
+        if (Date.now() - startTime > timeoutSeconds * 1e3) {
+          throw new Error(`Job ${this._jobId} did not complete within ${timeoutSeconds} seconds.`);
+        }
+        yield new Promise((resolve) => setTimeout(resolve, pollIntervalSeconds * 1e3));
+      }
+    });
+  }
+  /**
+   * Get the mapping of input files to their corresponding output files.
+   *
+   * @returns Promise<Array<{input_file: string, output_file: string}>> - List of mappings
+   */
+  getOutputMappings() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const jobStatus = yield this.getStatus();
+      return (jobStatus.job_details || []).filter((detail) => detail.inputs && detail.outputs && detail.inputs.length > 0 && detail.outputs.length > 0 && detail.state === "Success").map((detail) => ({
+        input_file: detail.inputs[0].file_name,
+        output_file: detail.outputs[0].file_name
+      }));
+    });
+  }
+  /**
+   * Get detailed results for each file in the batch job.
+   *
+   * @returns Promise<{successful: Array<FileResult>, failed: Array<FileResult>}>
+   *   Object with 'successful' and 'failed' keys, each containing a list of file details.
+   *   Each file detail includes:
+   *   - file_name: Name of the input file
+   *   - status: Status of processing ('Success' or other states)
+   *   - error_message: Error message if failed (undefined if successful)
+   *   - output_file: Name of output file if successful (undefined if failed)
+   */
+  getFileResults() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const jobStatus = yield this.getStatus();
+      const results = {
+        successful: [],
+        failed: []
+      };
+      for (const detail of jobStatus.job_details || []) {
+        if (!detail.inputs || detail.inputs.length === 0) {
+          continue;
+        }
+        try {
+          const fileInfo = {
+            file_name: detail.inputs[0].file_name,
+            status: detail.state || "Unknown",
+            error_message: detail.error_message,
+            output_file: detail.outputs && detail.outputs.length > 0 ? detail.outputs[0].file_name : void 0
+          };
+          if (detail.state === "Success") {
+            results.successful.push(fileInfo);
+          } else {
+            results.failed.push(fileInfo);
+          }
+        } catch (error) {
+          continue;
+        }
+      }
+      return results;
+    });
+  }
+  /**
+   * Download output files to the specified directory.
+   *
+   * @param outputDir - Local directory where outputs will be saved
+   * @returns Promise<boolean> - True if all files downloaded successfully
+   * @throws Error if a file fails to download
+   */
+  downloadOutputs(outputDir) {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const mappings = yield this.getOutputMappings();
+      const fileNames = mappings.map((m) => m.output_file);
+      const downloadLinksResponse = yield this._client.getDownloadLinks({
+        body: {
+          job_id: this._jobId,
+          files: fileNames
+        }
+      });
+      if (!fs2.existsSync(outputDir)) {
+        fs2.mkdirSync(outputDir, { recursive: true });
+      }
+      for (const mapping of mappings) {
+        const url = downloadLinksResponse.download_urls[mapping.output_file].file_url;
+        const response = yield fetch(url);
+        if (response.status < 200 || response.status > 226) {
+          throw new Error(`Download failed for ${mapping.output_file}: ${response.status}`);
+        }
+        const outputPath = path3.join(outputDir, `${mapping.input_file}.json`);
+        const buffer = yield response.arrayBuffer();
+        fs2.writeFileSync(outputPath, Buffer.from(buffer));
+      }
+      return true;
+    });
+  }
+  /**
+   * Retrieve the current status of the job.
+   */
+  getStatus() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const response = yield this._client.getStatus(this._jobId);
+      return response;
+    });
+  }
+  /**
+   * Start the speech-to-text-translate job processing.
+   */
+  start() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const response = yield this._client.start(this._jobId);
+      return response;
+    });
+  }
+  /**
+   * Check if the job exists in the system.
+   */
+  exists() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      try {
+        yield this.getStatus();
+        return true;
+      } catch (error) {
+        if (error.statusCode && (error.statusCode === 404 || error.statusCode === 400)) {
+          return false;
+        }
+        throw error;
+      }
+    });
+  }
+  /**
+   * Check if the job is either completed or failed.
+   */
+  isComplete() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      const state = status.job_state.toLowerCase();
+      return state === "completed" || state === "failed";
+    });
+  }
+  /**
+   * Check if the job completed successfully.
+   */
+  isSuccessful() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      return status.job_state.toLowerCase() === "completed";
+    });
+  }
+  /**
+   * Check if the job has failed.
+   */
+  isFailed() {
+    return __awaiter34(this, void 0, void 0, function* () {
+      const status = yield this.getStatus();
+      return status.job_state.toLowerCase() === "failed";
+    });
+  }
+  getMimeType(filePath) {
+    const ext = path3.extname(filePath).toLowerCase();
+    const mimeTypes = {
+      ".wav": "audio/wav",
+      ".mp3": "audio/mpeg",
+      ".m4a": "audio/mp4",
+      ".aac": "audio/aac",
+      ".ogg": "audio/ogg",
+      ".flac": "audio/flac"
+    };
+    return mimeTypes[ext] || "audio/wav";
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextTranslateJob/client/Client.mjs
+var __awaiter35 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var __rest4 = function(s, e) {
+  var t = {};
+  for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+    t[p] = s[p];
+  if (s != null && typeof Object.getOwnPropertySymbols === "function")
+    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+        t[p[i]] = s[p[i]];
+    }
+  return t;
+};
+var SpeechToTextTranslateJobClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Create a new speech to text translate bulk job and receive a job UUID and storage folder details for processing multiple audio files with translation
+   *
+   * @param {SarvamAI.SpeechToTextTranslateJobRequest} request
+   * @param {SpeechToTextTranslateJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextTranslateJob.initialise({
+   *         ptu_id: 1,
+   *         job_parameters: {}
+   *     })
+   */
+  initialise(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__initialise(request, requestOptions));
+  }
+  __initialise(request, requestOptions) {
+    return __awaiter35(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { ptu_id: ptuId } = request, _body = __rest4(request, ["ptu_id"]);
+      const _queryParams = {};
+      if (ptuId != null) {
+        _queryParams.ptu_id = ptuId.toString();
+      }
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text-translate/job/v1"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        requestType: "json",
+        body: _body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text-translate/job/v1.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Retrieve the current status and details of a speech to text translate bulk job, including progress and file-level information.
+   *
+   * **Rate Limiting Best Practice:** To prevent rate limit errors and ensure optimal server performance, we recommend implementing a minimum 5-millisecond delay between consecutive status polling requests. This helps maintain system stability while still providing timely status updates.
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {SpeechToTextTranslateJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextTranslateJob.getStatus("job_id")
+   */
+  getStatus(job_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getStatus(job_id, requestOptions));
+  }
+  __getStatus(job_id, requestOptions) {
+    return __awaiter35(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `speech-to-text-translate/job/v1/${url_exports.encodePathParam(job_id)}/status`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling GET /speech-to-text-translate/job/v1/{job_id}/status.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Start processing a speech to text translate bulk job after all audio files have been uploaded
+   *
+   * @param {string} job_id - The unique identifier of the job
+   * @param {SarvamAI.SpeechToTextTranslateJobStartRequest} request
+   * @param {SpeechToTextTranslateJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextTranslateJob.start("job_id", {
+   *         ptu_id: 1
+   *     })
+   */
+  start(job_id, request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__start(job_id, request, requestOptions));
+  }
+  __start(job_id_1) {
+    return __awaiter35(this, arguments, void 0, function* (job_id, request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { ptu_id: ptuId } = request;
+      const _queryParams = {};
+      if (ptuId != null) {
+        _queryParams.ptu_id = ptuId.toString();
+      }
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `speech-to-text-translate/job/v1/${url_exports.encodePathParam(job_id)}/start`),
+        method: "POST",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text-translate/job/v1/{job_id}/start.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Generate presigned upload URLs for audio files that will be processed in a speech to text translate bulk job
+   *
+   * @param {SarvamAI.SpeechToTextTranslateJobGetUploadLinksRequest} request
+   * @param {SpeechToTextTranslateJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextTranslateJob.getUploadLinks({
+   *         ptu_id: 1,
+   *         body: {
+   *             job_id: "job_id",
+   *             files: ["files"]
+   *         }
+   *     })
+   */
+  getUploadLinks(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getUploadLinks(request, requestOptions));
+  }
+  __getUploadLinks(request, requestOptions) {
+    return __awaiter35(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { ptu_id: ptuId, body: _body } = request;
+      const _queryParams = {};
+      if (ptuId != null) {
+        _queryParams.ptu_id = ptuId.toString();
+      }
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text-translate/job/v1/upload-files"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        requestType: "json",
+        body: _body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text-translate/job/v1/upload-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Generate presigned download URLs for the translated transcription output files of a completed speech to text translate bulk job
+   *
+   * @param {SarvamAI.SpeechToTextTranslateJobGetDownloadLinksRequest} request
+   * @param {SpeechToTextTranslateJobClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   *
+   * @example
+   *     await client.speechToTextTranslateJob.getDownloadLinks({
+   *         ptu_id: 1,
+   *         body: {
+   *             job_id: "job_id",
+   *             files: ["files"]
+   *         }
+   *     })
+   */
+  getDownloadLinks(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getDownloadLinks(request, requestOptions));
+  }
+  __getDownloadLinks(request, requestOptions) {
+    return __awaiter35(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { ptu_id: ptuId, body: _body } = request;
+      const _queryParams = {};
+      if (ptuId != null) {
+        _queryParams.ptu_id = ptuId.toString();
+      }
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "speech-to-text-translate/job/v1/download-files"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        requestType: "json",
+        body: _body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      switch (_response.error.reason) {
+        case "non-json":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            body: _response.error.rawBody,
+            rawResponse: _response.rawResponse
+          });
+        case "body-is-null":
+          throw new SarvamAIError({
+            statusCode: _response.error.statusCode,
+            rawResponse: _response.rawResponse
+          });
+        case "timeout":
+          throw new SarvamAITimeoutError("Timeout exceeded when calling POST /speech-to-text-translate/job/v1/download-files.");
+        case "unknown":
+          throw new SarvamAIError({
+            message: _response.error.errorMessage,
+            rawResponse: _response.rawResponse
+          });
+      }
+    });
+  }
+  /**
+   * Create a new Speech-to-Text-Translate bulk job.
+   *
+   * @param params - Job creation parameters
+   * @param params.model - The model to use for speech-to-text translation (default: "saaras:v2.5")
+   * @param params.withDiarization - Whether to enable speaker diarization (default: false)
+   * @param params.prompt - An optional prompt to guide the transcription and translation model
+   * @param params.numSpeakers - The number of distinct speakers in the audio, if known
+   * @param params.callback - Optional callback configuration to receive job completion events
+   * @param requestOptions - Request-specific configuration
+   * @returns A handle to the newly created Speech-to-Text-Translate job
+   */
+  createJob() {
+    return __awaiter35(this, arguments, void 0, function* (params = {}, requestOptions) {
+      const { model = "saaras:v2.5", withDiarization = false, prompt, numSpeakers, callback } = params;
+      const response = yield this.initialise({
+        job_parameters: {
+          prompt,
+          model,
+          num_speakers: numSpeakers,
+          with_diarization: withDiarization
+        },
+        callback
+      }, requestOptions);
+      return new SpeechToTextTranslateJobInstance(response.job_id, this);
+    });
+  }
+  /**
+   * Get an existing Speech-to-Text-Translate job handle by job ID.
+   *
+   * @param jobId - The job ID of the previously created Speech-to-Text-Translate job
+   * @returns A job handle which can be used to check status or retrieve results
+   */
+  getJob(jobId) {
+    return new SpeechToTextTranslateJobInstance(jobId, this);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextTranslateStreaming/client/Socket.mjs
+var __awaiter36 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextTranslateStreamingSocket = class {
+  constructor(args) {
+    this.eventHandlers = {};
+    this.handleOpen = () => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).open) === null || _b === void 0 ? void 0 : _b.call(_a);
+    };
+    this.handleMessage = (event) => {
+      var _a, _b;
+      const data = fromJson(event.data);
+      (_b = (_a = this.eventHandlers).message) === null || _b === void 0 ? void 0 : _b.call(_a, data);
+    };
+    this.handleClose = (event) => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).close) === null || _b === void 0 ? void 0 : _b.call(_a, event);
+    };
+    this.handleError = (event) => {
+      var _a, _b;
+      const message = event.message;
+      (_b = (_a = this.eventHandlers).error) === null || _b === void 0 ? void 0 : _b.call(_a, new Error(message));
+    };
+    this.socket = args.socket;
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+  }
+  /** The current state of the connection; this is one of the readyState constants. */
+  get readyState() {
+    return this.socket.readyState;
+  }
+  /**
+   * @param event - The event to attach to.
+   * @param callback - The callback to run when the event is triggered.
+   * Usage:
+   * ```typescript
+   * this.on('open', () => {
+   *     console.log('The websocket is open');
+   * });
+   * ```
+   */
+  on(event, callback) {
+    this.eventHandlers[event] = callback;
+  }
+  /** @param params - Object containing audio (base64), sample_rate, and encoding */
+  translate(params) {
+    var _a, _b;
+    this.assertSocketIsOpen();
+    const message = {
+      audio: {
+        data: params.audio,
+        sample_rate: (_a = params.sample_rate) !== null && _a !== void 0 ? _a : 16e3,
+        encoding: (_b = params.encoding) !== null && _b !== void 0 ? _b : "audio/wav"
+      }
+    };
+    this.sendJson(message);
+  }
+  sendConfigMessage(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  /**
+   * Set a prompt (e.g. domain-specific words) to improve translation accuracy.
+   * Convenience wrapper over `sendConfigMessage`.
+   */
+  setPrompt(prompt) {
+    this.sendConfigMessage({ type: "config", prompt });
+  }
+  /** Flush the audio buffer and finalize transcriptions and translations */
+  flush() {
+    this.assertSocketIsOpen();
+    const flushMessage = {
+      type: "flush"
+    };
+    this.sendJson(flushMessage);
+  }
+  /** Connect to the websocket and register event handlers. */
+  connect() {
+    this.socket.reconnect();
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+    return this;
+  }
+  /** Close the websocket and unregister event handlers. */
+  close() {
+    this.socket.close();
+    this.handleClose({ code: 1e3 });
+    this.socket.removeEventListener("open", this.handleOpen);
+    this.socket.removeEventListener("message", this.handleMessage);
+    this.socket.removeEventListener("close", this.handleClose);
+    this.socket.removeEventListener("error", this.handleError);
+  }
+  /** Returns a promise that resolves when the websocket is open. */
+  waitForOpen() {
+    return __awaiter36(this, void 0, void 0, function* () {
+      if (this.socket.readyState === ReconnectingWebSocket.OPEN) {
+        return this.socket;
+      }
+      return new Promise((resolve, reject) => {
+        this.socket.addEventListener("open", () => {
+          resolve(this.socket);
+        });
+        this.socket.addEventListener("error", (event) => {
+          reject(event);
+        });
+      });
+    });
+  }
+  /** Asserts that the websocket is open. */
+  assertSocketIsOpen() {
+    if (!this.socket) {
+      throw new Error("Socket is not connected.");
+    }
+    if (this.socket.readyState !== ReconnectingWebSocket.OPEN) {
+      throw new Error("Socket is not open.");
+    }
+  }
+  /** Send a binary payload to the websocket. */
+  sendBinary(payload) {
+    this.socket.send(payload);
+  }
+  /** Send a JSON payload to the websocket. */
+  sendJson(payload) {
+    const jsonPayload = toJson(payload);
+    this.socket.send(jsonPayload);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/speechToTextTranslateStreaming/client/Client.mjs
+var __awaiter37 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var SpeechToTextTranslateStreamingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  connect() {
+    return __awaiter37(this, arguments, void 0, function* (args = {}) {
+      var _a, _b;
+      const { model, input_audio_codec: inputAudioCodec, sample_rate: sampleRate, high_vad_sensitivity: highVadSensitivity, vad_signals: vadSignals, flush_signal: flushSignal, headers, debug, reconnectAttempts } = args;
+      const _queryParams = {};
+      if (model != null) {
+        _queryParams.model = model;
+      }
+      if (inputAudioCodec != null) {
+        _queryParams.input_audio_codec = inputAudioCodec;
+      }
+      if (sampleRate != null) {
+        _queryParams.sample_rate = sampleRate;
+      }
+      if (highVadSensitivity != null) {
+        _queryParams.high_vad_sensitivity = highVadSensitivity;
+      }
+      if (vadSignals != null) {
+        _queryParams.vad_signals = vadSignals;
+      }
+      if (flushSignal != null) {
+        _queryParams.flush_signal = flushSignal;
+      }
+      let _authRequest;
+      try {
+        _authRequest = yield this._options.authProvider.getAuthRequest();
+      } catch (error) {
+        if (args["Api-Subscription-Key"] == null) {
+          throw error;
+        }
+      }
+      const _headers = mergeHeaders(_authRequest === null || _authRequest === void 0 ? void 0 : _authRequest.headers, mergeOnlyDefinedHeaders({ "Api-Subscription-Key": args["Api-Subscription-Key"] }), headers);
+      const apiSubscriptionKeyValue = _headers["api-subscription-key"];
+      const socket = new ReconnectingWebSocket({
+        url: url_exports.join((_a = yield Supplier.get(this._options.baseUrl)) !== null && _a !== void 0 ? _a : ((_b = yield Supplier.get(this._options.environment)) !== null && _b !== void 0 ? _b : SarvamAIEnvironment.Production).production, "/speech-to-text-translate/ws"),
+        protocols: [`api-subscription-key.${apiSubscriptionKeyValue}`],
+        queryParameters: _queryParams,
+        headers: _headers,
+        options: { debug: debug !== null && debug !== void 0 ? debug : false, maxRetries: reconnectAttempts !== null && reconnectAttempts !== void 0 ? reconnectAttempts : 30 }
+      });
+      return new SpeechToTextTranslateStreamingSocket({ socket });
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/text/client/Client.mjs
+var __awaiter38 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var TextClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * <Note>
+   *   **Short text** — strings, chat messages, and snippets. You are on the right endpoint (`POST /translate`).
+   *
+   *   **Whole files** — PDF, Word, Excel, PowerPoint, or HTML with layout preserved. Use the [Document Translation API](/api-reference/translate-document/create-doc-translation) (`POST /translate/document/jobs`) instead of pasting file contents into this endpoint.
+   * </Note>
+   *
+   * <CardGroup cols={2}>
+   *   <Card
+   *     title="Document Translation"
+   *     icon="file-export"
+   *     href="/api-reference/translate-document/create-doc-translation"
+   *   >
+   *     Upload once, translate into multiple languages per job, and export in the same format as the source (PDF→PDF, DOCX→DOCX).
+   *   </Card>
+   *
+   *   <Card
+   *     title="Document Translation guide"
+   *     icon="book-open"
+   *     href="/api/api-guides-tutorials/doc-translation/overview"
+   *   >
+   *     Overview, pricing, and step-by-step flows for doc-to-doc translation.
+   *   </Card>
+   * </CardGroup>
+   *
+   * **Translation** converts text from one language to another while preserving its meaning.
+   * For Example: **'मैं ऑफिस जा रहा हूँ'** translates to **'I am going to the office'** in English, where the script and language change, but the original meaning remains the same.
+   *
+   * Available languages:
+   * - **`bn-IN`**: Bengali
+   * - **`en-IN`**: English
+   * - **`gu-IN`**: Gujarati
+   * - **`hi-IN`**: Hindi
+   * - **`kn-IN`**: Kannada
+   * - **`ml-IN`**: Malayalam
+   * - **`mr-IN`**: Marathi
+   * - **`od-IN`**: Odia
+   * - **`pa-IN`**: Punjabi
+   * - **`ta-IN`**: Tamil
+   * - **`te-IN`**: Telugu
+   *
+   * ### Newly added languages:
+   * - **`as-IN`**: Assamese
+   * - **`brx-IN`**: Bodo
+   * - **`doi-IN`**: Dogri
+   * - **`kok-IN`**: Konkani
+   * - **`ks-IN`**: Kashmiri
+   * - **`mai-IN`**: Maithili
+   * - **`mni-IN`**: Manipuri (Meiteilon)
+   * - **`ne-IN`**: Nepali
+   * - **`sa-IN`**: Sanskrit
+   * - **`sat-IN`**: Santali
+   * - **`sd-IN`**: Sindhi
+   * - **`ur-IN`**: Urdu
+   *
+   * For hands-on practice, you can explore the notebook tutorial on [Translate API Tutorial](https://github.com/sarvamai/sarvam-ai-cookbook/blob/main/notebooks/translate/Translate_API_Tutorial.ipynb).
+   *
+   * @param {SarvamAI.TranslationRequest} request
+   * @param {TextClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.text.translate({
+   *         input: "Hello, how are you?",
+   *         source_language_code: "en-IN",
+   *         target_language_code: "hi-IN"
+   *     })
+   */
+  translate(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__translate(request, requestOptions));
+  }
+  __translate(request, requestOptions) {
+    return __awaiter38(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "translate"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/translate");
+    });
+  }
+  /**
+   * Identifies the language (e.g., en-IN, hi-IN) and script (e.g., Latin, Devanagari) of the input text, supporting multiple languages.
+   *
+   * @param {SarvamAI.LanguageIdentificationRequest} request
+   * @param {TextClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.text.identifyLanguage({
+   *         input: "\u0928\u092E\u0938\u094D\u0924\u0947 \u0906\u092A \u0915\u0948\u0938\u0947 \u0939\u0948\u0902"
+   *     })
+   */
+  identifyLanguage(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__identifyLanguage(request, requestOptions));
+  }
+  __identifyLanguage(request, requestOptions) {
+    return __awaiter38(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-lid"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return {
+          data: _response.body,
+          rawResponse: _response.rawResponse
+        };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/text-lid");
+    });
+  }
+  /**
+   * **Transliteration** converts text from one script to another while preserving the original pronunciation. For example, **'नमस्ते'** becomes **'namaste'** in English, and **'how are you'** can be written as **'हाउ आर यू'** in Devanagari. This process ensures that the sound of the original text remains intact, even when written in a different script.
+   *
+   * Transliteration is useful when you want to represent words phonetically across different writing systems, such as converting **'मैं ऑफिस जा रहा हूँ'** to **'main office ja raha hun'** in English letters.
+   *
+   * **Translation**, on the other hand, converts text from one language to another while preserving the meaning rather than pronunciation. For example, **'मैं ऑफिस जा रहा हूँ'** translates to **'I am going to the office'** in English, changing both the script and the language while conveying the intended message.
+   * ### Examples of **Transliteration**:
+   * - **'Good morning'** becomes **'गुड मॉर्निंग'** in Hindi, where the pronunciation is preserved but the meaning is not translated.
+   * - **'सुप्रभात'** becomes **'suprabhat'** in English.
+   *
+   * Available languages:
+   * - **`en-IN`**: English
+   * - **`hi-IN`**: Hindi
+   * - **`bn-IN`**: Bengali
+   * - **`gu-IN`**: Gujarati
+   * - **`kn-IN`**: Kannada
+   * - **`ml-IN`**: Malayalam
+   * - **`mr-IN`**: Marathi
+   * - **`od-IN`**: Odia
+   * - **`pa-IN`**: Punjabi
+   * - **`ta-IN`**: Tamil
+   * - **`te-IN`**: Telugu
+   *
+   * For hands-on practice, you can explore the notebook tutorial on [Transliterate API Tutorial](https://github.com/sarvamai/sarvam-ai-cookbook/blob/main/notebooks/transliterate/Transliterate_API_Tutorial.ipynb).
+   *
+   * @param {SarvamAI.TransliterationRequest} request
+   * @param {TextClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.text.transliterate({
+   *         input: "namaste",
+   *         source_language_code: "en-IN",
+   *         target_language_code: "hi-IN"
+   *     })
+   */
+  transliterate(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__transliterate(request, requestOptions));
+  }
+  __transliterate(request, requestOptions) {
+    return __awaiter38(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "transliterate"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/transliterate");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/textToSpeech/client/Client.mjs
+var __awaiter39 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var TextToSpeechClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * Convert text into spoken audio. The output is a base64-encoded audio string that must be decoded before use.
+   *
+   * **Available Models:**
+   * - **bulbul:v4-flash**: Latest model, recommended for new integrations — same request/response contract as bulbul:v3, with a 200+ voice persona catalog
+   * - **bulbul:v3**: Stable model (API default when `model` is omitted) with 30+ voices and temperature control
+   * - **bulbul:v2**: Legacy model with pitch and loudness controls
+   *
+   * **Important Notes for bulbul:v3 and bulbul:v4-flash:**
+   * - Pitch and loudness parameters are NOT supported
+   * - Pace range: 0.5 to 2.0
+   * - Preprocessing is automatically enabled
+   * - Default sample rate is 22050 Hz when `speech_sample_rate` is omitted
+   * - Supports sample rates: 8000, 16000, 22050, 24000 Hz (REST API also supports 32000, 44100, 48000 Hz)
+   *
+   * @param {SarvamAI.TextToSpeechRequest} request
+   * @param {TextToSpeechClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.textToSpeech.convert({
+   *         text: "Welcome to Sarvam AI!",
+   *         language_code: "hi-IN"
+   *     })
+   */
+  convert(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__convert(request, requestOptions));
+  }
+  __convert(request, requestOptions) {
+    return __awaiter39(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/text-to-speech");
+    });
+  }
+  /**
+   * Converts the input text into a streamed spoken audio response.
+   *
+   * This endpoint supports streaming audio using the specified output codec (e.g., `audio/mpeg` for MP3). The response is returned as a binary audio stream, which can be played or saved directly by the client.
+   *
+   * Supports the `dict_id` parameter to apply a [pronunciation dictionary](https://docs.sarvam.ai/api-reference-docs/pronunciation-dictionary/create) during synthesis.
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   */
+  convertStream(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__convertStream(request, requestOptions));
+  }
+  __convertStream(request, requestOptions) {
+    return __awaiter39(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "text-to-speech/stream"),
+        method: "POST",
+        headers: _headers,
+        contentType: "application/json",
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "json",
+        body: request,
+        responseType: "binary-response",
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/text-to-speech/stream");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/textToSpeechStreaming/client/Socket.mjs
+var __awaiter40 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var TextToSpeechStreamingSocket = class {
+  constructor(args) {
+    this.eventHandlers = {};
+    this.handleOpen = () => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).open) === null || _b === void 0 ? void 0 : _b.call(_a);
+    };
+    this.handleMessage = (event) => {
+      var _a, _b;
+      const data = fromJson(event.data);
+      (_b = (_a = this.eventHandlers).message) === null || _b === void 0 ? void 0 : _b.call(_a, data);
+    };
+    this.handleClose = (event) => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).close) === null || _b === void 0 ? void 0 : _b.call(_a, event);
+    };
+    this.handleError = (event) => {
+      var _a, _b;
+      const message = event.message;
+      (_b = (_a = this.eventHandlers).error) === null || _b === void 0 ? void 0 : _b.call(_a, new Error(message));
+    };
+    this.socket = args.socket;
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+  }
+  /** The current state of the connection; this is one of the readyState constants. */
+  get readyState() {
+    return this.socket.readyState;
+  }
+  /**
+   * @param event - The event to attach to.
+   * @param callback - The callback to run when the event is triggered.
+   * Usage:
+   * ```typescript
+   * this.on('open', () => {
+   *     console.log('The websocket is open');
+   * });
+   * ```
+   */
+  on(event, callback) {
+    this.eventHandlers[event] = callback;
+  }
+  /**
+   * Configure the connection with various options including output audio codec.
+   * Accepts both formats:
+   * - Flat params: { speaker: "anushka", language_code: "hi-IN", ... }
+   * - Wire format: { type: "config", data: { speaker: "anushka", language_code: "hi-IN", ... } }
+   */
+  configureConnection(config) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+    this.assertSocketIsOpen();
+    let data;
+    if ("type" in config && config.type === "config" && "data" in config) {
+      data = config.data;
+    } else {
+      data = config;
+    }
+    const speaker = (_a = data.speaker) !== null && _a !== void 0 ? _a : "anushka";
+    const message = {
+      type: "config",
+      data: {
+        language_code: data.language_code,
+        speaker,
+        pitch: (_b = data.pitch) !== null && _b !== void 0 ? _b : 0,
+        pace: (_c = data.pace) !== null && _c !== void 0 ? _c : 1,
+        loudness: (_d = data.loudness) !== null && _d !== void 0 ? _d : 1,
+        speech_sample_rate: (_e = data.speech_sample_rate) !== null && _e !== void 0 ? _e : 22050,
+        enable_preprocessing: (_f = data.enable_preprocessing) !== null && _f !== void 0 ? _f : false,
+        output_audio_codec: (_g = data.output_audio_codec) !== null && _g !== void 0 ? _g : "mp3",
+        output_audio_bitrate: (_h = data.output_audio_bitrate) !== null && _h !== void 0 ? _h : "128k",
+        dict_id: data.dict_id,
+        min_buffer_size: (_j = data.min_buffer_size) !== null && _j !== void 0 ? _j : 50,
+        max_chunk_length: (_k = data.max_chunk_length) !== null && _k !== void 0 ? _k : 150
+      }
+    };
+    this.sendJson(message);
+  }
+  convert(text) {
+    this.assertSocketIsOpen();
+    const message = {
+      type: "text",
+      data: { text }
+    };
+    this.sendJson(message);
+  }
+  flush() {
+    this.assertSocketIsOpen();
+    const message = { type: "flush" };
+    this.sendJson(message);
+  }
+  ping() {
+    this.assertSocketIsOpen();
+    const message = { type: "ping" };
+    this.sendJson(message);
+  }
+  /** Connect to the websocket and register event handlers. */
+  connect() {
+    this.socket.reconnect();
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+    return this;
+  }
+  /** Close the websocket and unregister event handlers. */
+  close() {
+    this.socket.close();
+    this.handleClose({ code: 1e3 });
+    this.socket.removeEventListener("open", this.handleOpen);
+    this.socket.removeEventListener("message", this.handleMessage);
+    this.socket.removeEventListener("close", this.handleClose);
+    this.socket.removeEventListener("error", this.handleError);
+  }
+  /** Returns a promise that resolves when the websocket is open. */
+  waitForOpen() {
+    return __awaiter40(this, void 0, void 0, function* () {
+      if (this.socket.readyState === ReconnectingWebSocket.OPEN) {
+        return this.socket;
+      }
+      return new Promise((resolve, reject) => {
+        this.socket.addEventListener("open", () => {
+          resolve(this.socket);
+        });
+        this.socket.addEventListener("error", (event) => {
+          reject(event);
+        });
+      });
+    });
+  }
+  /** Asserts that the websocket is open. */
+  assertSocketIsOpen() {
+    if (!this.socket) {
+      throw new Error("Socket is not connected.");
+    }
+    if (this.socket.readyState !== ReconnectingWebSocket.OPEN) {
+      throw new Error("Socket is not open.");
+    }
+  }
+  /** Send a binary payload to the websocket. */
+  sendBinary(payload) {
+    this.socket.send(payload);
+  }
+  /** Send a JSON payload to the websocket. */
+  sendJson(payload) {
+    const jsonPayload = toJson(payload);
+    this.socket.send(jsonPayload);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/textToSpeechStreaming/client/Client.mjs
+var __awaiter41 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var TextToSpeechStreamingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  connect() {
+    return __awaiter41(this, arguments, void 0, function* (args = {}) {
+      var _a, _b;
+      const { model, send_completion_event: sendCompletionEvent, headers, debug, reconnectAttempts } = args;
+      const _queryParams = {};
+      if (model != null) {
+        _queryParams.model = model;
+      }
+      if (sendCompletionEvent != null) {
+        _queryParams.send_completion_event = sendCompletionEvent;
+      }
+      let _authRequest;
+      try {
+        _authRequest = yield this._options.authProvider.getAuthRequest();
+      } catch (error) {
+        if (args["Api-Subscription-Key"] == null) {
+          throw error;
+        }
+      }
+      const _headers = mergeHeaders(_authRequest === null || _authRequest === void 0 ? void 0 : _authRequest.headers, mergeOnlyDefinedHeaders({ "Api-Subscription-Key": args["Api-Subscription-Key"] }), headers);
+      const apiSubscriptionKeyValue = _headers["api-subscription-key"];
+      const socket = new ReconnectingWebSocket({
+        url: url_exports.join((_a = yield Supplier.get(this._options.baseUrl)) !== null && _a !== void 0 ? _a : ((_b = yield Supplier.get(this._options.environment)) !== null && _b !== void 0 ? _b : SarvamAIEnvironment.Production).production, "/text-to-speech/ws"),
+        protocols: [`api-subscription-key.${apiSubscriptionKeyValue}`],
+        queryParameters: _queryParams,
+        headers: _headers,
+        options: { debug: debug !== null && debug !== void 0 ? debug : false, maxRetries: reconnectAttempts !== null && reconnectAttempts !== void 0 ? reconnectAttempts : 30 }
+      });
+      return new TextToSpeechStreamingSocket({ socket });
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/voiceCloning/client/Client.mjs
+var __awaiter42 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var VoiceCloningClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  /**
+   * **Beta.** Generates speech in a cloned voice.
+   *
+   * Provide **exactly one** of:
+   * - `voice_id` — a saved cloned voice from `POST /voices/create` (or Content Studio), or
+   * - `ref_audio` — a reference audio clip uploaded with this request (optional `ref_text` transcript).
+   *
+   * Sending both returns `400`. A saved `voice_id` avoids re-uploading the clip on every call.
+   *
+   * Accepts `multipart/form-data`.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header (recommended); `Authorization: Bearer <key>` is also accepted.
+   *
+   * `language_code` is optional — omit it to detect the language from `text`, or pass it when pronunciation has to be exact. The cloned voice is cross-lingual: the reference clip's language does not need to match `language_code`.
+   *
+   * **Billing:** charged per character of `text` against the `text_to_speech_voice_cloning` API. See the [pricing page](https://docs.sarvam.ai/api/getting-started/pricing).
+   *
+   * @param {SarvamAI.VoiceCloningRequest} request
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.BadGatewayError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   * @throws {@link SarvamAI.GatewayTimeoutError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.voiceCloning.convert({
+   *         voice_id: "svc-123e4567-e89b-12d3-a456-426614174000",
+   *         text: "\u0928\u092E\u0938\u094D\u0924\u0947, \u092E\u0948\u0902 \u0906\u092A\u0915\u0940 \u0915\u0948\u0938\u0947 \u092E\u0926\u0926 \u0915\u0930 \u0938\u0915\u0924\u093E \u0939\u0942\u0901?"
+   *     })
+   */
+  convert(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__convert(request, requestOptions));
+  }
+  __convert(request, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+      const _body = yield newFormData();
+      if (request.voice_id != null) {
+        _body.append("voice_id", request.voice_id);
+      }
+      if (request.ref_audio != null) {
+        yield _body.appendFile("ref_audio", request.ref_audio);
+      }
+      if (request.ref_text != null) {
+        _body.append("ref_text", request.ref_text);
+      }
+      _body.append("text", request.text);
+      if (request.language_code != null) {
+        _body.append("language_code", request.language_code);
+      }
+      if (request.pace != null) {
+        _body.append("pace", (_a = request.pace) === null || _a === void 0 ? void 0 : _a.toString());
+      }
+      if (request.output_audio_codec != null) {
+        _body.append("output_audio_codec", request.output_audio_codec);
+      }
+      if (request.speech_sample_rate != null) {
+        _body.append("speech_sample_rate", (_b = request.speech_sample_rate) === null || _b === void 0 ? void 0 : _b.toString());
+      }
+      if (request.enable_qc != null) {
+        _body.append("enable_qc", (_c = request.enable_qc) === null || _c === void 0 ? void 0 : _c.toString());
+      }
+      if (request.enable_cached_responses != null) {
+        _body.append("enable_cached_responses", (_d = request.enable_cached_responses) === null || _d === void 0 ? void 0 : _d.toString());
+      }
+      if (request.enable_vad != null) {
+        _body.append("enable_vad", (_e = request.enable_vad) === null || _e === void 0 ? void 0 : _e.toString());
+      }
+      if (request.remove_background_noise != null) {
+        _body.append("remove_background_noise", (_f = request.remove_background_noise) === null || _f === void 0 ? void 0 : _f.toString());
+      }
+      if (request.enable_text_normalization != null) {
+        _body.append("enable_text_normalization", (_g = request.enable_text_normalization) === null || _g === void 0 ? void 0 : _g.toString());
+      }
+      if (request.min_audio_duration != null) {
+        _body.append("min_audio_duration", (_h = request.min_audio_duration) === null || _h === void 0 ? void 0 : _h.toString());
+      }
+      if (request.max_audio_duration != null) {
+        _body.append("max_audio_duration", (_j = request.max_audio_duration) === null || _j === void 0 ? void 0 : _j.toString());
+      }
+      if (request.ref_audio_duration != null) {
+        _body.append("ref_audio_duration", (_k = request.ref_audio_duration) === null || _k === void 0 ? void 0 : _k.toString());
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_l = this._options) === null || _l === void 0 ? void 0 : _l.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_m = yield Supplier.get(this._options.baseUrl)) !== null && _m !== void 0 ? _m : ((_o = yield Supplier.get(this._options.environment)) !== null && _o !== void 0 ? _o : SarvamAIEnvironment.Production).base, "voices/clone"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_r = (_p = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _p !== void 0 ? _p : (_q = this._options) === null || _q === void 0 ? void 0 : _q.timeoutInSeconds) !== null && _r !== void 0 ? _r : 60) * 1e3,
+        maxRetries: (_s = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _s !== void 0 ? _s : (_t = this._options) === null || _t === void 0 ? void 0 : _t.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_u = this._options) === null || _u === void 0 ? void 0 : _u.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 502:
+            throw new BadGatewayError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          case 504:
+            throw new GatewayTimeoutError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/voices/clone");
+    });
+  }
+  /**
+   * **Beta.** Converts the input text into a streamed spoken audio response using a cloned voice.
+   *
+   * Provide **exactly one** of:
+   * - `voice_id` — a saved cloned voice from `POST /voices/create` (or Content Studio), or
+   * - `ref_audio` — a reference audio clip uploaded with this request (optional `ref_text` transcript).
+   *
+   * Sending both returns `400`. `language_code` is optional — omit it to detect the language from `text`, or pass it when pronunciation has to be exact. The response is a binary audio stream (not JSON), so you can begin playback as soon as the first sentence is ready.
+   *
+   * Accepts `multipart/form-data`.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header (recommended); `Authorization: Bearer <key>` is also accepted.
+   *
+   * **Streaming codecs:** `mp3` (default), `wav`, `linear16`, `mulaw`, `alaw`. `flac`, `aac`, and `opus` are not supported on this endpoint because each sentence would be a complete container that cannot be concatenated.
+   *
+   * Quality checks (QC/VAD) and duration bounds (`min_audio_duration` / `max_audio_duration`) are not accepted — the stream path optimizes for time-to-first-byte.
+   *
+   * **Billing:** charged per character of `text` against the `text_to_speech_voice_cloning` API. See the [pricing page](https://docs.sarvam.ai/api/getting-started/pricing).
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.PaymentRequiredError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.BadGatewayError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   * @throws {@link SarvamAI.GatewayTimeoutError}
+   */
+  convertStream(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__convertStream(request, requestOptions));
+  }
+  __convertStream(request, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+      const _body = yield newFormData();
+      if (request.voice_id != null) {
+        _body.append("voice_id", request.voice_id);
+      }
+      if (request.ref_audio != null) {
+        yield _body.appendFile("ref_audio", request.ref_audio);
+      }
+      if (request.ref_text != null) {
+        _body.append("ref_text", request.ref_text);
+      }
+      _body.append("text", request.text);
+      if (request.language_code != null) {
+        _body.append("language_code", request.language_code);
+      }
+      if (request.pace != null) {
+        _body.append("pace", (_a = request.pace) === null || _a === void 0 ? void 0 : _a.toString());
+      }
+      if (request.output_audio_codec != null) {
+        _body.append("output_audio_codec", request.output_audio_codec);
+      }
+      if (request.output_audio_bitrate != null) {
+        _body.append("output_audio_bitrate", request.output_audio_bitrate);
+      }
+      if (request.speech_sample_rate != null) {
+        _body.append("speech_sample_rate", (_b = request.speech_sample_rate) === null || _b === void 0 ? void 0 : _b.toString());
+      }
+      if (request.enable_text_normalization != null) {
+        _body.append("enable_text_normalization", (_c = request.enable_text_normalization) === null || _c === void 0 ? void 0 : _c.toString());
+      }
+      if (request.remove_background_noise != null) {
+        _body.append("remove_background_noise", (_d = request.remove_background_noise) === null || _d === void 0 ? void 0 : _d.toString());
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_e = this._options) === null || _e === void 0 ? void 0 : _e.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_f = yield Supplier.get(this._options.baseUrl)) !== null && _f !== void 0 ? _f : ((_g = yield Supplier.get(this._options.environment)) !== null && _g !== void 0 ? _g : SarvamAIEnvironment.Production).base, "voices/clone/stream"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        responseType: "binary-response",
+        timeoutMs: ((_k = (_h = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _h !== void 0 ? _h : (_j = this._options) === null || _j === void 0 ? void 0 : _j.timeoutInSeconds) !== null && _k !== void 0 ? _k : 60) * 1e3,
+        maxRetries: (_l = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _l !== void 0 ? _l : (_m = this._options) === null || _m === void 0 ? void 0 : _m.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_o = this._options) === null || _o === void 0 ? void 0 : _o.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 402:
+            throw new PaymentRequiredError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 502:
+            throw new BadGatewayError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          case 504:
+            throw new GatewayTimeoutError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/voices/clone/stream");
+    });
+  }
+  /**
+   * **Beta.** Creates a cloned voice from a reference audio clip in **one shot**. The whole pipeline runs inline: the audio is stored, validated for quality, transcribed via ASR, and cloned - the response returns the new `voice_id` and the auto-generated transcript (`reference_text`) together.
+   *
+   * `remove_background_noise` defaults to `true`: background noise is removed from the reference audio using ML vocal extraction before the voice is saved. Pass `false` to keep the original clip. The response includes `background_noise_removed` to indicate whether denoise was actually applied.
+   *
+   * Accepts `multipart/form-data` - send the audio as the `file` upload and everything else as form fields.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header.
+   *
+   * **Limits:** max file size 50 MB. Voice count is capped by your subscription tier (e.g. 50 voices on the starter tier, counted across your organization) - the API returns 403 `TIER_LIMIT_REACHED` when the cap is hit.
+   *
+   * **Billing:** charged against the voice cloning API. See the [pricing page](https://docs.sarvam.ai/api/getting-started/pricing).
+   *
+   * @param {SarvamAI.CreateVoiceRequest} request
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.ForbiddenError}
+   * @throws {@link SarvamAI.UnprocessableEntityError}
+   * @throws {@link SarvamAI.InternalServerError}
+   * @throws {@link SarvamAI.BadGatewayError}
+   * @throws {@link SarvamAI.ServiceUnavailableError}
+   * @throws {@link SarvamAI.GatewayTimeoutError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.voiceCloning.createVoice({
+   *         file: fs.createReadStream("/path/to/your/file"),
+   *         name: "name",
+   *         language: "language"
+   *     })
+   */
+  createVoice(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__createVoice(request, requestOptions));
+  }
+  __createVoice(request, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      _body.append("name", request.name);
+      _body.append("language", request.language);
+      if (request.style != null) {
+        _body.append("style", request.style);
+      }
+      if (request.gender != null) {
+        _body.append("gender", request.gender);
+      }
+      if (request.remove_background_noise != null) {
+        _body.append("remove_background_noise", (_a = request.remove_background_noise) === null || _a === void 0 ? void 0 : _a.toString());
+      }
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_b = this._options) === null || _b === void 0 ? void 0 : _b.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_c = yield Supplier.get(this._options.baseUrl)) !== null && _c !== void 0 ? _c : ((_d = yield Supplier.get(this._options.environment)) !== null && _d !== void 0 ? _d : SarvamAIEnvironment.Production).base, "voices/create"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_g = (_e = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _e !== void 0 ? _e : (_f = this._options) === null || _f === void 0 ? void 0 : _f.timeoutInSeconds) !== null && _g !== void 0 ? _g : 60) * 1e3,
+        maxRetries: (_h = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _h !== void 0 ? _h : (_j = this._options) === null || _j === void 0 ? void 0 : _j.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_k = this._options) === null || _k === void 0 ? void 0 : _k.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 403:
+            throw new ForbiddenError(_response.error.body, _response.rawResponse);
+          case 422:
+            throw new UnprocessableEntityError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          case 502:
+            throw new BadGatewayError(_response.error.body, _response.rawResponse);
+          case 503:
+            throw new ServiceUnavailableError(_response.error.body, _response.rawResponse);
+          case 504:
+            throw new GatewayTimeoutError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/voices/create");
+    });
+  }
+  /**
+   * **Beta.** Detects whether an audio clip carries the Sarvam STFT watermark embedded by Instant Voice Cloning generation.
+   *
+   * Upload a clip produced by `POST /voices/clone` (or stream / WebSocket) to check whether Sarvam generated it. Clips shorter than about 5 seconds usually return `inconclusive` — there is not enough signal to be confident.
+   *
+   * Accepts `multipart/form-data` with a single `file` upload.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header.
+   *
+   * **Limits:** max file size 10 MB; analysis is capped at 120 seconds of audio. Rate limited to 5 requests per minute.
+   *
+   * **Billing:** free — this endpoint consumes no credits.
+   *
+   * @param {SarvamAI.DetectWatermarkRequest} request
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.BadRequestError}
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.TooManyRequestsError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     import { createReadStream } from "fs";
+   *     await client.voiceCloning.detectWatermark({
+   *         file: fs.createReadStream("/path/to/your/file")
+   *     })
+   */
+  detectWatermark(request, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__detectWatermark(request, requestOptions));
+  }
+  __detectWatermark(request, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _body = yield newFormData();
+      yield _body.appendFile("file", request.file);
+      const _maybeEncodedRequest = yield _body.getRequest();
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, mergeOnlyDefinedHeaders(Object.assign({}, _maybeEncodedRequest.headers)), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "voices/watermark/detect"),
+        method: "POST",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        requestType: "file",
+        duplex: _maybeEncodedRequest.duplex,
+        body: _maybeEncodedRequest.body,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 400:
+            throw new BadRequestError(_response.error.body, _response.rawResponse);
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 429:
+            throw new TooManyRequestsError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/voices/watermark/detect");
+    });
+  }
+  /**
+   * **Beta.** Lists the cloned voices in your workspace, newest first. Use the returned `id` with POST /voices/clone (`voice_id`) or GET /voices/{voice_id}.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header.
+   *
+   * @param {SarvamAI.ListVoicesRequest} request
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.voiceCloning.listVoices({
+   *         search: "search",
+   *         gender: "gender",
+   *         accent: "accent",
+   *         limit: 1,
+   *         offset: 1
+   *     })
+   */
+  listVoices(request = {}, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__listVoices(request, requestOptions));
+  }
+  __listVoices() {
+    return __awaiter42(this, arguments, void 0, function* (request = {}, requestOptions) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const { search, gender, accent, limit, offset } = request;
+      const _queryParams = {
+        search,
+        gender,
+        accent,
+        limit,
+        offset
+      };
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, "voices"),
+        method: "GET",
+        headers: _headers,
+        queryParameters: Object.assign(Object.assign({}, _queryParams), requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams),
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/voices");
+    });
+  }
+  /**
+   * **Beta.** Returns full details for one cloned voice, including its ASR transcript (`reference_text`) and time-limited signed URLs for the reference, recorded, and preview audio.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header.
+   *
+   * @param {string} voice_id - ID of the cloned voice.
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.voiceCloning.getVoice("voice_id")
+   */
+  getVoice(voice_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__getVoice(voice_id, requestOptions));
+  }
+  __getVoice(voice_id, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `voices/${url_exports.encodePathParam(voice_id)}`),
+        method: "GET",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: _response.body, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/voices/{voice_id}");
+    });
+  }
+  /**
+   * **Beta.** Deletes a cloned voice: its audio assets are removed and the voice is no longer listed or usable for synthesis. On the Starter (pay as you go) plan (capped at 50 voices across your organization), deleting a voice frees a slot. Pro and Enterprise plans have higher limits.
+   *
+   * **Base URL:** `https://api.sarvam.ai`.
+   * **Auth:** send your key in the `api-subscription-key` header. Returns `204 No Content` on success.
+   *
+   * @param {string} voice_id - ID of the cloned voice to delete.
+   * @param {VoiceCloningClient.RequestOptions} requestOptions - Request-specific configuration.
+   *
+   * @throws {@link SarvamAI.UnauthorizedError}
+   * @throws {@link SarvamAI.NotFoundError}
+   * @throws {@link SarvamAI.InternalServerError}
+   *
+   * @example
+   *     await client.voiceCloning.deleteVoice("voice_id")
+   */
+  deleteVoice(voice_id, requestOptions) {
+    return HttpResponsePromise.fromPromise(this.__deleteVoice(voice_id, requestOptions));
+  }
+  __deleteVoice(voice_id, requestOptions) {
+    return __awaiter42(this, void 0, void 0, function* () {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+      const _authRequest = yield this._options.authProvider.getAuthRequest();
+      const _headers = mergeHeaders(_authRequest.headers, (_a = this._options) === null || _a === void 0 ? void 0 : _a.headers, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers);
+      const _response = yield fetcher({
+        url: url_exports.join((_b = yield Supplier.get(this._options.baseUrl)) !== null && _b !== void 0 ? _b : ((_c = yield Supplier.get(this._options.environment)) !== null && _c !== void 0 ? _c : SarvamAIEnvironment.Production).base, `voices/delete/${url_exports.encodePathParam(voice_id)}`),
+        method: "DELETE",
+        headers: _headers,
+        queryParameters: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.queryParams,
+        timeoutMs: ((_f = (_d = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) !== null && _d !== void 0 ? _d : (_e = this._options) === null || _e === void 0 ? void 0 : _e.timeoutInSeconds) !== null && _f !== void 0 ? _f : 60) * 1e3,
+        maxRetries: (_g = requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries) !== null && _g !== void 0 ? _g : (_h = this._options) === null || _h === void 0 ? void 0 : _h.maxRetries,
+        abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+        fetchFn: (_j = this._options) === null || _j === void 0 ? void 0 : _j.fetch,
+        logging: this._options.logging
+      });
+      if (_response.ok) {
+        return { data: void 0, rawResponse: _response.rawResponse };
+      }
+      if (_response.error.reason === "status-code") {
+        switch (_response.error.statusCode) {
+          case 401:
+            throw new UnauthorizedError(_response.error.body, _response.rawResponse);
+          case 404:
+            throw new NotFoundError(_response.error.body, _response.rawResponse);
+          case 500:
+            throw new InternalServerError(_response.error.body, _response.rawResponse);
+          default:
+            throw new SarvamAIError({
+              statusCode: _response.error.statusCode,
+              body: _response.error.body,
+              rawResponse: _response.rawResponse
+            });
+        }
+      }
+      return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/voices/delete/{voice_id}");
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/voiceCloningStreaming/client/Socket.mjs
+var __awaiter43 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var VoiceCloningStreamingSocket = class {
+  constructor(args) {
+    this.eventHandlers = {};
+    this.handleOpen = () => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).open) === null || _b === void 0 ? void 0 : _b.call(_a);
+    };
+    this.handleMessage = (event) => {
+      var _a, _b;
+      const data = fromJson(event.data);
+      (_b = (_a = this.eventHandlers).message) === null || _b === void 0 ? void 0 : _b.call(_a, data);
+    };
+    this.handleClose = (event) => {
+      var _a, _b;
+      (_b = (_a = this.eventHandlers).close) === null || _b === void 0 ? void 0 : _b.call(_a, event);
+    };
+    this.handleError = (event) => {
+      var _a, _b;
+      const message = event.message;
+      (_b = (_a = this.eventHandlers).error) === null || _b === void 0 ? void 0 : _b.call(_a, new Error(message));
+    };
+    this.socket = args.socket;
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+  }
+  /** The current state of the connection; this is one of the readyState constants. */
+  get readyState() {
+    return this.socket.readyState;
+  }
+  /**
+   * @param event - The event to attach to.
+   * @param callback - The callback to run when the event is triggered.
+   * Usage:
+   * ```typescript
+   * this.on('open', () => {
+   *     console.log('The websocket is open');
+   * });
+   * ```
+   */
+  on(event, callback) {
+    this.eventHandlers[event] = callback;
+  }
+  configure(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  convert(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  flush(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  ping(message) {
+    this.assertSocketIsOpen();
+    this.sendJson(message);
+  }
+  /** Connect to the websocket and register event handlers. */
+  connect() {
+    this.socket.reconnect();
+    this.socket.addEventListener("open", this.handleOpen);
+    this.socket.addEventListener("message", this.handleMessage);
+    this.socket.addEventListener("close", this.handleClose);
+    this.socket.addEventListener("error", this.handleError);
+    return this;
+  }
+  /** Close the websocket and unregister event handlers. */
+  close() {
+    this.socket.close();
+    this.handleClose({ code: 1e3 });
+    this.socket.removeEventListener("open", this.handleOpen);
+    this.socket.removeEventListener("message", this.handleMessage);
+    this.socket.removeEventListener("close", this.handleClose);
+    this.socket.removeEventListener("error", this.handleError);
+  }
+  /** Returns a promise that resolves when the websocket is open. */
+  waitForOpen() {
+    return __awaiter43(this, void 0, void 0, function* () {
+      if (this.socket.readyState === ReconnectingWebSocket.OPEN) {
+        return this.socket;
+      }
+      return new Promise((resolve, reject) => {
+        this.socket.addEventListener("open", () => {
+          resolve(this.socket);
+        });
+        this.socket.addEventListener("error", (event) => {
+          reject(event);
+        });
+      });
+    });
+  }
+  /** Asserts that the websocket is open. */
+  assertSocketIsOpen() {
+    if (!this.socket) {
+      throw new Error("Socket is not connected.");
+    }
+    if (this.socket.readyState !== ReconnectingWebSocket.OPEN) {
+      throw new Error("Socket is not open.");
+    }
+  }
+  /** Send a binary payload to the websocket. */
+  sendBinary(payload) {
+    this.socket.send(payload);
+  }
+  /** Send a JSON payload to the websocket. */
+  sendJson(payload) {
+    const jsonPayload = toJson(payload);
+    this.socket.send(jsonPayload);
+  }
+};
+
+// node_modules/sarvamai/dist/esm/api/resources/voiceCloningStreaming/client/Client.mjs
+var __awaiter44 = function(thisArg, _arguments, P, generator) {
+  function adopt(value) {
+    return value instanceof P ? value : new P(function(resolve) {
+      resolve(value);
+    });
+  }
+  return new (P || (P = Promise))(function(resolve, reject) {
+    function fulfilled(value) {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function rejected(value) {
+      try {
+        step(generator["throw"](value));
+      } catch (e) {
+        reject(e);
+      }
+    }
+    function step(result) {
+      result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+    }
+    step((generator = generator.apply(thisArg, _arguments || [])).next());
+  });
+};
+var VoiceCloningStreamingClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptions(options);
+  }
+  connect(args) {
+    return __awaiter44(this, void 0, void 0, function* () {
+      var _a, _b;
+      const { send_completion_event: sendCompletionEvent, queryParams, headers, debug, reconnectAttempts } = args;
+      const _queryParams = {
+        send_completion_event: sendCompletionEvent != null ? sendCompletionEvent : void 0
+      };
+      const _headers = mergeHeaders(mergeOnlyDefinedHeaders({ "Api-Subscription-Key": args["Api-Subscription-Key"] }), headers);
+      const socket = new ReconnectingWebSocket({
+        url: url_exports.join((_a = yield Supplier.get(this._options.baseUrl)) !== null && _a !== void 0 ? _a : ((_b = yield Supplier.get(this._options.environment)) !== null && _b !== void 0 ? _b : SarvamAIEnvironment.Production).production, "/voices/clone/ws"),
+        protocols: [],
+        queryParameters: Object.assign(Object.assign({}, _queryParams), queryParams),
+        headers: _headers,
+        options: { debug: debug !== null && debug !== void 0 ? debug : false, maxRetries: reconnectAttempts !== null && reconnectAttempts !== void 0 ? reconnectAttempts : 30 }
+      });
+      return new VoiceCloningStreamingSocket({ socket });
+    });
+  }
+};
+
+// node_modules/sarvamai/dist/esm/Client.mjs
+var SarvamAIClient = class {
+  constructor(options = {}) {
+    this._options = normalizeClientOptionsWithAuth(options);
+  }
+  get dubbing() {
+    var _a;
+    return (_a = this._dubbing) !== null && _a !== void 0 ? _a : this._dubbing = new DubbingClient(this._options);
+  }
+  get documentTranslation() {
+    var _a;
+    return (_a = this._documentTranslation) !== null && _a !== void 0 ? _a : this._documentTranslation = new DocumentTranslationClient(this._options);
+  }
+  get text() {
+    var _a;
+    return (_a = this._text) !== null && _a !== void 0 ? _a : this._text = new TextClient(this._options);
+  }
+  get speechToText() {
+    var _a;
+    return (_a = this._speechToText) !== null && _a !== void 0 ? _a : this._speechToText = new SpeechToTextClient(this._options);
+  }
+  get textToSpeech() {
+    var _a;
+    return (_a = this._textToSpeech) !== null && _a !== void 0 ? _a : this._textToSpeech = new TextToSpeechClient(this._options);
+  }
+  get voiceCloning() {
+    var _a;
+    return (_a = this._voiceCloning) !== null && _a !== void 0 ? _a : this._voiceCloning = new VoiceCloningClient(this._options);
+  }
+  get pronunciationDictionary() {
+    var _a;
+    return (_a = this._pronunciationDictionary) !== null && _a !== void 0 ? _a : this._pronunciationDictionary = new PronunciationDictionaryClient(this._options);
+  }
+  get chat() {
+    var _a;
+    return (_a = this._chat) !== null && _a !== void 0 ? _a : this._chat = new ChatClient(this._options);
+  }
+  get speechToTextJob() {
+    var _a;
+    return (_a = this._speechToTextJob) !== null && _a !== void 0 ? _a : this._speechToTextJob = new SpeechToTextJobClient(this._options);
+  }
+  get speechToTextTranslateJob() {
+    var _a;
+    return (_a = this._speechToTextTranslateJob) !== null && _a !== void 0 ? _a : this._speechToTextTranslateJob = new SpeechToTextTranslateJobClient(this._options);
+  }
+  get documentIntelligence() {
+    var _a;
+    return (_a = this._documentIntelligence) !== null && _a !== void 0 ? _a : this._documentIntelligence = new DocumentIntelligenceClient(this._options);
+  }
+  get docAi() {
+    var _a;
+    return (_a = this._docAi) !== null && _a !== void 0 ? _a : this._docAi = new DocAiClient(this._options);
+  }
+  get responses() {
+    var _a;
+    return (_a = this._responses) !== null && _a !== void 0 ? _a : this._responses = new ResponsesClient(this._options);
+  }
+  get chatCompletion() {
+    var _a;
+    return (_a = this._chatCompletion) !== null && _a !== void 0 ? _a : this._chatCompletion = new ChatCompletionClient(this._options);
+  }
+  get decisions() {
+    var _a;
+    return (_a = this._decisions) !== null && _a !== void 0 ? _a : this._decisions = new DecisionsClient(this._options);
+  }
+  get speechToTextStreaming() {
+    var _a;
+    return (_a = this._speechToTextStreaming) !== null && _a !== void 0 ? _a : this._speechToTextStreaming = new SpeechToTextStreamingClient(this._options);
+  }
+  get speechToTextTranslateStreaming() {
+    var _a;
+    return (_a = this._speechToTextTranslateStreaming) !== null && _a !== void 0 ? _a : this._speechToTextTranslateStreaming = new SpeechToTextTranslateStreamingClient(this._options);
+  }
+  get speechToTextRealtimeStreaming() {
+    var _a;
+    return (_a = this._speechToTextRealtimeStreaming) !== null && _a !== void 0 ? _a : this._speechToTextRealtimeStreaming = new SpeechToTextRealtimeStreamingClient(this._options);
+  }
+  get textToSpeechStreaming() {
+    var _a;
+    return (_a = this._textToSpeechStreaming) !== null && _a !== void 0 ? _a : this._textToSpeechStreaming = new TextToSpeechStreamingClient(this._options);
+  }
+  get voiceCloningStreaming() {
+    var _a;
+    return (_a = this._voiceCloningStreaming) !== null && _a !== void 0 ? _a : this._voiceCloningStreaming = new VoiceCloningStreamingClient(this._options);
+  }
+};
+
+// apps/api/src/modules/tts/tts.routes.ts
 var ttsRouter = (0, import_express12.Router)();
 var SARVAM_TTS_URL = "https://api.sarvam.ai/text-to-speech";
 var MAX_CHARS = 500;
 var BUCKET = "tts-audio";
-var VOICE = { language: "hi-IN", pace: 1.05, sampleRate: 24e3, codec: "wav" };
+var VOICE = { language: "hi-IN", pace: 1, sampleRate: 24e3, codec: "mp3" };
 var voiceFingerprint = () => [env.SARVAM_TTS_MODEL, env.SARVAM_TTS_SPEAKER, VOICE.language, VOICE.pace, VOICE.sampleRate, VOICE.codec].join("|");
+var sarvamClient = null;
+function getSarvamClient() {
+  if (!env.SARVAM_API_KEY) return null;
+  if (!sarvamClient) {
+    sarvamClient = new SarvamAIClient({
+      apiSubscriptionKey: env.SARVAM_API_KEY
+    });
+  }
+  return sarvamClient;
+}
+async function generateSpeechAudio(text) {
+  const client = getSarvamClient();
+  if (client) {
+    try {
+      const response = await client.textToSpeech.convertStream({
+        text,
+        target_language_code: VOICE.language,
+        speaker: env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational",
+        model: env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
+        pace: VOICE.pace,
+        speech_sample_rate: VOICE.sampleRate
+      });
+      const ab = await response.arrayBuffer();
+      const b64 = Buffer.from(ab).toString("base64");
+      if (b64) return b64;
+    } catch (sdkErr) {
+      console.warn("Sarvam SDK convertStream error, falling back to direct API:", sdkErr?.message || sdkErr);
+    }
+  }
+  const upstream = await fetch(SARVAM_TTS_URL, {
+    method: "POST",
+    headers: {
+      "api-subscription-key": env.SARVAM_API_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      inputs: [text],
+      target_language_code: VOICE.language,
+      model: env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
+      speaker: env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational",
+      pace: VOICE.pace,
+      speech_sample_rate: VOICE.sampleRate,
+      enable_preprocessing: true
+    }),
+    signal: AbortSignal.timeout(15e3)
+  });
+  if (!upstream.ok) {
+    const detail = await upstream.text().catch(() => "");
+    console.error(`Sarvam TTS error ${upstream.status}:`, detail.slice(0, 300));
+    throw Object.assign(new Error(`Speech service returned ${upstream.status}.`), { code: "TTS_UPSTREAM_ERROR" });
+  }
+  const data = await upstream.json();
+  const audio = Array.isArray(data?.audios) ? data.audios[0] : void 0;
+  if (!audio) throw Object.assign(new Error("Speech service returned no audio."), { code: "TTS_EMPTY_AUDIO" });
+  return audio;
+}
 var normalize = (text) => text.replace(/\s+/g, " ").trim().slice(0, MAX_CHARS);
 var makeKey = (restaurantId, text) => crypto9.createHash("sha256").update(`${restaurantId}
 ${voiceFingerprint()}
@@ -75033,40 +85253,15 @@ async function loadFromDb(key) {
   }
 }
 async function generateAndStore(restaurantId, key, text) {
-  const upstream = await fetch(SARVAM_TTS_URL, {
-    method: "POST",
-    headers: {
-      "api-subscription-key": env.SARVAM_API_KEY,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      inputs: [text],
-      target_language_code: VOICE.language,
-      model: env.SARVAM_TTS_MODEL || "bulbul:v3",
-      speaker: env.SARVAM_TTS_SPEAKER || "aditya",
-      pace: VOICE.pace,
-      speech_sample_rate: VOICE.sampleRate,
-      output_audio_codec: VOICE.codec,
-      enable_preprocessing: true
-    }),
-    signal: AbortSignal.timeout(15e3)
-  });
-  if (!upstream.ok) {
-    const detail = await upstream.text().catch(() => "");
-    console.error(`Sarvam TTS error ${upstream.status}:`, detail.slice(0, 300));
-    throw Object.assign(new Error(`Speech service returned ${upstream.status}.`), { code: "TTS_UPSTREAM_ERROR" });
-  }
-  const data = await upstream.json();
-  const audio = Array.isArray(data?.audios) ? data.audios[0] : void 0;
-  if (!audio) throw Object.assign(new Error("Speech service returned no audio."), { code: "TTS_EMPTY_AUDIO" });
+  const audio = await generateSpeechAudio(text);
   try {
     const buffer = Buffer.from(audio, "base64");
-    const storagePath = `${restaurantId}/${key}.wav`;
-    const { error: upErr } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType: "audio/wav", upsert: true });
+    const storagePath = `${restaurantId}/${key}.mp3`;
+    const { error: upErr } = await supabase.storage.from(BUCKET).upload(storagePath, buffer, { contentType: "audio/mpeg", upsert: true });
     if (upErr) throw upErr;
     await query(
       `INSERT INTO tts_audio_cache (restaurant_id, cache_key, statement_text, voice_fingerprint, storage_path, mime_type, size_bytes)
-       VALUES ($1, $2, $3, $4, $5, 'audio/wav', $6)
+       VALUES ($1, $2, $3, $4, $5, 'audio/mpeg', $6)
        ON CONFLICT (cache_key) DO UPDATE
          SET storage_path = EXCLUDED.storage_path, size_bytes = EXCLUDED.size_bytes, api_calls = tts_audio_cache.api_calls + 1`,
       [restaurantId, key, text, voiceFingerprint(), storagePath, buffer.length]
@@ -75089,7 +85284,7 @@ ${voiceFingerprint()}
 ${text}`).digest("hex");
   const cached = demoTtsMem.get(key);
   if (cached) {
-    res.json({ audio: cached, mime: "audio/wav" });
+    res.json({ audio: cached, mime: "audio/mpeg" });
     return;
   }
   if (!env.SARVAM_API_KEY) {
@@ -75099,39 +85294,13 @@ ${text}`).digest("hex");
   try {
     let job = inflight.get(key);
     if (!job) {
-      job = (async () => {
-        const payload = {
-          inputs: [text],
-          target_language_code: VOICE.language,
-          speaker: env.SARVAM_TTS_SPEAKER || "aditya",
-          model: env.SARVAM_TTS_MODEL || "bulbul:v3",
-          pace: VOICE.pace,
-          speech_sample_rate: VOICE.sampleRate,
-          output_audio_codec: VOICE.codec,
-          enable_preprocessing: true
-        };
-        const response = await fetch(SARVAM_TTS_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "api-subscription-key": env.SARVAM_API_KEY
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) {
-          throw new Error("TTS upstream error");
-        }
-        const data = await response.json();
-        const b64 = data?.audios?.[0];
-        if (!b64) throw new Error("TTS empty audio");
-        return b64;
-      })().finally(() => inflight.delete(key));
+      job = generateSpeechAudio(text).finally(() => inflight.delete(key));
       inflight.set(key, job);
     }
     const audio = await job;
     if (demoTtsMem.size >= 50) demoTtsMem.delete(demoTtsMem.keys().next().value);
     demoTtsMem.set(key, audio);
-    res.json({ audio, mime: "audio/wav" });
+    res.json({ audio, mime: "audio/mpeg" });
   } catch (err) {
     res.status(502).json({ error: "TTS_FAILED", message: "Speech generation unavailable." });
   }

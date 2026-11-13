@@ -11,12 +11,14 @@
     "dev": "concurrently \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/website\"",
     "dev:api": "npm run dev --workspace=apps/api",
     "dev:website": "npm run dev --workspace=apps/website",
-    "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/website",
-    "test": "npm run test --workspace=apps/api"
+    "build": "npm run build:fn && npm run build --workspace=apps/website",
+    "test": "npm run test --workspace=apps/api",
+    "build:fn": "esbuild apps/api/src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=api/server.js --external:pg-native --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\""
   },
   "devDependencies": {
     "@types/ws": "^8.18.2",
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "esbuild": "^0.25.0"
   },
   "dependencies": {
     "ws": "^8.22.2"

@@ -4,14 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "apps/website/dist",
   "functions": {
-    "api/index.ts": {
-      "includeFiles": "apps/api/dist/**",
-      "maxDuration": 10
-    }
+    "api/server.js": { "maxDuration": 10 }
   },
   "rewrites": [
-    { "source": "/api", "destination": "/api" },
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/((?!api).*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/server" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

@@ -61,7 +61,8 @@ export async function withTransaction<T>(callback: (client: pg.PoolClient) => Pr
 }
 
 // Supabase JS Client for Realtime / Storage
-export const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY, {
+// Placeholder values keep the API from crashing at startup when env vars are missing (errors then surface per-request).
+export const supabase = createClient(env.SUPABASE_URL || 'https://placeholder.supabase.co', env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || 'placeholder-key', {
   auth: { persistSession: false },
   realtime: { transport: WebSocket as any }
 });

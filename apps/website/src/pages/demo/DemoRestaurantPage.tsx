@@ -1,0 +1,241 @@
+import React, { useEffect } from 'react';
+import { 
+  Smartphone, 
+  ChefHat, 
+  Users, 
+  RotateCcw, 
+  Sparkles, 
+  Flame, 
+  Bell, 
+  Utensils, 
+  ExternalLink,
+  Volume2,
+  CheckCircle2,
+  ArrowRight
+} from 'lucide-react';
+import { DemoProvider, useDemo } from './DemoContext.js';
+import { DemoCustomerView } from './DemoCustomerView.js';
+import { DemoKitchenView } from './DemoKitchenView.js';
+import { DemoWaiterView } from './DemoWaiterView.js';
+
+const DemoRestaurantMain: React.FC = () => {
+  const {
+    kitchenTickets,
+    notifications,
+    mobileTab,
+    setMobileTab,
+    desktopTab,
+    setDesktopTab,
+    flyingCardData,
+    restartDemo,
+    workflowStage
+  } = useDemo();
+
+  const newKitchenCount = kitchenTickets.filter((t) => t.ticket_status === 'new').length;
+  const isCooking = workflowStage === 'kitchen_cooking';
+  const isReady = workflowStage === 'waiter_serving';
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans selection:bg-rose-500 selection:text-white relative overflow-x-hidden">
+      {/* Top Navigation Bar */}
+      <header className="h-16 px-4 sm:px-6 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between sticky top-0 z-40 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center font-black text-white shadow-lg shadow-rose-600/20">
+            RS
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-sm sm:text-base font-black tracking-tight text-white">
+                Royal Spice Bistro
+              </h1>
+              <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[10px] font-bold uppercase tracking-wider hidden sm:inline-block">
+                Interactive Operations Demo
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-400 hidden sm:block">
+              Full End-to-End Simulation: Customer QR ➔ Kitchen KDS ➔ Waiter Floor
+            </p>
+          </div>
+        </div>
+
+        {/* Action Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-300 hidden md:flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Strictly Read-Only (Zero DB Writes)</span>
+          </div>
+
+          <button
+            onClick={restartDemo}
+            className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            title="Restart demo to QR scan"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Reset Demo</span>
+          </button>
+        </div>
+      </header>
+
+      {/* FLYING ORDER ANIMATION OVERLAY */}
+      {flyingCardData && (
+        <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center">
+          <div className="animate-fly-to-kitchen p-5 rounded-3xl bg-slate-900 border-2 border-rose-500 shadow-[0_0_50px_rgba(244,63,94,0.4)] text-white max-w-sm w-full mx-4">
+            <div className="flex items-center gap-2 text-rose-400 text-xs font-black uppercase tracking-wider mb-1">
+              <Sparkles className="w-4 h-4 animate-spin" />
+              <span>Sending Order to Kitchen...</span>
+            </div>
+            <h4 className="text-base font-black">Order #{flyingCardData.orderNumber}</h4>
+            <p className="text-xs text-slate-300 mt-1">{flyingCardData.itemsSummary}</p>
+          </div>
+        </div>
+      )}
+
+      {/* DESKTOP LAYOUT (>= 1024px) */}
+      <main className="hidden lg:flex flex-1 p-6 gap-6 max-w-[1680px] w-full mx-auto items-stretch">
+        {/* LEFT COLUMN: Realistic Smartphone Mockup */}
+        <section className="w-[430px] shrink-0 flex flex-col">
+          <div className="flex items-center justify-between pb-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+              <Smartphone className="w-4 h-4 text-rose-500" />
+              <span>Table 1 Guest Mobile Device</span>
+            </div>
+            <span className="text-[10px] text-slate-500 font-mono">Interactive Screen</span>
+          </div>
+
+          {/* Smartphone Hardware Frame */}
+          <div className="relative w-full flex-1 min-h-[740px] rounded-[44px] p-3.5 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.1)] border-[4px] border-slate-700/80 flex flex-col">
+            {/* Phone Speaker & Camera Dynamic Island */}
+            <div className="absolute top-6 left-1/2 -translate-x-1/2 z-30 w-28 h-5 bg-black rounded-full flex items-center justify-end pr-2 gap-1.5 shadow-md">
+              <div className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700" />
+              <div className="w-1.5 h-1.5 rounded-full bg-blue-950/80" />
+            </div>
+
+            {/* Inner Phone Display */}
+            <div className="w-full flex-1 rounded-[32px] overflow-hidden bg-slate-950 border border-slate-800/80 shadow-inner flex flex-col relative pt-6">
+              <DemoCustomerView />
+            </div>
+
+            {/* Phone Home Bar */}
+            <div className="w-32 h-1 bg-slate-600 rounded-full mx-auto mt-2 mb-0.5" />
+          </div>
+        </section>
+
+        {/* RIGHT COLUMN: Switchable Kitchen & Waiter Operations */}
+        <section className="flex-1 flex flex-col bg-slate-900/60 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden min-h-[740px]">
+          {/* Operations Header with Tabs */}
+          <div className="p-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setDesktopTab('kitchen')}
+                className={`px-4 py-2 rounded-2xl text-xs font-black flex items-center gap-2 transition-all ${
+                  desktopTab === 'kitchen'
+                    ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30'
+                    : 'bg-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <ChefHat className="w-4 h-4" />
+                <span>Kitchen Display (KDS)</span>
+                {newKitchenCount > 0 && (
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                )}
+              </button>
+
+              <button
+                onClick={() => setDesktopTab('waiter')}
+                className={`px-4 py-2 rounded-2xl text-xs font-black flex items-center gap-2 transition-all ${
+                  desktopTab === 'waiter'
+                    ? 'bg-sky-600 text-white shadow-lg shadow-sky-600/30'
+                    : 'bg-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <Users className="w-4 h-4" />
+                <span>Waiter Floor &amp; POS</span>
+                {isReady && (
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                )}
+              </button>
+            </div>
+
+            <div className="text-right hidden sm:block pr-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Live Operations Panel
+              </span>
+              <p className="text-xs font-mono text-slate-300">
+                {desktopTab === 'kitchen' ? 'Chef Order Queue' : 'Floor Staff Console'}
+              </p>
+            </div>
+          </div>
+
+          {/* Active Panel View */}
+          <div className="flex-1 overflow-y-auto">
+            {desktopTab === 'kitchen' ? <DemoKitchenView /> : <DemoWaiterView />}
+          </div>
+        </section>
+      </main>
+
+      {/* MOBILE LAYOUT (< 1024px) */}
+      <main className="lg:hidden flex-1 flex flex-col pb-20">
+        <div className="flex-1 flex flex-col">
+          {mobileTab === 'user' && <DemoCustomerView />}
+          {mobileTab === 'kitchen' && <DemoKitchenView />}
+          {mobileTab === 'waiter' && <DemoWaiterView />}
+        </div>
+
+        {/* Fixed Bottom Navigation (Exactly 3 Tabs with notification dots) */}
+        <nav className="fixed bottom-0 inset-x-0 h-16 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 grid grid-cols-3 z-40 select-none">
+          {/* 1. User Tab */}
+          <button
+            onClick={() => setMobileTab('user')}
+            className={`flex flex-col items-center justify-center gap-1 relative ${
+              mobileTab === 'user' ? 'text-rose-500' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Smartphone className="w-5 h-5" />
+            <span className="text-[11px] font-bold">User</span>
+            {notifications.user && (
+              <span className="absolute top-2.5 right-1/4 w-2 h-2 bg-pink-500 rounded-full animate-ping" />
+            )}
+          </button>
+
+          {/* 2. Kitchen Tab */}
+          <button
+            onClick={() => setMobileTab('kitchen')}
+            className={`flex flex-col items-center justify-center gap-1 relative ${
+              mobileTab === 'kitchen' ? 'text-amber-500' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <ChefHat className="w-5 h-5" />
+            <span className="text-[11px] font-bold">Kitchen</span>
+            {notifications.kitchen && (
+              <span className="absolute top-2.5 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
+            )}
+          </button>
+
+          {/* 3. Waiter Tab */}
+          <button
+            onClick={() => setMobileTab('waiter')}
+            className={`flex flex-col items-center justify-center gap-1 relative ${
+              mobileTab === 'waiter' ? 'text-sky-400' : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Users className="w-5 h-5" />
+            <span className="text-[11px] font-bold">Waiter</span>
+            {notifications.waiter && (
+              <span className="absolute top-2.5 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
+            )}
+          </button>
+        </nav>
+      </main>
+    </div>
+  );
+};
+
+export const DemoRestaurantPage: React.FC = () => {
+  return (
+    <DemoProvider>
+      <DemoRestaurantMain />
+    </DemoProvider>
+  );
+};
+
+export default DemoRestaurantPage;

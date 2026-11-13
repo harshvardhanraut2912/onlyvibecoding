@@ -144,7 +144,12 @@ export async function resolveTenant(req: Request, res: Response, next: NextFunct
     tenantCache.set(cacheKey, { at: Date.now(), restaurant, settings: req.restaurantSettings as RestaurantSettings });
     next();
   } catch (err: any) {
-    console.error('Tenant resolution error:', err);
+    const dbDown = ['ECONNREFUSED', 'ENOTFOUND', 'ENETUNREACH', 'ETIMEDOUT', 'EHOSTUNREACH'].includes(err?.code);
+    console.error('Tenant resolution error:', dbDown ? `${err.code} - database unreachable (check DATABASE_URL)` : err);
+    if (dbDown) {
+      res.status(503).json({ error: 'DATABASE_UNAVAILABLE', message: 'Database is unreachable. Check DATABASE_URL.' });
+      return;
+    }
     res.status(500).json({ error: 'SERVER_ERROR', message: 'Failed to resolve restaurant tenant.' });
   }
 }

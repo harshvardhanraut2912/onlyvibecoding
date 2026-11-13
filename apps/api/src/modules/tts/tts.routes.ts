@@ -119,6 +119,69 @@ async function generateAndStore(restaurantId: string, key: string, text: string)
   return audio;
 }
 
+// Demo Safe TTS Speak (Public, rate-limited to avoid abuse, uses in-memory/cache, strictly non-mutating)
+const demoTtsMem = new Map<string, string>();
+ttsRouter.post('/demo-speak', async (req: Request, res: Response) => {
+  const raw = typeof req.body?.text === 'string' ? req.body.text : '';
+  const text = normalize(raw);
+  if (!text) {
+    res.status(400).json({ error: 'VALIDATION_ERROR', message: 'text is required.' });
+    return;
+  }
+
+  // Use a fixed demo tenant key for caching
+  const key = crypto.createHash('sha256').update(`demo-workflow\n${voiceFingerprint()}\n${text}`).digest('hex');
+  const cached = demoTtsMem.get(key);
+  if (cached) {
+    res.json({ audio: cached, mime: 'audio/wav' });
+    return;
+  }
+
+  if (!env.SARVAM_API_KEY) {
+    res.status(503).json({ error: 'TTS_NOT_CONFIGURED', message: 'Voice announcements are not configured.' });
+    return;
+  }
+
+  try {
+    let job = inflight.get(key);
+    if (!job) {
+      job = (async () => {
+        const payload = {
+          inputs: [text],
+          target_language_code: VOICE.language,
+          speaker: env.SARVAM_TTS_SPEAKER,
+          model: env.SARVAM_TTS_MODEL,
+          pace: VOICE.pace,
+          speech_sample_rate: VOICE.sampleRate,
+          output_audio_codec: VOICE.codec
+        };
+        const response = await fetch(SARVAM_TTS_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api-subscription-key': env.SARVAM_API_KEY
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          throw new Error('TTS upstream error');
+        }
+        const data = (await response.json()) as any;
+        const b64 = data?.audios?.[0];
+        if (!b64) throw new Error('TTS empty audio');
+        return b64 as string;
+      })().finally(() => inflight.delete(key));
+      inflight.set(key, job);
+    }
+    const audio = await job;
+    if (demoTtsMem.size >= 50) demoTtsMem.delete(demoTtsMem.keys().next().value as string);
+    demoTtsMem.set(key, audio);
+    res.json({ audio, mime: 'audio/wav' });
+  } catch (err: any) {
+    res.status(502).json({ error: 'TTS_FAILED', message: 'Speech generation unavailable.' });
+  }
+});
+
 // Lets the UI know whether voice announcements can work (never exposes the key)
 ttsRouter.get('/status', resolveTenant, requireStaff(['kitchen', 'waiter', 'manager']), (_req: Request, res: Response) => {
   res.json({ configured: Boolean(env.SARVAM_API_KEY) });

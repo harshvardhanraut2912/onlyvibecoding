@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
+import { checkDatabaseConnection } from './db/index.js';
 import { devadminRouter } from './modules/devadmin/devadmin.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { restaurantRouter } from './modules/restaurant/restaurant.routes.js';
@@ -13,7 +14,6 @@ import { billingRouter } from './modules/billing/billing.routes.js';
 import { loyaltyRouter } from './modules/loyalty/loyalty.routes.js';
 import { staffRouter } from './modules/staff/staff.routes.js';
 import { ttsRouter } from './modules/tts/tts.routes.js';
-import { demoRouter } from './modules/demo/demo.routes.js';
 
 const app = express();
 
@@ -48,10 +48,6 @@ app.use('/api/v1/devadmin', devadminRouter);
 
 // Staff Auth
 app.use('/api/v1/auth', authRouter);
-
-// Demo Time-Gated Pass & Role Authentication
-app.use('/api/v1/demo', demoRouter);
-app.use('/api/v1/public/demo', demoRouter);
 
 // Public Restaurant & QR Resolution
 app.use('/api/v1/public', restaurantRouter);
@@ -100,6 +96,7 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 if (process.env.NODE_ENV !== 'test' && !process.env.IS_TEST && !process.env.VERCEL) {
   app.listen(env.PORT, () => {
     console.log(`🚀 Smart Restaurant SaaS API listening on port ${env.PORT} (${env.NODE_ENV})`);
+    void checkDatabaseConnection();
   });
 }
 

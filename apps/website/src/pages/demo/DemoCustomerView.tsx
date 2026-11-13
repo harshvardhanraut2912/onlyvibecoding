@@ -16,7 +16,8 @@ import {
   ChevronRight,
   Droplets,
   CreditCard,
-  Check
+  Check,
+  Receipt
 } from 'lucide-react';
 import { useDemo } from './DemoContext.js';
 import { DemoQrScanner } from './DemoQrScanner.js';
@@ -42,6 +43,7 @@ export const DemoCustomerView: React.FC = () => {
     workflowStage,
     setWorkflowStage,
     confirmDemoPayment,
+    requestService,
     restartDemo
   } = useDemo();
 
@@ -58,8 +60,12 @@ export const DemoCustomerView: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serviceNotice, setServiceNotice] = useState<string | null>(null);
 
-  const handleRequestService = (type: 'water' | 'waiter') => {
-    setServiceNotice(type === 'water' ? 'Fresh water requested for Table 1!' : 'Waiter called to Table 1!');
+  const handleRequestService = (type: 'water' | 'waiter' | 'bill') => {
+    requestService(type);
+    const msg = 
+      type === 'water' ? 'Water bottle request sent to waiter!' :
+      type === 'bill' ? 'Final bill requested from waiter!' : 'Floor waiter called to Table 1!';
+    setServiceNotice(msg);
     setTimeout(() => setServiceNotice(null), 3000);
   };
 
@@ -68,7 +74,7 @@ export const DemoCustomerView: React.FC = () => {
     setTimeout(() => {
       confirmDemoPayment(customerName, customerPhone, orderNotes);
       setIsSubmitting(false);
-    }, 700);
+    }, 600);
   };
 
   // 1. Stage: QR Code Scanner
@@ -79,9 +85,9 @@ export const DemoCustomerView: React.FC = () => {
   // 2. Stage: Cart View
   if (workflowStage === 'cart_view') {
     return (
-      <div className="w-full h-full min-h-[580px] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between">
+      <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between overflow-hidden">
         {/* Cart Top Bar */}
-        <div className="p-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <div className="p-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
           <button
             onClick={() => setWorkflowStage('menu_browsing')}
             className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500"
@@ -173,7 +179,7 @@ export const DemoCustomerView: React.FC = () => {
                 <span className="font-mono">₹{taxPaise / 100}</span>
               </div>
               <div className="flex justify-between text-slate-500">
-                <span>Dine-In Service Charge</span>
+                <span>Dine-In Service</span>
                 <span className="text-emerald-500 font-bold uppercase text-[10px]">Free</span>
               </div>
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between font-black text-sm">
@@ -188,7 +194,7 @@ export const DemoCustomerView: React.FC = () => {
 
         {/* Cart Bottom Checkout Button */}
         {cartItems.length > 0 && (
-          <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+          <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
             <button
               onClick={() => setWorkflowStage('checkout')}
               className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/20 active:scale-[0.98] transition-all"
@@ -205,9 +211,9 @@ export const DemoCustomerView: React.FC = () => {
   // 3. Stage: Checkout View
   if (workflowStage === 'checkout') {
     return (
-      <div className="w-full h-full min-h-[580px] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between">
+      <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between overflow-hidden">
         {/* Header */}
-        <div className="p-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+        <div className="p-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
           <button
             onClick={() => setWorkflowStage('cart_view')}
             className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500"
@@ -242,7 +248,7 @@ export const DemoCustomerView: React.FC = () => {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Enter your name"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500 text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -254,7 +260,7 @@ export const DemoCustomerView: React.FC = () => {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="9876543210"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500 text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -266,7 +272,7 @@ export const DemoCustomerView: React.FC = () => {
                 value={orderNotes}
                 onChange={(e) => setOrderNotes(e.target.value)}
                 placeholder="Less spicy, extra napkins..."
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-rose-500 text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -286,13 +292,13 @@ export const DemoCustomerView: React.FC = () => {
               </span>
             </div>
             <p className="text-[10px] text-slate-400 italic">
-              * In this live demonstration, payment is simulated safely in-memory without contacting bank gateways or modifying databases.
+              * Payment is simulated safely in-memory without contacting bank gateways or modifying databases.
             </p>
           </div>
         </div>
 
         {/* Submit Button */}
-        <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
           <button
             onClick={handlePayNow}
             disabled={isSubmitting}
@@ -316,13 +322,13 @@ export const DemoCustomerView: React.FC = () => {
     const isReadyOrServing = workflowStage === 'waiter_serving';
 
     return (
-      <div className="w-full h-full min-h-[580px] bg-slate-950 text-white flex flex-col justify-between p-4 relative overflow-hidden">
+      <div className="w-full h-full bg-slate-950 text-white flex flex-col justify-between p-4 relative overflow-hidden">
         {/* Header */}
-        <div className="text-center pt-2">
+        <div className="text-center pt-1 shrink-0">
           <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1">
             <Sparkles className="w-3 h-3" /> Live Table Status
           </span>
-          <h2 className="text-base font-black text-white mt-1">
+          <h2 className="text-sm font-black text-white mt-1">
             Royal Spice Bistro • Table 1
           </h2>
           <p className="text-[11px] font-mono text-slate-400">
@@ -331,14 +337,14 @@ export const DemoCustomerView: React.FC = () => {
         </div>
 
         {/* Status Animation Card */}
-        <div className="my-auto py-4 space-y-4">
+        <div className="my-auto py-3 space-y-3 flex-1 flex flex-col justify-center">
           <div className="p-4 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl relative overflow-hidden text-center">
             {/* Animated Glow */}
-            <div className="w-16 h-16 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-3 shadow-lg">
+            <div className="w-14 h-14 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-2 shadow-lg">
               {isReadyOrServing ? (
-                <Bell className="w-8 h-8 text-amber-400 animate-bounce" />
+                <Bell className="w-7 h-7 text-amber-400 animate-bounce" />
               ) : (
-                <Flame className="w-8 h-8 text-rose-500 animate-pulse" />
+                <Flame className="w-7 h-7 text-rose-500 animate-pulse" />
               )}
             </div>
 
@@ -349,14 +355,14 @@ export const DemoCustomerView: React.FC = () => {
                 ? 'Chef is Preparing Your Dishes'
                 : 'Order Sent to Kitchen'}
             </h3>
-            <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+            <p className="text-xs text-slate-400 mt-0.5 max-w-xs mx-auto">
               {isReadyOrServing
                 ? 'Our floor waiter is bringing your hot plates to Table 1 now.'
-                : 'Watch the Kitchen KDS panel on the right start the tickets!'}
+                : 'Watch the Kitchen KDS panel on the right start cooking!'}
             </p>
 
             {/* Step Progress Line */}
-            <div className="mt-5 pt-4 border-t border-slate-800 grid grid-cols-4 gap-1 text-center">
+            <div className="mt-4 pt-3 border-t border-slate-800 grid grid-cols-4 gap-1 text-center">
               <div className="flex flex-col items-center">
                 <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">
                   ✓
@@ -395,27 +401,32 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           {/* Quick Waiter Requests inside customer phone */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <button
               onClick={() => handleRequestService('water')}
-              className="p-2.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-slate-300 hover:text-sky-400 text-left transition-all group"
+              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-slate-300 hover:text-sky-400 text-center transition-all group"
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold">
-                <Droplets className="w-3.5 h-3.5 text-sky-400 group-hover:scale-110 transition-transform" />
-                <span>Call for Water</span>
-              </div>
-              <p className="text-[10px] text-slate-500 mt-0.5">Complimentary / Bottle</p>
+              <Droplets className="w-4 h-4 text-sky-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+              <span className="text-[11px] font-bold block">Water</span>
+              <p className="text-[9px] text-slate-500">Bottle</p>
             </button>
 
             <button
               onClick={() => handleRequestService('waiter')}
-              className="p-2.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 text-slate-300 hover:text-rose-400 text-left transition-all group"
+              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 text-slate-300 hover:text-rose-400 text-center transition-all group"
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold">
-                <Bell className="w-3.5 h-3.5 text-rose-400 group-hover:scale-110 transition-transform" />
-                <span>Call Waiter</span>
-              </div>
-              <p className="text-[10px] text-slate-500 mt-0.5">Assistance at Table 1</p>
+              <Bell className="w-4 h-4 text-rose-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+              <span className="text-[11px] font-bold block">Call Waiter</span>
+              <p className="text-[9px] text-slate-500">Service</p>
+            </button>
+
+            <button
+              onClick={() => handleRequestService('bill')}
+              className="p-2 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-400 text-center transition-all group"
+            >
+              <Receipt className="w-4 h-4 text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+              <span className="text-[11px] font-bold block">Get Bill</span>
+              <p className="text-[9px] text-slate-500">Settle</p>
             </button>
           </div>
 
@@ -427,9 +438,9 @@ export const DemoCustomerView: React.FC = () => {
         </div>
 
         {/* Bottom helper tip */}
-        <div className="text-center pb-2">
-          <p className="text-[11px] text-slate-400">
-            👉 Tip: On your screen, tap the <span className="font-bold text-rose-400">Kitchen</span> tab to start cooking or <span className="font-bold text-sky-400">Waiter</span> tab to serve!
+        <div className="text-center pb-1 shrink-0">
+          <p className="text-[10px] text-slate-400">
+            👉 Tap <span className="font-bold text-rose-400">Kitchen</span> tab to start cooking or <span className="font-bold text-sky-400">Waiter</span> tab to serve!
           </p>
         </div>
       </div>
@@ -439,8 +450,8 @@ export const DemoCustomerView: React.FC = () => {
   // 5. Stage: Order Completed (Thermal Receipt & Restart Demo)
   if (workflowStage === 'order_completed') {
     return (
-      <div className="w-full h-full min-h-[580px] bg-slate-900 text-slate-900 flex flex-col justify-between p-4 overflow-y-auto">
-        <div className="text-center pt-1 mb-2">
+      <div className="w-full h-full bg-slate-900 text-slate-900 flex flex-col justify-between p-4 overflow-y-auto">
+        <div className="text-center pt-1 mb-2 shrink-0">
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider">
             ✓ Order Completed &amp; Served
           </span>
@@ -460,7 +471,7 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           {/* Metadata */}
-          <div className="py-2.5 border-b border-dashed border-slate-300 text-[10px] space-y-0.5 text-slate-600">
+          <div className="py-2 border-b border-dashed border-slate-300 text-[10px] space-y-0.5 text-slate-600">
             <div className="flex justify-between">
               <span>Order #: {demoOrder?.orderNumber || 'DEMO-101'}</span>
               <span className="font-bold text-slate-900">TABLE 1</span>
@@ -476,7 +487,7 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           {/* Itemized list */}
-          <div className="py-2.5 border-b border-dashed border-slate-300 space-y-1.5">
+          <div className="py-2 border-b border-dashed border-slate-300 space-y-1">
             {demoOrder?.items.map((item) => (
               <div key={item.id} className="flex justify-between items-start text-[11px]">
                 <div className="flex-1 pr-2">
@@ -495,7 +506,7 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           {/* Totals */}
-          <div className="py-2.5 space-y-1 text-[11px]">
+          <div className="py-2 space-y-0.5 text-[11px]">
             <div className="flex justify-between text-slate-600">
               <span>Subtotal</span>
               <span>₹{(demoOrder?.subtotalPaise || 0) / 100}</span>
@@ -508,24 +519,24 @@ export const DemoCustomerView: React.FC = () => {
               <span>SGST (2.5%)</span>
               <span>₹{((demoOrder?.taxPaise || 0) / 2) / 100}</span>
             </div>
-            <div className="flex justify-between font-black text-sm text-slate-950 pt-2 border-t border-dashed border-slate-400">
+            <div className="flex justify-between font-black text-sm text-slate-950 pt-1.5 border-t border-dashed border-slate-400">
               <span>TOTAL PAID</span>
               <span>₹{(demoOrder?.grandTotalPaise || 0) / 100}</span>
             </div>
           </div>
 
           {/* Stamp */}
-          <div className="mt-3 p-1.5 rounded-lg border-2 border-emerald-600 text-emerald-700 text-center font-sans font-black text-[10px] uppercase tracking-widest">
+          <div className="mt-2.5 p-1 rounded-lg border-2 border-emerald-600 text-emerald-700 text-center font-sans font-black text-[10px] uppercase tracking-widest">
             PAID IN FULL • DEMO UPI
           </div>
 
-          <p className="text-[9px] text-center text-slate-400 mt-2 font-sans">
+          <p className="text-[9px] text-center text-slate-400 mt-1.5 font-sans">
             Thank you for dining at Royal Spice Bistro!
           </p>
         </div>
 
         {/* Restart Demo Button */}
-        <div className="pt-3">
+        <div className="pt-2 shrink-0">
           <button
             onClick={restartDemo}
             className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 active:scale-[0.98] transition-all"
@@ -538,7 +549,7 @@ export const DemoCustomerView: React.FC = () => {
     );
   }
 
-  // 6. Stage: Menu Browsing (Default customer menu view)
+  // 6. Stage: Menu Browsing (Default customer menu view matching Royal_Spice_Bistro.html)
   const filteredCategories = categories.map((cat) => ({
     ...cat,
     items: cat.items.filter((item) => {
@@ -550,9 +561,9 @@ export const DemoCustomerView: React.FC = () => {
   })).filter((cat) => selectedCategory === 'all' || cat.id === selectedCategory || cat.items.length > 0);
 
   return (
-    <div className="w-full h-full min-h-[580px] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between relative overflow-hidden">
+    <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between relative overflow-hidden select-none">
       {/* Top Royal Spice Header */}
-      <div className="p-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
+      <div className="p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-1.5">
@@ -570,10 +581,10 @@ export const DemoCustomerView: React.FC = () => {
             <button
               onClick={() => handleRequestService('water')}
               className="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-bold flex items-center gap-1 hover:bg-sky-500/20"
-              title="Request Water"
+              title="Request Water Bottle"
             >
               <Droplets className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Water</span>
+              <span>Water</span>
             </button>
             <button
               onClick={() => handleRequestService('waiter')}
@@ -581,25 +592,25 @@ export const DemoCustomerView: React.FC = () => {
               title="Call Waiter"
             >
               <Bell className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Waiter</span>
+              <span>Waiter</span>
             </button>
           </div>
         </div>
 
         {/* Search bar */}
-        <div className="mt-2.5 relative">
+        <div className="mt-2 relative">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search kebabs, curries, drinks..."
+            placeholder="Search dishes, drinks..."
             className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border-none text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-1 focus:ring-rose-500"
           />
         </div>
 
         {/* Dietary Filter Pills */}
-        <div className="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center gap-1.5 mt-2 overflow-x-auto pb-0.5 scrollbar-none">
           <button
             onClick={() => setDietaryFilter('all')}
             className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-all ${
@@ -637,13 +648,13 @@ export const DemoCustomerView: React.FC = () => {
 
       {/* Service Request Banner if triggered */}
       {serviceNotice && (
-        <div className="bg-emerald-500 text-white text-[11px] font-bold py-1.5 px-3 text-center shadow-md animate-fade-in shrink-0">
+        <div className="bg-emerald-500 text-white text-[11px] font-bold py-1 px-3 text-center shadow-md animate-fade-in shrink-0">
           {serviceNotice}
         </div>
       )}
 
-      {/* Menu Categories and Items Scroll */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
+      {/* Menu Categories and Items Scroll matching Royal_Spice_Bistro.html */}
+      <div className="flex-1 overflow-y-auto p-3 space-y-4">
         {isLoadingMenu ? (
           <div className="text-center py-12 text-slate-400">
             <div className="w-8 h-8 border-2 border-rose-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
@@ -655,7 +666,7 @@ export const DemoCustomerView: React.FC = () => {
           </div>
         ) : (
           filteredCategories.map((category) => (
-            <div key={category.id} className="space-y-2.5">
+            <div key={category.id} className="space-y-2">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   {category.name}
@@ -665,12 +676,13 @@ export const DemoCustomerView: React.FC = () => {
                 </span>
               </div>
 
+              {/* Grid of Dishes */}
               <div className="grid grid-cols-1 gap-2.5">
                 {category.items.map((item) => (
                   <div
                     key={item.id}
                     onClick={() => setActiveModalItem(item)}
-                    className="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500/40 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition-all hover:shadow-md active:scale-[0.99]"
+                    className="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-rose-500/40 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition-all hover:shadow-md active:scale-[0.99]"
                   >
                     {/* Item Details */}
                     <div className="flex-1 min-w-0">
@@ -689,7 +701,7 @@ export const DemoCustomerView: React.FC = () => {
                           {item.description}
                         </p>
                       )}
-                      <div className="flex items-center gap-2 mt-1.5">
+                      <div className="flex items-center gap-2 mt-1">
                         <span className="text-xs font-mono font-black text-slate-900 dark:text-white">
                           ₹{item.base_price_paise / 100}
                         </span>
@@ -734,20 +746,20 @@ export const DemoCustomerView: React.FC = () => {
 
       {/* Floating View Cart Bar */}
       {cartCount > 0 && (
-        <div className="p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 sticky bottom-0 z-20 shadow-xl">
+        <div className="p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 sticky bottom-0 z-20 shadow-xl shrink-0">
           <button
             onClick={() => setWorkflowStage('cart_view')}
-            className="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/30 transition-all"
+            className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/30 transition-all"
           >
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-[11px] font-black">
+              <span className="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-black">
                 {cartCount}
               </span>
               <span>View Cart</span>
             </div>
             <div className="flex items-center gap-1 font-mono font-black">
               <span>₹{grandTotalPaise / 100}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-3.5 h-3.5" />
             </div>
           </button>
         </div>

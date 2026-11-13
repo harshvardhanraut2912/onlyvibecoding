@@ -92,6 +92,22 @@ export type WorkflowStage =
   | 'waiter_serving'
   | 'order_completed';
 
+export function quantityToHindi(n: number): string {
+  const map: Record<number, string> = {
+    1: 'एक',
+    2: 'दो',
+    3: 'तीन',
+    4: 'चार',
+    5: 'पाँच',
+    6: 'छह',
+    7: 'सात',
+    8: 'आठ',
+    9: 'नौ',
+    10: 'दस'
+  };
+  return map[n] || String(n);
+}
+
 interface DemoContextType {
   // Menu Data (Read-only from Royal Spice)
   categories: MenuCategory[];
@@ -119,6 +135,7 @@ interface DemoContextType {
   // Customer Actions
   completeQrScan: () => void;
   confirmDemoPayment: (customerName: string, phone: string, notes?: string) => void;
+  requestService: (type: 'water' | 'waiter' | 'bill', notes?: string) => void;
 
   // Kitchen State & Actions
   kitchenTickets: DemoKitchenTicket[];
@@ -149,7 +166,7 @@ interface DemoContextType {
   // Reset entire in-memory demo
   restartDemo: () => void;
 
-  // Voice Announcement Helper
+  // Voice Announcement Helper (Hindi only)
   announceSpeech: (text: string) => void;
 }
 
@@ -202,7 +219,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setNotifications((prev) => ({ ...prev, [tab]: false }));
   }, []);
 
-  // Voice announcement adapter (Non-mutating Sarvam AI with local fallback)
+  // Voice announcement adapter (Non-mutating Sarvam AI with local fallback, Hindi only, speaks once)
   const audioCache = useRef<Map<string, string>>(new Map());
   const announceSpeech = useCallback(async (text: string) => {
     if (!text || typeof window === 'undefined') return;
@@ -213,11 +230,12 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const audio = new Audio(`data:audio/wav;base64,${cached}`);
         audio.play().catch(() => {});
-        return;
+        return; // Played once from cache
       } catch {}
     }
 
     // 2. Try non-mutating demo-speak endpoint (Safe, never modifies production DB)
+    let playedFromApi = false;
     try {
       const res = await fetch('/api/v1/tts/demo-speak', {
         method: 'POST',
@@ -226,21 +244,22 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.audio) {
+        if (data && data.audio) {
           audioCache.current.set(text, data.audio);
           const audio = new Audio(`data:${data.mime || 'audio/wav'};base64,${data.audio}`);
           audio.play().catch(() => {});
-          return;
+          playedFromApi = true;
+          return; // Played once from API
         }
       }
     } catch {}
 
-    // 3. Graceful browser Web Speech API fallback
-    if ('speechSynthesis' in window) {
+    // 3. Fallback: Browser Web Speech API ONLY if API did not play
+    if (!playedFromApi && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 1.0;
+        utterance.rate = 0.95;
         utterance.lang = 'hi-IN';
         window.speechSynthesis.speak(utterance);
       } catch {}
@@ -256,7 +275,6 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (res && Array.isArray(res.categories) && res.categories.length > 0) {
         setCategories(res.categories);
       } else {
-        // Fallback with royalspice query param if default tenant context is not set
         const directRes = await fetch('/api/v1/menu/public', {
           headers: { 'x-restaurant-slug': 'royalspice' }
         });
@@ -264,7 +282,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCategories(directData.categories || []);
       }
     } catch (err: any) {
-      console.warn('Menu fetch failed, trying royalspice slug override:', err);
+      console.warn('Menu fetch fallback with royalspice slug:', err);
       try {
         const directRes = await fetch('/api/v1/menu/public', {
           headers: { 'x-restaurant-slug': 'royalspice' }
@@ -283,53 +301,67 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     fetchMenu();
   }, [fetchMenu]);
 
-  // Cart Management
+  // Cart Calculations
+  const cartCount = cartItems.reduce((acc, it) => acc + it.quantity, 0);
+  const subtotalPaise = cartItems.reduce((acc, it) => acc + it.totalPricePaise, 0);
+  const taxPaise = Math.round(subtotalPaise * 0.05); // 5% GST
+  const packagingChargePaise = 0; // Dine-in has 0 packaging charge
+  const grandTotalPaise = subtotalPaise + taxPaise + packagingChargePaise;
+
+  // Cart Actions
   const addToCart = useCallback((item: MenuItem, variant?: MenuItemVariant, modifiers: MenuItemModifier[] = []) => {
     setCartItems((prev) => {
-      const modKey = modifiers.map((m) => m.id).sort().join(',');
-      const cartItemId = `${item.id}_${variant?.id || 'none'}_${modKey}`;
-      const existing = prev.find((ci) => ci.id === cartItemId);
-
       const basePrice = variant ? variant.price_paise : item.base_price_paise;
-      const modsPrice = modifiers.reduce((acc, m) => acc + m.price_paise, 0);
-      const unitPrice = basePrice + modsPrice;
+      const modsPrice = modifiers.reduce((sum, m) => sum + (m.price_paise || 0), 0);
+      const unitPricePaise = basePrice + modsPrice;
 
-      if (existing) {
-        return prev.map((ci) =>
-          ci.id === cartItemId
-            ? { ...ci, quantity: ci.quantity + 1, totalPricePaise: (ci.quantity + 1) * ci.unitPricePaise }
-            : ci
-        );
+      const modKey = modifiers.map((m) => m.id).sort().join(',');
+      const existingIdx = prev.findIndex(
+        (ci) => ci.menuItem.id === item.id && ci.selectedVariant?.id === variant?.id && ci.selectedModifiers.map((m) => m.id).sort().join(',') === modKey
+      );
+
+      if (existingIdx > -1) {
+        const updated = [...prev];
+        const ex = updated[existingIdx];
+        const newQty = ex.quantity + 1;
+        updated[existingIdx] = {
+          ...ex,
+          quantity: newQty,
+          totalPricePaise: unitPricePaise * newQty
+        };
+        return updated;
       }
 
-      const newItem: CartItem = {
-        id: cartItemId,
+      const newCartItem: CartItem = {
+        id: `demo-cart-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         menuItem: item,
         selectedVariant: variant,
         selectedModifiers: modifiers,
         quantity: 1,
-        unitPricePaise: unitPrice,
-        totalPricePaise: unitPrice
+        unitPricePaise,
+        totalPricePaise: unitPricePaise
       };
-      return [...prev, newItem];
+      return [...prev, newCartItem];
     });
   }, []);
 
   const updateQuantity = useCallback((cartItemId: string, delta: number) => {
-    setCartItems((prev) =>
-      prev
+    setCartItems((prev) => {
+      return prev
         .map((ci) => {
-          if (ci.id !== cartItemId) return ci;
-          const newQty = ci.quantity + delta;
-          if (newQty <= 0) return null;
-          return {
-            ...ci,
-            quantity: newQty,
-            totalPricePaise: newQty * ci.unitPricePaise
-          };
+          if (ci.id === cartItemId) {
+            const nextQty = ci.quantity + delta;
+            if (nextQty <= 0) return null;
+            return {
+              ...ci,
+              quantity: nextQty,
+              totalPricePaise: ci.unitPricePaise * nextQty
+            };
+          }
+          return ci;
         })
-        .filter(Boolean) as CartItem[]
-    );
+        .filter(Boolean) as CartItem[];
+    });
   }, []);
 
   const removeFromCart = useCallback((cartItemId: string) => {
@@ -340,23 +372,45 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCartItems([]);
   }, []);
 
-  // Cart Calculations
-  const cartCount = cartItems.reduce((acc, ci) => acc + ci.quantity, 0);
-  const subtotalPaise = cartItems.reduce((acc, ci) => acc + ci.totalPricePaise, 0);
-  const taxPaise = Math.round(subtotalPaise * 0.05); // 5% GST
-  const packagingChargePaise = 0;
-  const grandTotalPaise = subtotalPaise + taxPaise + packagingChargePaise;
-
-  // Step 1: Complete QR scan
+  // Customer QR Scanning
   const completeQrScan = useCallback(() => {
     setWorkflowStage('menu_browsing');
   }, []);
 
-  // Step 4: Confirm simulated payment
+  // Request Service (Water / Waiter / Bill)
+  const requestService = useCallback((type: 'water' | 'waiter' | 'bill', notes?: string) => {
+    const defaultNotes = 
+      type === 'water' ? 'Water bottle requested at Table 1' :
+      type === 'bill' ? 'Final bill requested at Table 1' : 'Guest called waiter to Table 1';
+
+    const newReq: DemoServiceRequest = {
+      id: `req-${Date.now()}`,
+      table_id: 'demo-t1',
+      table_number: '1',
+      request_type: type,
+      notes: notes || defaultNotes,
+      status: 'pending',
+      created_at: new Date().toISOString()
+    };
+
+    setServiceRequests((prev) => [newReq, ...prev]);
+    setNotifications((prev) => ({ ...prev, waiter: true }));
+
+    // Pure Hindi voice announcement once
+    if (type === 'water') {
+      announceSpeech('टेबल नंबर एक ने पानी की बोतल मंगवाई है।');
+    } else if (type === 'bill') {
+      announceSpeech('टेबल नंबर एक ने बिल मांगा है।');
+    } else {
+      announceSpeech('टेबल नंबर एक ने वेटर को बुलाया है।');
+    }
+  }, [announceSpeech]);
+
+  // Customer Checkout & Payment
   const confirmDemoPayment = useCallback((customerName: string, phone: string, notes?: string) => {
     if (cartItems.length === 0) return;
 
-    const orderNum = `#DEMO-${Math.floor(100 + Math.random() * 900)}`;
+    const orderNum = `DEMO-${Math.floor(100 + Math.random() * 900)}`;
     const newDemoOrder: DemoOrder = {
       id: `demo-order-${Date.now()}`,
       orderNumber: orderNum,
@@ -364,25 +418,33 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       tableNumber: '1',
       tableId: 'demo-t1',
       orderType: 'dine_in',
-      customerName: customerName || 'Demo Guest',
-      phone: phone || '+91 9876543210',
+      customerName: customerName || 'Harshvardhan',
+      phone: phone || '9876543210',
       notes,
       status: 'placed',
       createdAt: new Date().toISOString(),
-      items: cartItems.map((ci) => ({ ...ci })),
+      items: cartItems.map((ci) => ({
+        id: `demo-oi-${Date.now()}-${ci.id}`,
+        menuItem: ci.menuItem,
+        selectedVariant: ci.selectedVariant,
+        selectedModifiers: ci.selectedModifiers,
+        quantity: ci.quantity,
+        unitPricePaise: ci.unitPricePaise,
+        totalPricePaise: ci.totalPricePaise
+      })),
       subtotalPaise,
       taxPaise,
       packagingChargePaise,
       grandTotalPaise,
       paidAt: new Date().toISOString(),
-      paymentMethod: 'UPI / Demo Pay',
-      transactionReference: `DEMO-TXN-${Date.now().toString().slice(-6)}`
+      paymentMethod: 'UPI / Demo Card',
+      transactionReference: `UPI-TXN-${Date.now()}`
     };
 
     // Create Kitchen Ticket
     const newTicket: DemoKitchenTicket = {
       ticket_id: `k-ticket-${Date.now()}`,
-      ticket_number: `K-${orderNum.replace('#DEMO-', '')}`,
+      ticket_number: `K-${orderNum.replace('DEMO-', '')}`,
       ticket_status: 'new',
       created_at: new Date().toISOString(),
       order_id: newDemoOrder.id,
@@ -415,15 +477,23 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setKitchenTickets([newTicket]);
     setWorkflowStage('order_flying');
 
-    // Flying card data
+    // Flying card data - smoothly auto dismisses in 2 seconds so it never hides tickets!
     const summary = cartItems.map((ci) => `${ci.quantity}x ${ci.menuItem.name}`).join(', ');
     setFlyingCardData({ orderNumber: newDemoOrder.orderNumber, itemsSummary: summary });
+
+    setTimeout(() => {
+      setFlyingCardData(null);
+      setWorkflowStage((curr) => (curr === 'order_flying' ? 'kitchen_cooking' : curr));
+    }, 2200);
 
     // Notification for Kitchen
     setNotifications((prev) => ({ ...prev, kitchen: true }));
 
-    // Voice announcement for incoming order
-    const announcement = `नया ऑर्डर! Table number 1 पर ${summary}.`;
+    // Voice announcement in pure Hindi with Hindi numbers (e.g. "एक कड़ाही पनीर, दो बटर चिकन")
+    const hindiDishes = cartItems
+      .map((ci) => `${quantityToHindi(ci.quantity)} ${ci.menuItem.name}`)
+      .join(', ');
+    const announcement = `टेबल नंबर एक से नया ऑर्डर आया है: ${hindiDishes}।`;
     announceSpeech(announcement);
 
     // Clear cart
@@ -463,8 +533,8 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Notify Waiter tab with pink dot
       setNotifications((prev) => ({ ...prev, waiter: true }));
 
-      // Voice announcement for waiter service
-      announceSpeech('Table number 1 का ऑर्डर तैयार है, कृपया सर्व करें!');
+      // Hindi voice announcement for waiter service (only once)
+      announceSpeech('टेबल नंबर एक का खाना तैयार है, वेटर कृपया खाना सर्व करें।');
     }
   }, [announceSpeech]);
 
@@ -479,8 +549,8 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Notify User tab that their meal is served & bill is ready
     setNotifications((prev) => ({ ...prev, user: true }));
 
-    // Voice announcement
-    announceSpeech('Table number 1 को भोजन सर्व कर दिया गया है। धन्यवाद!');
+    // Hindi voice announcement (only once)
+    announceSpeech('टेबल नंबर एक को खाना सर्व कर दिया गया है। धन्यवाद।');
   }, [announceSpeech]);
 
   const resolveServiceRequest = useCallback((requestId: string) => {
@@ -493,15 +563,11 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const resetTable = useCallback((tableId: string) => {
     setTables((prev) =>
-      prev.map((t) =>
-        t.id === tableId
-          ? { ...t, status: 'available', active_session_id: null, active_orders_count: 0, pending_requests_count: 0 }
-          : t
-      )
+      prev.map((t) => (t.id === tableId ? { ...t, status: 'available', active_session_id: null } : t))
     );
   }, []);
 
-  // Complete Reset of the Demo
+  // Complete restart of in-memory demo
   const restartDemo = useCallback(() => {
     setCartItems([]);
     setDemoOrder(null);
@@ -537,6 +603,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setWorkflowStage,
         completeQrScan,
         confirmDemoPayment,
+        requestService,
         kitchenTickets,
         markTicketStatus,
         tables,

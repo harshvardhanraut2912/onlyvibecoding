@@ -14,7 +14,7 @@ import {
 import { useDemo } from './DemoContext.js';
 
 export const DemoKitchenView: React.FC = () => {
-  const { kitchenTickets, markTicketStatus, announceSpeech } = useDemo();
+  const { kitchenTickets, markTicketStatus } = useDemo();
   const [filter, setFilter] = useState<'all' | 'new' | 'preparing'>('all');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [elapsedSeconds, setElapsedSeconds] = useState(15);
@@ -43,16 +43,10 @@ export const DemoKitchenView: React.FC = () => {
 
   const handleStartCooking = (ticketId: string) => {
     markTicketStatus(ticketId, 'preparing');
-    if (soundEnabled) {
-      announceSpeech('Chef started cooking order for Table 1');
-    }
   };
 
   const handleMarkReady = (ticketId: string) => {
     markTicketStatus(ticketId, 'ready');
-    if (soundEnabled) {
-      announceSpeech('Order for Table 1 is ready. Floor waiter please serve to table.');
-    }
   };
 
   return (

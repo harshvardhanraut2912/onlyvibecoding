@@ -21,6 +21,7 @@ import { DemoWaiterView } from './DemoWaiterView.js';
 const DemoRestaurantMain: React.FC = () => {
   const {
     kitchenTickets,
+    serviceRequests,
     notifications,
     mobileTab,
     setMobileTab,
@@ -32,13 +33,14 @@ const DemoRestaurantMain: React.FC = () => {
   } = useDemo();
 
   const newKitchenCount = kitchenTickets.filter((t) => t.ticket_status === 'new').length;
+  const pendingRequestsCount = serviceRequests.filter((r) => r.status === 'pending').length;
   const isCooking = workflowStage === 'kitchen_cooking';
   const isReady = workflowStage === 'waiter_serving';
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col font-sans selection:bg-rose-500 selection:text-white relative overflow-x-hidden">
       {/* Top Navigation Bar */}
-      <header className="h-16 px-4 sm:px-6 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between sticky top-0 z-40 shrink-0">
+      <header className="h-16 px-4 sm:px-6 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 flex items-center justify-between sticky top-0 z-40 shrink-0">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center font-black text-white shadow-lg shadow-rose-600/20">
             RS
@@ -76,25 +78,27 @@ const DemoRestaurantMain: React.FC = () => {
         </div>
       </header>
 
-      {/* FLYING ORDER ANIMATION OVERLAY */}
+      {/* FLYING ORDER ANIMATION OVERLAY (Toast at Top-Right so it NEVER hides the kitchen tickets) */}
       {flyingCardData && (
-        <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center">
-          <div className="animate-fly-to-kitchen p-5 rounded-3xl bg-slate-900 border-2 border-rose-500 shadow-[0_0_50px_rgba(244,63,94,0.4)] text-white max-w-sm w-full mx-4">
+        <div className="fixed top-20 right-6 pointer-events-none z-50 animate-bounce-short">
+          <div className="p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-rose-500 shadow-[0_10px_35px_rgba(244,63,94,0.4)] text-white max-w-sm">
             <div className="flex items-center gap-2 text-rose-400 text-xs font-black uppercase tracking-wider mb-1">
               <Sparkles className="w-4 h-4 animate-spin" />
               <span>Sending Order to Kitchen...</span>
             </div>
-            <h4 className="text-base font-black">Order #{flyingCardData.orderNumber}</h4>
-            <p className="text-xs text-slate-300 mt-1">{flyingCardData.itemsSummary}</p>
+            <h4 className="text-sm font-black">
+              Order #{flyingCardData.orderNumber.replace(/^#+/, '')}
+            </h4>
+            <p className="text-[11px] text-slate-300 mt-0.5 line-clamp-1">{flyingCardData.itemsSummary}</p>
           </div>
         </div>
       )}
 
       {/* DESKTOP LAYOUT (>= 1024px) */}
-      <main className="hidden lg:flex flex-1 p-6 gap-6 max-w-[1680px] w-full mx-auto items-stretch">
-        {/* LEFT COLUMN: Realistic Smartphone Mockup */}
-        <section className="w-[430px] shrink-0 flex flex-col">
-          <div className="flex items-center justify-between pb-2">
+      <main className="hidden lg:flex flex-1 p-6 gap-6 max-w-[1680px] w-full mx-auto items-start">
+        {/* LEFT COLUMN: Static Smartphone Mockup with Fixed Viewport Height */}
+        <section className="w-[410px] shrink-0 sticky top-20 h-[calc(100vh-7rem)] max-h-[820px] min-h-[620px] flex flex-col">
+          <div className="flex items-center justify-between pb-2 shrink-0">
             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
               <Smartphone className="w-4 h-4 text-rose-500" />
               <span>Table 1 Guest Mobile Device</span>
@@ -102,10 +106,10 @@ const DemoRestaurantMain: React.FC = () => {
             <span className="text-[10px] text-slate-500 font-mono">Interactive Screen</span>
           </div>
 
-          {/* Smartphone Hardware Frame */}
-          <div className="relative w-full flex-1 min-h-[740px] rounded-[44px] p-3.5 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.1)] border-[4px] border-slate-700/80 flex flex-col">
+          {/* Smartphone Hardware Frame - Bottom Fixed */}
+          <div className="relative w-full flex-1 rounded-[44px] p-3 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.1)] border-[4px] border-slate-700/80 flex flex-col overflow-hidden">
             {/* Phone Speaker & Camera Dynamic Island */}
-            <div className="absolute top-6 left-1/2 -translate-x-1/2 z-30 w-28 h-5 bg-black rounded-full flex items-center justify-end pr-2 gap-1.5 shadow-md">
+            <div className="absolute top-5 left-1/2 -translate-x-1/2 z-30 w-28 h-5 bg-black rounded-full flex items-center justify-end pr-2 gap-1.5 shadow-md pointer-events-none">
               <div className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700" />
               <div className="w-1.5 h-1.5 rounded-full bg-blue-950/80" />
             </div>
@@ -116,14 +120,14 @@ const DemoRestaurantMain: React.FC = () => {
             </div>
 
             {/* Phone Home Bar */}
-            <div className="w-32 h-1 bg-slate-600 rounded-full mx-auto mt-2 mb-0.5" />
+            <div className="w-32 h-1 bg-slate-600 rounded-full mx-auto mt-2 mb-0.5 shrink-0" />
           </div>
         </section>
 
-        {/* RIGHT COLUMN: Switchable Kitchen & Waiter Operations */}
-        <section className="flex-1 flex flex-col bg-slate-900/60 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden min-h-[740px]">
+        {/* RIGHT COLUMN: Switchable Kitchen & Waiter Operations with matching height */}
+        <section className="flex-1 flex flex-col bg-slate-900/60 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden h-[calc(100vh-7rem)] max-h-[820px] min-h-[620px]">
           {/* Operations Header with Tabs */}
-          <div className="p-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+          <div className="p-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setDesktopTab('kitchen')}
@@ -150,7 +154,7 @@ const DemoRestaurantMain: React.FC = () => {
               >
                 <Users className="w-4 h-4" />
                 <span>Waiter Floor &amp; POS</span>
-                {isReady && (
+                {(isReady || pendingRequestsCount > 0) && (
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 )}
               </button>
@@ -175,13 +179,13 @@ const DemoRestaurantMain: React.FC = () => {
 
       {/* MOBILE LAYOUT (< 1024px) */}
       <main className="lg:hidden flex-1 flex flex-col pb-20">
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col min-h-[calc(100vh-8rem)]">
           {mobileTab === 'user' && <DemoCustomerView />}
           {mobileTab === 'kitchen' && <DemoKitchenView />}
           {mobileTab === 'waiter' && <DemoWaiterView />}
         </div>
 
-        {/* Fixed Bottom Navigation (Exactly 3 Tabs with notification dots) */}
+        {/* Fixed Bottom Navigation (Exactly 3 Tabs with subtle pink notification dots) */}
         <nav className="fixed bottom-0 inset-x-0 h-16 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 grid grid-cols-3 z-40 select-none">
           {/* 1. User Tab */}
           <button

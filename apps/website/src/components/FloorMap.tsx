@@ -285,7 +285,7 @@ const ReceiptPopover: React.FC<{
   const sig = orders.map((o) => `${o.id}:${o.status}`).join('|');
   useEffect(() => {
     let alive = true;
-    if (!table.active_session_id || orders.length === 0) {
+    if (!table.active_session_id || orders.length === 0 || String(table.active_session_id).startsWith('demo-')) {
       setBill(null);
       return;
     }
@@ -318,30 +318,32 @@ const ReceiptPopover: React.FC<{
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 sm:absolute sm:inset-x-auto sm:bottom-auto sm:top-0 ${placement} sm:w-80`}
+      className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[80] sm:absolute sm:inset-x-auto sm:bottom-auto sm:top-0 ${placement} sm:w-80`}
     >
       <div className="floor-receipt-print" style={{ filter: `drop-shadow(0 22px 40px rgba(15,23,42,0.45)) drop-shadow(0 0 0 ${accent})` }}>
         <div
-          className="relative px-4 pt-3.5 pb-2 text-slate-800 max-h-[72dvh] sm:max-h-[30rem] overflow-y-auto text-[13px]"
-          style={{ background: '#fffdf6', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
+          className="relative px-4 pt-3.5 pb-2 text-slate-800 max-h-[72dvh] sm:max-h-[30rem] overflow-y-auto text-[13px] rounded-2xl shadow-2xl"
+          style={{ background: '#ffffff', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}
         >
           <div
-            className="-mx-4 -mt-3.5 mb-3 px-4 py-3 flex items-center justify-between text-white"
+            className="-mx-4 -mt-3.5 mb-3 px-4 py-3 flex items-center justify-between text-white rounded-t-2xl"
             style={{ background: accent, fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}
           >
             <div>
-              <div className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] uppercase opacity-80">
-                <ReceiptIcon className="w-3 h-3" /> Table Slip
+              <div className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] uppercase opacity-90 font-bold">
+                <ReceiptIcon className="w-3.5 h-3.5" /> Table Slip
               </div>
               <div className="text-2xl font-black tracking-tight leading-none mt-1">Table {fmtNum(table.table_number)}</div>
-              <div className="text-[11px] opacity-80 mt-0.5">{table.capacity} seats</div>
+              <div className="text-[11px] opacity-90 mt-0.5">{table.capacity} seats</div>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"
-              aria-label="Close"
+              className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 active:scale-95 flex items-center justify-center text-white transition-all shrink-0 shadow-sm"
+              aria-label="Close Table Slip"
+              title="Close"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 

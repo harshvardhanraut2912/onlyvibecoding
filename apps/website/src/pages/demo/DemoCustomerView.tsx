@@ -293,9 +293,20 @@ export const DemoCustomerView: React.FC = () => {
             <ArrowLeft className="w-4 h-4" />
             Back to Menu
           </button>
-          <div className="text-right">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Table 1</span>
-            <h3 className="text-xs font-black">Your Order Cart</h3>
+          <div className="flex items-center gap-2">
+            <div className="text-right">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Table 1</span>
+              <h3 className="text-xs font-black">Your Order Cart</h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setWorkflowStage('menu_browsing')}
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90"
+              aria-label="Close Cart"
+              title="Close Cart"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
@@ -419,7 +430,18 @@ export const DemoCustomerView: React.FC = () => {
             <ArrowLeft className="w-4 h-4" />
             Back to Cart
           </button>
-          <span className="text-xs font-black">Checkout &amp; Pay</span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-black">Checkout &amp; Pay</span>
+            <button
+              type="button"
+              onClick={() => setWorkflowStage('menu_browsing')}
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all active:scale-90"
+              aria-label="Cancel Checkout"
+              title="Close Checkout"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Form Body */}
@@ -943,8 +965,11 @@ export const DemoCustomerView: React.FC = () => {
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsCallingWater(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg"
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all shrink-0 active:scale-90"
+                  aria-label="Close Water Request"
+                  title="Close"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -971,10 +996,13 @@ export const DemoCustomerView: React.FC = () => {
                   </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsPayingOnline(false)}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-all shrink-0 active:scale-90"
+                  aria-label="Cancel Online Payment"
+                  title="Cancel"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
@@ -1229,8 +1257,11 @@ export const DemoCustomerView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
               <h3 className="text-xs font-black text-slate-900 dark:text-white">Call Staff to Table 1</h3>
               <button
+                type="button"
                 onClick={() => setIsCallingStaffModal(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-600"
+                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all shrink-0 active:scale-90"
+                aria-label="Close Call Staff"
+                title="Close"
               >
                 <X className="w-4 h-4" />
               </button>

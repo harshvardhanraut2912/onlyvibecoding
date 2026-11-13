@@ -487,8 +487,11 @@ export const DemoWaiterView: React.FC = () => {
                 <p className="text-xs text-slate-500 dark:text-slate-400">Capacity: {selectedTable.capacity} Guests</p>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedTable(null)}
-                className="text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all shrink-0 active:scale-95"
+                aria-label="Close Table Details"
+                title="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -631,10 +634,21 @@ export const DemoWaiterView: React.FC = () => {
       {/* Settle Bill Modal */}
       {isSettlingBill && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">
-              Table {selectedTable?.table_number} Bill Settlement
-            </h3>
+          <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+            <div className="flex items-start justify-between mb-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white leading-tight">
+                Table {selectedTable?.table_number} Bill Settlement
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsSettlingBill(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all shrink-0 -mr-1 -mt-1 active:scale-90"
+                aria-label="Cancel Bill Settlement"
+                title="Cancel"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mb-4 space-y-0.5">
               <div>Total Bill: ₹{(currentBillTotalPaise / 100).toFixed(2)}</div>
               <div className="font-bold text-rose-500 dark:text-rose-400 text-sm">Amount to Settle: ₹{(currentBillTotalPaise / 100).toFixed(2)}</div>

@@ -284,7 +284,13 @@ export const WaiterOrderModal: React.FC<WaiterOrderModalProps> = ({
               Goes to the kitchen and the table&apos;s bill exactly like a customer&apos;s QR order.
             </p>
           </div>
-          <button onClick={handleClose} className="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="w-9 h-9 rounded-full bg-slate-300/70 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all shadow-sm active:scale-95 shrink-0"
+            aria-label="Close Add Items Modal"
+            title="Close"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -561,7 +567,13 @@ export const WaiterOrderModal: React.FC<WaiterOrderModalProps> = ({
                   </div>
                   {cfgItem.description && <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{cfgItem.description}</p>}
                 </div>
-                <button onClick={() => setCfgItem(null)} className="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => setCfgItem(null)}
+                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-all shrink-0 active:scale-90"
+                  aria-label="Close Dish Options"
+                  title="Close"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>

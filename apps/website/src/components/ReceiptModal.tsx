@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Printer, X, ShieldCheck, Check } from 'lucide-react';
 import { useTenant } from '../context/TenantContext.js';
 
@@ -63,11 +64,14 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
     receipt.transactionReference
   );
 
-  return (
+  const modalContent = (
     <div
-      className={`fixed inset-0 bg-black/70 backdrop-blur-sm z-50 overflow-y-auto overscroll-contain flex justify-center items-start sm:items-center p-2.5 sm:p-6 print:p-0 print:overflow-visible print:block animate-fade-in printable-receipt-modal ${
+      className={`fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[9999] overflow-y-auto overscroll-contain flex justify-center items-start sm:items-center p-2.5 sm:p-6 print:p-0 print:overflow-visible print:block animate-fade-in printable-receipt-modal ${
         alignment === 'left' ? 'align-left' : 'align-center'
       }`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div
         className={`bg-white text-slate-900 printable-receipt border border-slate-200 transition-all my-auto max-h-[92vh] flex flex-col relative overflow-hidden ${
@@ -77,16 +81,21 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
             ? 'max-w-xl w-full rounded-3xl format-a4'
             : 'max-w-xs w-full rounded-3xl format-thermal'
         } shadow-2xl print:max-h-none print:overflow-visible print:shadow-none print:border-none print:block`}
+        style={{ backgroundColor: '#ffffff', color: '#0f172a' }}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar (Sticky, screen only, hidden in print) */}
-        <div className="sticky top-0 z-20 bg-white/95 backdrop-blur px-5 sm:px-6 pt-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 no-print shrink-0">
-          <div className="flex items-center gap-1.5 flex-wrap">
+        <div
+          className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 pt-3.5 pb-3 flex items-center justify-between gap-2 sm:gap-3 no-print shrink-0"
+          style={{ backgroundColor: '#ffffff' }}
+        >
+          <div className="flex items-center gap-1.5 flex-wrap min-w-0">
             {/* Paper format selector */}
             <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setPaperFormat('thermal')}
-                className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
                   paperFormat === 'thermal'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
@@ -97,7 +106,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
               <button
                 type="button"
                 onClick={() => setPaperFormat('a4')}
-                className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
                   paperFormat === 'a4'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
@@ -136,17 +145,23 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
             </div>
           </div>
 
+          {/* Prominent Cancel / Close 'X' Button in Top Right */}
           <button
+            type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors"
-            title="Close"
+            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-all shadow-sm active:scale-95 shrink-0"
+            title="Close Receipt (Cancel)"
+            aria-label="Close Receipt"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Receipt Body */}
-        <div className="overflow-y-auto overscroll-contain px-5 sm:px-6 py-4 flex-1 print:overflow-visible print:p-0">
+        <div
+          className="overflow-y-auto overscroll-contain px-5 sm:px-6 py-4 flex-1 print:overflow-visible print:p-0"
+          style={{ backgroundColor: '#ffffff', color: '#0f172a' }}
+        >
           {/* Receipt Content Header */}
         <div className="text-center pb-2">
           {/* Restaurant Logo */}
@@ -391,8 +406,12 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
       </div>
 
       {/* Floating / Sticky Bottom Action Bar (Screen Only, Always visible!) */}
-      <div className="sticky bottom-0 z-20 bg-white/95 backdrop-blur px-5 sm:px-6 py-3 border-t border-slate-200 shadow-lg flex gap-2 no-print shrink-0">
+      <div
+        className="sticky bottom-0 z-20 bg-white px-5 sm:px-6 py-3 border-t border-slate-200 shadow-lg flex gap-2 no-print shrink-0"
+        style={{ backgroundColor: '#ffffff' }}
+      >
         <button
+          type="button"
           onClick={() => window.print()}
           className="flex-1 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-slate-900/20 transition-all"
         >
@@ -400,8 +419,9 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
           Print Receipt
         </button>
         <button
+          type="button"
           onClick={onClose}
-          className="px-4 py-3 rounded-2xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 active:scale-98 transition-all"
+          className="px-5 py-3 rounded-2xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 active:scale-98 transition-all"
         >
           Close
         </button>
@@ -409,4 +429,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, rec
     </div>
   </div>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalContent, document.body);
 };

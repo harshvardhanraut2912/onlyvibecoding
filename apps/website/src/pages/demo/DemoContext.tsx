@@ -244,15 +244,37 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text })
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        console.warn('TTS request failed with status:', res.status);
+        return;
+      }
       const data = await res.json();
       if (!data?.audio) return;
-      if (currentAudio.current) currentAudio.current.pause();
-      const audio = new Audio(`data:${data.mime || 'audio/mpeg'};base64,${data.audio}`);
+      if (currentAudio.current) {
+        currentAudio.current.pause();
+        currentAudio.current = null;
+      }
+
+      // Convert base64 to Blob URL for instant reliable cross-browser playback
+      let audioSrc = `data:${data.mime || 'audio/mpeg'};base64,${data.audio}`;
+      try {
+        const byteCharacters = atob(data.audio);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+          byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], { type: data.mime || 'audio/mpeg' });
+        audioSrc = URL.createObjectURL(blob);
+      } catch {}
+
+      const audio = new Audio(audioSrc);
       currentAudio.current = audio;
-      await audio.play().catch(() => {});
-    } catch {
-      // Stay silent rather than falling back to a different (robotic) voice
+      await audio.play().catch((playErr) => {
+        console.warn('Audio play was prevented by browser policy (requires user interaction first):', playErr);
+      });
+    } catch (err) {
+      console.error('TTS announceSpeech error:', err);
     }
   }, []);
 

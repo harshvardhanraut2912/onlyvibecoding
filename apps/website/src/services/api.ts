@@ -28,11 +28,13 @@ export function getActiveSubdomainSlug(): string | null {
     hostname.includes('ngrok') ||
     hostname.includes('serveo.net') ||
     hostname.includes('pinggy') ||
+    hostname.endsWith('.vercel.app') ||
     /^\d+\.\d+\.\d+\.\d+$/.test(hostname);
 
   if (!isTunnelOrGeneric) {
     const parts = hostname.split('.');
-    if (parts.length >= 2 && parts[0] !== 'www' && parts[0] !== 'localhost') {
+    const minParts = hostname.endsWith('localhost') ? 2 : 3;
+    if (parts.length >= minParts && parts[0] !== 'www' && parts[0] !== 'localhost') {
       return parts[0];
     }
   }

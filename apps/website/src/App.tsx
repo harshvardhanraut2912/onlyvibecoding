@@ -26,6 +26,7 @@ import { StaffLogin } from './pages/staff/Login.js';
 import { KitchenKDS } from './pages/kitchen/KitchenKDS.js';
 import { WaiterFloor } from './pages/waiter/WaiterFloor.js';
 import { ManagerDashboard } from './pages/manager/ManagerDashboard.js';
+import { getActiveSubdomainSlug } from './services/api.js';
 import { CombinedServiceFloor } from './pages/service/CombinedServiceFloor.js';
 
 // Portal Hub / Landing Page
@@ -34,7 +35,7 @@ const PlatformLanding: React.FC = () => {
   const hostname = window.location.hostname.toLowerCase();
   const urlParams = new URLSearchParams(window.location.search);
   const paramResto = urlParams.get('resto');
-  const isSubdomain = (hostname.includes('.') && !hostname.startsWith('www.')) || !!paramResto;
+  const isSubdomain = !!getActiveSubdomainSlug();
 
   if (!isSubdomain) {
     return (

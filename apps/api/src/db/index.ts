@@ -24,7 +24,7 @@ export const pool = new Pool({
   ssl: {
     rejectUnauthorized: false // Supabase direct connections require SSL
   },
-  max: 20,
+  max: process.env.VERCEL ? 3 : 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
 });

@@ -1,18 +1,17 @@
 {
+  "framework": null,
+  "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "apps/website/dist",
-  "rewrites": [
-    {
-      "source": "/api",
-      "destination": "/api"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/((?!api).*)",
-      "destination": "/index.html"
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "apps/api/dist/**",
+      "maxDuration": 10
     }
+  },
+  "rewrites": [
+    { "source": "/api", "destination": "/api" },
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api).*)", "destination": "/index.html" }
   ]
 }

@@ -21,6 +21,6 @@ export const env = {
   DEFAULT_COUNTRY_CODE: process.env.DEFAULT_COUNTRY_CODE || '+91',
   // Sarvam AI text-to-speech (voice announcements). Leave SARVAM_API_KEY empty to disable.
   SARVAM_API_KEY: process.env.SARVAM_API_KEY || '',
-  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || 'bulbul:v4-flash',
-  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || 'aditya_hi_conversational',
+  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || 'bulbul:v3',
+  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || 'aditya',
 };

@@ -59167,8 +59167,8 @@ var env = {
   DEFAULT_COUNTRY_CODE: process.env.DEFAULT_COUNTRY_CODE || "+91",
   // Sarvam AI text-to-speech (voice announcements). Leave SARVAM_API_KEY empty to disable.
   SARVAM_API_KEY: process.env.SARVAM_API_KEY || "",
-  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || "bulbul:v4-flash",
-  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || "aditya_hi_conversational"
+  SARVAM_TTS_MODEL: process.env.SARVAM_TTS_MODEL || "bulbul:v3",
+  SARVAM_TTS_SPEAKER: process.env.SARVAM_TTS_SPEAKER || "aditya"
 };
 
 // node_modules/pg/esm/index.mjs
@@ -75040,10 +75040,10 @@ async function generateAndStore(restaurantId, key, text) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      text,
-      language_code: VOICE.language,
-      model: env.SARVAM_TTS_MODEL,
-      speaker: env.SARVAM_TTS_SPEAKER,
+      inputs: [text],
+      target_language_code: VOICE.language,
+      model: env.SARVAM_TTS_MODEL || "bulbul:v3",
+      speaker: env.SARVAM_TTS_SPEAKER || "aditya",
       pace: VOICE.pace,
       speech_sample_rate: VOICE.sampleRate,
       output_audio_codec: VOICE.codec,
@@ -75103,11 +75103,12 @@ ${text}`).digest("hex");
         const payload = {
           inputs: [text],
           target_language_code: VOICE.language,
-          speaker: env.SARVAM_TTS_SPEAKER,
-          model: env.SARVAM_TTS_MODEL,
+          speaker: env.SARVAM_TTS_SPEAKER || "aditya",
+          model: env.SARVAM_TTS_MODEL || "bulbul:v3",
           pace: VOICE.pace,
           speech_sample_rate: VOICE.sampleRate,
-          output_audio_codec: VOICE.codec
+          output_audio_codec: VOICE.codec,
+          enable_preprocessing: true
         };
         const response = await fetch(SARVAM_TTS_URL, {
           method: "POST",

@@ -74,10 +74,10 @@ async function generateAndStore(restaurantId: string, key: string, text: string)
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      text,
-      language_code: VOICE.language,
-      model: env.SARVAM_TTS_MODEL,
-      speaker: env.SARVAM_TTS_SPEAKER,
+      inputs: [text],
+      target_language_code: VOICE.language,
+      model: env.SARVAM_TTS_MODEL || 'bulbul:v3',
+      speaker: env.SARVAM_TTS_SPEAKER || 'aditya',
       pace: VOICE.pace,
       speech_sample_rate: VOICE.sampleRate,
       output_audio_codec: VOICE.codec,
@@ -149,11 +149,12 @@ ttsRouter.post('/demo-speak', async (req: Request, res: Response) => {
         const payload = {
           inputs: [text],
           target_language_code: VOICE.language,
-          speaker: env.SARVAM_TTS_SPEAKER,
-          model: env.SARVAM_TTS_MODEL,
+          speaker: env.SARVAM_TTS_SPEAKER || 'aditya',
+          model: env.SARVAM_TTS_MODEL || 'bulbul:v3',
           pace: VOICE.pace,
           speech_sample_rate: VOICE.sampleRate,
-          output_audio_codec: VOICE.codec
+          output_audio_codec: VOICE.codec,
+          enable_preprocessing: true
         };
         const response = await fetch(SARVAM_TTS_URL, {
           method: 'POST',

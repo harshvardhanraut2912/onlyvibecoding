@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { MenuCategory, MenuItem, MenuItemVariant, MenuItemModifier, CartItem } from '../../types/index.js';
 import { publicApi } from '../../services/api.js';
+import { ROYAL_SPICE_DEFAULT_MENU } from './demoMenuData.js';
 
 export interface DemoOrderItem {
   id: string;
@@ -194,9 +195,9 @@ const DEMO_TABLES_INIT: DemoTable[] = [
 ];
 
 export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // 1. Menu State
-  const [categories, setCategories] = useState<MenuCategory[]>([]);
-  const [isLoadingMenu, setIsLoadingMenu] = useState(true);
+  // 1. Menu State (Initialized with complete Royal Spice 7 Categories & 28 Dishes)
+  const [categories, setCategories] = useState<MenuCategory[]>(ROYAL_SPICE_DEFAULT_MENU);
+  const [isLoadingMenu, setIsLoadingMenu] = useState(false);
   const [menuError, setMenuError] = useState<string | null>(null);
 
   // 2. Customer Cart
@@ -279,34 +280,26 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // Fetch actual Royal Spice menu data (strictly read-only from existing public menu API)
+  // Fetch actual Royal Spice menu data (strictly read-only from existing public menu API with instant baseline)
   const fetchMenu = useCallback(async () => {
-    setIsLoadingMenu(true);
-    setMenuError(null);
     try {
       const res = await publicApi.getMenu();
       if (res && Array.isArray(res.categories) && res.categories.length > 0) {
         setCategories(res.categories);
-      } else {
-        const directRes = await fetch('/api/v1/menu/public', {
-          headers: { 'x-restaurant-slug': 'royalspice' }
-        });
+        return;
+      }
+      const directRes = await fetch('/api/v1/menu/public', {
+        headers: { 'x-restaurant-slug': 'royalspice' }
+      });
+      if (directRes.ok) {
         const directData = await directRes.json();
-        setCategories(directData.categories || []);
+        if (Array.isArray(directData.categories) && directData.categories.length > 0) {
+          setCategories(directData.categories);
+        }
       }
     } catch (err: any) {
-      console.warn('Menu fetch fallback with royalspice slug:', err);
-      try {
-        const directRes = await fetch('/api/v1/menu/public', {
-          headers: { 'x-restaurant-slug': 'royalspice' }
-        });
-        const directData = await directRes.json();
-        setCategories(directData.categories || []);
-      } catch (e: any) {
-        setMenuError('Failed to load Royal Spice menu. Please check your network connection.');
-      }
-    } finally {
-      setIsLoadingMenu(false);
+      // Gracefully retain baseline Royal Spice menu (never blank)
+      console.info('Using baseline Royal Spice Bistro menu for demo');
     }
   }, []);
 

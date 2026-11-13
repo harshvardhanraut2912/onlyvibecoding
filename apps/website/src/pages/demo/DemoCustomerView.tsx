@@ -844,6 +844,11 @@ export const DemoCustomerView: React.FC = () => {
           <div className="text-center py-8 text-rose-500 text-xs">
             {menuError}
           </div>
+        ) : filteredCategories.length === 0 ? (
+          <div className="text-center py-16 text-slate-400">
+            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">No dishes match your filter</p>
+            <p className="text-[11px] text-slate-400 mt-1">Try searching for Paneer, Dal, or clearing filters.</p>
+          </div>
         ) : (
           filteredCategories.map((cat) => (
             <section

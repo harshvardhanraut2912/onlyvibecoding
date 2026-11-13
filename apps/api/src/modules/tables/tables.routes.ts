@@ -138,9 +138,17 @@ tablesRouter.post('/:id/qr', resolveTenant, requireStaff(['manager']), async (re
     });
 
     // Generate real scannable QR Code Data URL pointing to the customer route with restaurant subdomain
-    const domain = restaurant.primary_domain || `${restaurant.slug}.localhost:5173`;
-    const qrBase = domain.includes(':') ? `http://${domain}` : `https://${domain}`;
-    const qrUrl = `${qrBase}/u/customer/table?t=${rawToken}`;
+    // Build the QR link from the host the manager is currently using (works on any domain/subdomain).
+    const fwdHost = ((req.headers['x-forwarded-host'] as string) || req.headers.host || '').split(',')[0].trim();
+    const hostNoPort = fwdHost.split(':')[0].toLowerCase();
+    const isLocal = hostNoPort === 'localhost' || hostNoPort.endsWith('.localhost') || /^\d+\.\d+\.\d+\.\d+$/.test(hostNoPort);
+    const fwdProto = ((req.headers['x-forwarded-proto'] as string) || '').split(',')[0].trim();
+    const proto = fwdProto || (isLocal ? 'http' : 'https');
+    const domain = fwdHost || restaurant.primary_domain || `${restaurant.slug}.localhost:5173`;
+    const qrBase = `${proto}://${domain}`;
+    // Generic hosts (e.g. *.vercel.app) can't identify the tenant by subdomain, so pin it with ?resto=
+    const isGenericHost = hostNoPort.endsWith('.vercel.app') || hostNoPort.includes('ngrok') || hostNoPort.includes('trycloudflare.com') || hostNoPort.includes('loca.lt') || /^\d+\.\d+\.\d+\.\d+$/.test(hostNoPort);
+    const qrUrl = `${qrBase}/u/customer/table?t=${rawToken}${isGenericHost ? `&resto=${restaurant.slug}` : ''}`;
     const qrDataUrl = await QRCode.toDataURL(qrUrl, {
       errorCorrectionLevel: 'H',
       margin: 2,

@@ -26,6 +26,23 @@ import {
 import { devadminApi } from '../../services/api.js';
 import { ThemeToggle } from '../../components/ThemeToggle.js';
 
+// Build a link to a tenant on whatever domain DevAdmin is currently opened on.
+function tenantUrl(slug: string, path: string): string {
+  const { protocol, hostname, port } = window.location;
+  const portPart = port ? `:${port}` : '';
+  const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(hostname);
+  if (hostname === 'localhost' || hostname.endsWith('.localhost')) {
+    return `${protocol}//${slug}.localhost${portPart}${path}`;
+  }
+  if (isIp || hostname.endsWith('.vercel.app') || hostname.includes('ngrok') || hostname.includes('trycloudflare.com') || hostname.includes('loca.lt')) {
+    return `${protocol}//${hostname}${portPart}${path}${path.includes('?') ? '&' : '?'}resto=${slug}`;
+  }
+  // Production: replace the first label with the slug (demo.example.in -> royalspice.example.in)
+  const parts = hostname.split('.');
+  const base = parts.length >= 3 ? parts.slice(1).join('.') : hostname;
+  return `${protocol}//${slug}.${base}${portPart}${path}`;
+}
+
 export const DevAdminPortal: React.FC = () => {
   // Auth state
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!localStorage.getItem('devadmin_token'));
@@ -551,7 +568,7 @@ export const DevAdminPortal: React.FC = () => {
                     const isItemExpired = item.status === 'expired' || item.remaining_seconds <= 0;
                     const isItemRevoked = item.status === 'revoked' || item.is_revoked;
                     const isItemActive = !isItemExpired && !isItemRevoked;
-                    const demoLink = `http://localhost:5173/u/customer/table?t=1&resto=demo&code=${encodeURIComponent(item.code)}`;
+                    const demoLink = tenantUrl('demo', `/u/customer/table?t=1&code=${encodeURIComponent(item.code)}`);
 
                     const minsLeft = Math.floor(item.remaining_seconds / 60);
                     const secsLeft = item.remaining_seconds % 60;
@@ -790,7 +807,7 @@ export const DevAdminPortal: React.FC = () => {
 
                           {/* Quick Launch Customer View */}
                           <a
-                            href={`http://${resto.slug}.localhost:5173/u/customer/table?t=1`}
+                            href={tenantUrl(resto.slug, '/u/customer/table?t=1')}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Open Customer QR Table 1"
@@ -801,7 +818,7 @@ export const DevAdminPortal: React.FC = () => {
 
                           {/* Quick Launch Staff View */}
                           <a
-                            href={`http://${resto.slug}.localhost:5173/s/login`}
+                            href={tenantUrl(resto.slug, '/s/login')}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Open Staff Portal"

@@ -8,12 +8,14 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/website\"",
+    "dev": "concurrently \"npm run dev:api\" \"vite --host 0.0.0.0 --port 5173 --strictPort\"",
     "dev:api": "npm run dev --workspace=apps/api",
     "dev:website": "npm run dev --workspace=apps/website",
     "build": "npm run build:fn && npm run build --workspace=apps/website",
     "test": "npm run test --workspace=apps/api",
-    "build:fn": "esbuild apps/api/src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=api/server.js --external:pg-native --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\""
+    "build:fn": "esbuild apps/api/src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=api/server.js --external:pg-native --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\"",
+    "dev:landing": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "dev:restaurant": "concurrently \"npm run dev:api\" \"npm run dev --workspace=apps/website\""
   },
   "devDependencies": {
     "@types/ws": "^8.18.2",

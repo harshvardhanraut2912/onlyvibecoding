@@ -926,7 +926,7 @@ SUPABASE_ANON_KEY=<anon-key>
 SUPABASE_SERVICE_ROLE_KEY=<service-role-key>      # server only, never expose
 
 # ── Postgres (Project Settings → Database → Connection string → URI)
-DATABASE_URL=postgresql://postgres:<password>@db.<project-id>.supabase.co:5432/postgres
+DATABASE_URL=postgresql://postgres.<project-id>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
 
 # ── Voice announcements (Sarvam AI, optional) ───────────
 SARVAM_API_KEY=<sarvam-api-key>                   # server only; empty = voice disabled

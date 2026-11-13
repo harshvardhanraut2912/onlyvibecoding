@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vibecoding.in — a student building startup ideas</title>
+<meta name="description" content="A PICT student trying as many startup ideas as possible and shipping them as real projects.">
+<meta name="theme-color" content="#F0EEE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://vibecoding.in/">
+<script>try{var t=localStorage.getItem('vibe.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="vibecoding.in">
+<meta property="og:description" content="A student, a pile of startup ideas, and a lot of shipping.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibecoding.in/">
+<meta property="og:image" content="https://vibecoding.in/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="vibecoding.in">
+<meta name="twitter:description" content="A student, a pile of startup ideas, and a lot of shipping.">
+<meta name="twitter:image" content="https://vibecoding.in/assets/social-preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"vibecoding.in","url":"https://vibecoding.in/","description":"A PICT student trying as many startup ideas as possible and shipping them as real projects."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* A light visual refresh: same handmade identity, just a touch more polish. */
+  .hero{background-image:radial-gradient(ellipse at 78% 46%,rgba(217,119,87,.12),transparent 34%)}
+  .hero>.eyebrow{width:fit-content;padding:8px 12px;border:1px solid rgba(217,119,87,.38);border-radius:999px;background:rgba(250,249,245,.72);letter-spacing:.12em}
+  .nowcard{background:linear-gradient(110deg,var(--cream),rgba(217,119,87,.075));transition:transform .25s,box-shadow .25s}
+  .nowcard:hover{transform:translateY(-2px);box-shadow:8px 9px 0 var(--ink)}
+  .card:not(.ghost){transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}
+  .card:not(.ghost):hover{transform:translateY(-3px);box-shadow:9px 11px 0 var(--ink)}
+  .nav nav>a:not(.btn){transition:color .2s ease}
+  .nav nav>a:not(.btn):hover{color:var(--clay)}
+  .idea-submit input,.idea-submit textarea{transition:background .2s,border-color .2s,box-shadow .2s}
+  .idea-submit input:focus-visible,.idea-submit textarea:focus-visible{background:var(--cream);box-shadow:4px 5px 0 var(--ink)}
+  @media(prefers-reduced-motion:reduce){.nowcard,.card:not(.ghost),.nav nav>a:not(.btn){transition:none}}
+  @media(max-width:760px){.hero{background-image:radial-gradient(ellipse at 82% 70%,rgba(217,119,87,.11),transparent 42%)}}
+</style>
+</head>
+<body>
+<!-- hand-drawn wobble filters (used by buttons, stickers, underline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="30" height="30"><span>vibecoding<i>.in</i></span></a>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#ideas">Idea lab</a>
+    <a href="#journey">Journey</a>
+    <a href="#about">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode"><span></span></button>
+    <a class="btn btn-ink small" href="#contact"><span>Say hi</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="sticker s1" data-drag>PICT, Pune</div>
+    <div class="sticker s2" data-drag>idea #01 &rarr;</div>
+    <div class="sticker s3" data-drag>ship it</div>
+    <div class="sticker s4" data-drag>B.E. IT</div>
+
+    <img class="blob" id="blob" src="/assets/icon-512.png" alt="" width="260" height="260">
+
+    <p class="eyebrow">student &middot; indie builder &middot; serial idea-haver</p>
+    <h1>
+      <span class="line"><span>I try startup</span></span>
+      <span class="line"><span class="outline">ideas for fun,</span></span>
+      <span class="line"><span>then <em class="mark">ship them<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 11 C60 2, 120 16, 180 8 S270 6, 297 10" /></svg></em>.</span></span>
+    </h1>
+    <p class="lede">I'm a student at PICT, trying as many ideas as I can and turning the good ones into real projects. This is the lab notebook.</p>
+    <div class="cta">
+      <a class="btn btn-clay" href="#projects"><span>See what I'm building</span></a>
+      <a class="btn btn-paper" href="#about"><span>Who's behind this?</span></a>
+    </div>
+    <p class="hint">psst &mdash; the stickers are draggable</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Idea</span><b>&#10039;</b><span>Prototype</span><b>&#10039;</b><span>Ship</span><b>&#10039;</b><span>Learn</span><b>&#10039;</b><span>Repeat</span><b>&#10039;</b>
+      <span>Idea</span><b>&#10039;</b><span>Prototype</span><b>&#10039;</b><span>Ship</span><b>&#10039;</b><span>Learn</span><b>&#10039;</b><span>Repeat</span><b>&#10039;</b>
+      <span>Idea</span><b>&#10039;</b><span>Prototype</span><b>&#10039;</b><span>Ship</span><b>&#10039;</b><span>Learn</span><b>&#10039;</b><span>Repeat</span><b>&#10039;</b>
+      <span>Idea</span><b>&#10039;</b><span>Prototype</span><b>&#10039;</b><span>Ship</span><b>&#10039;</b><span>Learn</span><b>&#10039;</b><span>Repeat</span><b>&#10039;</b>
+    </div>
+  </div>
+
+  <section class="now" aria-label="Now building">
+    <div class="nowcard reveal">
+      <span class="nowlabel"><i></i>now building</span>
+      <p class="nowtext"><b>Restaurant Management System</b> <em id="nowline"></em></p>
+      <span class="nowmeta" id="nowclock">PICT, Pune</span>
+    </div>
+  </section>
+
+
+
+  <section class="sec" id="projects">
+    <p class="eyebrow">01 &middot; the build log</p>
+    <h2 class="reveal">Projects I'm <span class="outline">shipping.</span></h2>
+    <p class="sub reveal">Every idea that survives the prototype stage ends up here.</p>
+    <div class="bento">
+      <a class="card c1 feat reveal tilt" href="/projects/restaurant-management" aria-label="View Restaurant Management System project">
+        <span class="tag">Project 01</span>
+        <span class="pill"><i></i>in the kitchen</span>
+        <svg class="doodle" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="38"/><circle cx="60" cy="64" r="24"/><path d="M14 20v30M20 20v30M26 20v30M14 50h12M20 50v50M100 20c-10 8-12 28-4 36h4M100 56v44"/></svg>
+        <h3>Restaurant Management System</h3>
+        <p class="soon">Details coming soon.</p>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <article class="card ghost reveal tilt"><span class="tag">Project 02</span><h3>Next idea loading&hellip;</h3></article>
+      <article class="card ghost reveal tilt"><span class="tag">Project 03</span><h3>Next idea loading&hellip;</h3></article>
+      <a class="card pitch reveal" href="#contact"><span class="tag">your turn</span><h3>Got an idea I should try?</h3><span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="sec dark" id="ideas">
+    <p class="eyebrow">02 &middot; idea lab</p>
+    <h2 class="reveal">The <span class="outline light">idea wall.</span></h2>
+    <p class="sub reveal">Raw startup ideas, tested fast. Drag notes around, tap a note to change its status, or stick up your own.</p>
+    <form class="stick reveal" id="stick" autocomplete="off">
+      <input id="stickText" maxlength="40" placeholder="type an idea, press enter&hellip;" aria-label="New idea">
+      <button class="btn btn-clay small" type="submit"><span>Stick it</span></button>
+    </form>
+    <div class="wall" id="wall"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+    <section class="sec journey" id="journey">
+    <p class="eyebrow">03 &middot; the PICT chapter</p>
+    <h2 class="reveal">Campus is my <span class="outline">test lab.</span></h2>
+    <p class="sub reveal">PICT, Pune is where ideas meet people who actually need them. Hover a card to flip it.</p>
+    <div class="flips">
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>01</small><h3>The problem</h3></div><div class="back"><p>Everything I build starts with something annoying I noticed on campus or around Pune.</p></div></div></div>
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>02</small><h3>The method</h3></div><div class="back"><p>Code + AI to go from idea to working prototype fast, then show it to real people.</p></div></div></div>
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>03</small><h3>The rule</h3></div><div class="back"><p>No idea is precious. Ship it, learn from it, keep it or kill it.</p></div></div></div>
+    </div>
+  </section>
+
+<section class="sec" id="about">
+    <p class="eyebrow">04 &middot; about</p>
+    <div class="about">
+      <div class="reveal">
+        <h2>Hi, I'm <em class="mark">Harsh<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 11 C60 2, 120 16, 180 8 S270 6, 297 10"/></svg></em>.</h2>
+        <p class="body">I'm a B.E. Information Technology student at PICT, Pune. I treat college as a launchpad: try as many startup ideas as I can, build fast with code and AI, and keep what works.</p>
+        <p class="body">I build full-stack web and mobile products on my own, and this site is where the experiments live.</p>
+      </div>
+      <div class="stats reveal">
+        <div><b id="ideaCount" data-count="10">0</b><span>ideas on the wall</span></div>
+        <div><b data-count="1">0</b><span>project in the works</span></div>
+        <div><b>PICT</b><span>Pune, India</span></div>
+      </div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="rail"><div class="fill" id="railFill"></div></div>
+      <div class="tstep reveal"><i>1</i><div><h3>Idea</h3><p>Spot a real problem around me: college, cafes, campus life.</p></div></div>
+      <div class="tstep reveal"><i>2</i><div><h3>Prototype</h3><p>Vibecode a working version in days, not months.</p></div></div>
+      <div class="tstep reveal"><i>3</i><div><h3>Ship</h3><p>Put it in front of real users and watch what breaks.</p></div></div>
+      <div class="tstep reveal"><i>4</i><div><h3>Learn</h3><p>Keep it, pivot it, or kill it and start the next one.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <p class="eyebrow">05 &middot; contact</p>
+    <h2 class="reveal">Got an idea?<br><span class="outline">Let's build it.</span></h2>
+    <form class="idea-submit reveal" id="ideaSubmit" novalidate>
+      <p class="form-intro">Drop an idea in the box. I’ll take a look.</p>
+      <label>Name <span>(optional)</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="What should I call you?"></label>
+      <label>Your idea <span>(required)</span><textarea name="idea" id="submittedIdea" maxlength="280" required rows="3" placeholder="A tiny idea with big potential…"></textarea><small class="char-count"><span id="ideaChars">0</span>/280</small></label>
+      <label>Email <span>(optional)</span><input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Where can I reach you?"></label>
+      <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-clay" id="ideaSend" type="submit"><span>Send idea</span></button>
+      <p class="form-status" id="ideaStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="cta reveal">
+      <a class="btn btn-clay" href="mailto:hello@vibecoding.in"><span>Say hi</span></a>
+      <a class="btn btn-paper" href="https://github.com/harshvardhanraut2912" target="_blank" rel="noopener"><span>GitHub</span></a>
+    </div>
+  </section>
+</main>
+<footer class="foot"><img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy"><span>vibecoding.in &middot; built by a student at PICT &middot; 2026</span><a href="#top">Back to top &uarr;</a></footer>
+<script src="/script.js" defer></script>
+</body>
+</html>

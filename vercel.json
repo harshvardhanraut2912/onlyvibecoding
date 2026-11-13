@@ -1,9 +1,13 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
     { "source": "/demo/restaurant/(.*)", "destination": "/demo/restaurant/index.html" },
     { "source": "/demo/restaurant", "destination": "/demo/restaurant/index.html" },
     { "source": "/demo", "destination": "/demo/restaurant/index.html" },
-    { "source": "/demo/(.*)", "destination": "/demo/restaurant/index.html" }
+    { "source": "/demo/(.*)", "destination": "/demo/restaurant/index.html" },
+    { "source": "/projects/(.*)", "destination": "/projects/$1.html" }
   ]
 }

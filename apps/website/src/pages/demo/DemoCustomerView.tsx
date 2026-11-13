@@ -1,28 +1,175 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   Search, 
   ShoppingBag, 
+  Clock, 
   Plus, 
   Minus, 
   Trash2, 
   ArrowLeft, 
   CheckCircle2, 
-  Clock, 
   UtensilsCrossed, 
   Flame, 
   Bell, 
   RotateCcw, 
   Sparkles, 
-  ChevronRight,
-  Droplets,
-  CreditCard,
-  Check,
-  Receipt
+  ChevronRight, 
+  ChevronLeft,
+  Droplets, 
+  CreditCard, 
+  Check, 
+  Receipt,
+  X
 } from 'lucide-react';
 import { useDemo } from './DemoContext.js';
 import { DemoQrScanner } from './DemoQrScanner.js';
 import { DemoItemModal } from './DemoItemModal.js';
 import { MenuItem } from '../../types/index.js';
+
+/* Horizontal swipe row for one category - EXACT code from Menu.tsx */
+const CategoryRow: React.FC<{
+  items: MenuItem[];
+  onSelect: (item: MenuItem) => void;
+}> = ({ items, onSelect }) => {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+
+  const updateArrows = () => {
+    const el = rowRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 8);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+    return () => window.removeEventListener('resize', updateArrows);
+  }, [items]);
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = rowRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.75, 200), behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative group/row">
+      <div
+        ref={rowRef}
+        onScroll={updateArrows}
+        className="menu-row flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-3 pb-3 -mx-3 scrollbar-none"
+      >
+        {items.map((item) => (
+          <article
+            key={item.id}
+            onClick={() => item.is_available && onSelect(item)}
+            className={`snap-start shrink-0 w-[78%] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/70 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 ease-out overflow-hidden ${
+              item.is_available ? 'cursor-pointer' : 'opacity-70'
+            }`}
+          >
+            {/* Image box with exact 4/3 aspect ratio */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+              {item.image_url ? (
+                <img
+                  src={item.image_url}
+                  alt={item.name}
+                  loading="lazy"
+                  className={`w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-105 ${
+                    item.is_available ? '' : 'grayscale'
+                  }`}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900">
+                  <UtensilsCrossed className="w-8 h-8 text-slate-300 dark:text-slate-600" />
+                </div>
+              )}
+
+              {/* Soft bottom fade */}
+              <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+
+              {/* Dietary mark */}
+              <span
+                className={`absolute top-2.5 left-2.5 w-4 h-4 rounded-md bg-white/95 flex items-center justify-center border-2 ${
+                  item.dietary_type === 'non_veg' ? 'border-rose-500' : 'border-emerald-500'
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    item.dietary_type === 'non_veg' ? 'bg-rose-500' : 'bg-emerald-500'
+                  }`}
+                />
+              </span>
+
+              {/* Price tag, bottom-right inside image */}
+              <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-white/95 dark:bg-slate-900/90 backdrop-blur shadow-md text-xs font-black text-slate-900 dark:text-white">
+                ₹{(item.base_price_paise / 100).toFixed(0)}
+              </div>
+            </div>
+
+            {/* Details */}
+            <div className="p-3 flex flex-col gap-2">
+              <div>
+                <h3 className="font-bold text-[13px] text-slate-900 dark:text-white leading-snug line-clamp-1">
+                  {item.name}
+                </h3>
+                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 min-h-[2rem]">
+                  {item.description || 'Freshly prepared at Royal Spice Bistro'}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center gap-1 text-[10px] font-medium text-slate-400">
+                  <Clock className="w-3 h-3" />
+                  <span>{item.preparation_time_minutes || 20} min</span>
+                </div>
+
+                {item.is_available ? (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelect(item);
+                    }}
+                    className="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] flex items-center gap-1 transition-all active:scale-95 shadow-sm"
+                  >
+                    <Plus className="w-3 h-3" />
+                    <span>ADD</span>
+                  </button>
+                ) : (
+                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                    Sold Out
+                  </span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+        <div className="shrink-0 w-1" aria-hidden />
+      </div>
+
+      {/* Left/Right scroll indicators */}
+      {canLeft && (
+        <button
+          onClick={() => scrollByCard(-1)}
+          aria-label="Scroll left"
+          className="flex absolute left-1 top-24 -translate-y-1/2 w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md items-center justify-center text-slate-700 dark:text-slate-200"
+        >
+          <ChevronLeft className="w-3.5 h-3.5" />
+        </button>
+      )}
+      {canRight && (
+        <button
+          onClick={() => scrollByCard(1)}
+          aria-label="Scroll right"
+          className="flex absolute right-1 top-24 -translate-y-1/2 w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md items-center justify-center text-slate-700 dark:text-slate-200"
+        >
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
+};
 
 export const DemoCustomerView: React.FC = () => {
   const {
@@ -48,10 +195,10 @@ export const DemoCustomerView: React.FC = () => {
   } = useDemo();
 
   // Local UI states
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [activeCategoryId, setActiveCategoryId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
   const [dietaryFilter, setDietaryFilter] = useState<'all' | 'veg' | 'non_veg'>('all');
-  const [activeModalItem, setActiveModalItem] = useState<MenuItem | null>(null);
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
 
   // Guest checkout form inputs
   const [customerName, setCustomerName] = useState('Harshvardhan');
@@ -59,14 +206,22 @@ export const DemoCustomerView: React.FC = () => {
   const [orderNotes, setOrderNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serviceNotice, setServiceNotice] = useState<string | null>(null);
+  const [isCallingStaffModal, setIsCallingStaffModal] = useState(false);
+
+  useEffect(() => {
+    if (categories.length > 0 && !activeCategoryId) {
+      setActiveCategoryId(categories[0].id);
+    }
+  }, [categories, activeCategoryId]);
 
   const handleRequestService = (type: 'water' | 'waiter' | 'bill') => {
     requestService(type);
+    setIsCallingStaffModal(false);
     const msg = 
-      type === 'water' ? 'Water bottle request sent to waiter!' :
-      type === 'bill' ? 'Final bill requested from waiter!' : 'Floor waiter called to Table 1!';
+      type === 'water' ? 'Water bottle request sent to staff!' :
+      type === 'bill' ? 'Final bill requested from staff!' : 'Floor waiter called to Table 1!';
     setServiceNotice(msg);
-    setTimeout(() => setServiceNotice(null), 3000);
+    setTimeout(() => setServiceNotice(null), 3500);
   };
 
   const handlePayNow = () => {
@@ -87,22 +242,22 @@ export const DemoCustomerView: React.FC = () => {
     return (
       <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between overflow-hidden">
         {/* Cart Top Bar */}
-        <div className="p-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
+        <div className="p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
           <button
             onClick={() => setWorkflowStage('menu_browsing')}
-            className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500"
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Menu
           </button>
           <div className="text-right">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-500">Table 1</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Table 1</span>
             <h3 className="text-xs font-black">Your Order Cart</h3>
           </div>
         </div>
 
         {/* Cart Items List */}
-        <div className="p-4 flex-1 overflow-y-auto space-y-3">
+        <div className="p-3.5 flex-1 overflow-y-auto space-y-3">
           {cartItems.length === 0 ? (
             <div className="text-center py-12 text-slate-400">
               <ShoppingBag className="w-12 h-12 mx-auto mb-2 opacity-40" />
@@ -147,7 +302,7 @@ export const DemoCustomerView: React.FC = () => {
                 </div>
 
                 {/* Qty controls */}
-                <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 shrink-0">
+                <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 shrink-0">
                   <button
                     onClick={() => updateQuantity(item.id, -1)}
                     className="w-6 h-6 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700"
@@ -169,7 +324,7 @@ export const DemoCustomerView: React.FC = () => {
           )}
 
           {cartItems.length > 0 && (
-            <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs shadow-sm">
               <div className="flex justify-between text-slate-500">
                 <span>Subtotal</span>
                 <span className="font-mono">₹{subtotalPaise / 100}</span>
@@ -213,10 +368,10 @@ export const DemoCustomerView: React.FC = () => {
     return (
       <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between overflow-hidden">
         {/* Header */}
-        <div className="p-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
+        <div className="p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-10 shadow-sm shrink-0">
           <button
             onClick={() => setWorkflowStage('cart_view')}
-            className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500"
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Cart
@@ -225,12 +380,12 @@ export const DemoCustomerView: React.FC = () => {
         </div>
 
         {/* Form Body */}
-        <div className="p-4 flex-1 overflow-y-auto space-y-4 text-xs">
+        <div className="p-3.5 flex-1 overflow-y-auto space-y-3.5 text-xs">
           {/* Table Dine-In Tag */}
           <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-rose-500">Dining Location</p>
-              <h4 className="font-black text-rose-700 dark:text-rose-300">Royal Spice • Table 1</h4>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Dining Location</p>
+              <h4 className="font-black text-rose-700 dark:text-rose-300">Royal Spice Bistro • Table 1</h4>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-bold">
               Dine-In
@@ -238,7 +393,7 @@ export const DemoCustomerView: React.FC = () => {
           </div>
 
           {/* Guest Name & Mobile */}
-          <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <div className="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5 shadow-sm">
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                 Guest Name
@@ -312,7 +467,7 @@ export const DemoCustomerView: React.FC = () => {
     );
   }
 
-  // 4. Stage: Order Flying / Kitchen Cooking / Waiter Serving (Live Order Tracking)
+  // 4. Stage: Order Flying / Kitchen Cooking / Waiter Serving (Live Order Tracking matching OrderTracking.tsx)
   if (
     workflowStage === 'order_flying' ||
     workflowStage === 'kitchen_cooking' ||
@@ -339,7 +494,7 @@ export const DemoCustomerView: React.FC = () => {
         {/* Status Animation Card */}
         <div className="my-auto py-3 space-y-3 flex-1 flex flex-col justify-center">
           <div className="p-4 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl relative overflow-hidden text-center">
-            {/* Animated Glow */}
+            {/* Animated Icon */}
             <div className="w-14 h-14 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-2 shadow-lg">
               {isReadyOrServing ? (
                 <Bell className="w-7 h-7 text-amber-400 animate-bounce" />
@@ -357,7 +512,7 @@ export const DemoCustomerView: React.FC = () => {
             </h3>
             <p className="text-xs text-slate-400 mt-0.5 max-w-xs mx-auto">
               {isReadyOrServing
-                ? 'Our floor waiter is bringing your hot plates to Table 1 now.'
+                ? 'Floor staff is bringing hot dishes to Table 1 now.'
                 : 'Watch the Kitchen KDS panel on the right start cooking!'}
             </p>
 
@@ -400,7 +555,7 @@ export const DemoCustomerView: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Waiter Requests inside customer phone */}
+          {/* Quick Staff Calls inside customer phone */}
           <div className="grid grid-cols-3 gap-2">
             <button
               onClick={() => handleRequestService('water')}
@@ -447,7 +602,7 @@ export const DemoCustomerView: React.FC = () => {
     );
   }
 
-  // 5. Stage: Order Completed (Thermal Receipt & Restart Demo)
+  // 5. Stage: Order Completed (Thermal Receipt & Restart Demo matching Receipt.tsx)
   if (workflowStage === 'order_completed') {
     return (
       <div className="w-full h-full bg-slate-900 text-slate-900 flex flex-col justify-between p-4 overflow-y-auto">
@@ -549,7 +704,7 @@ export const DemoCustomerView: React.FC = () => {
     );
   }
 
-  // 6. Stage: Menu Browsing (Default customer menu view matching Royal_Spice_Bistro.html)
+  // 6. Stage: Menu Browsing (EXACT layout matching Menu.tsx)
   const filteredCategories = categories.map((cat) => ({
     ...cat,
     items: cat.items.filter((item) => {
@@ -558,103 +713,124 @@ export const DemoCustomerView: React.FC = () => {
       const matchDietary = dietaryFilter === 'all' ? true : item.dietary_type === dietaryFilter;
       return matchSearch && matchDietary;
     })
-  })).filter((cat) => selectedCategory === 'all' || cat.id === selectedCategory || cat.items.length > 0);
+  })).filter((cat) => cat.items.length > 0);
 
   return (
     <div className="w-full h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between relative overflow-hidden select-none">
-      {/* Top Royal Spice Header */}
-      <div className="p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm shrink-0">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <h2 className="text-sm font-black tracking-tight text-slate-900 dark:text-white">
-                Royal Spice Bistro
-              </h2>
+      {/* Top Header - EXACT layout from Menu.tsx */}
+      <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 shrink-0">
+        <div className="px-3 h-12 flex items-center justify-between">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center font-black text-white text-xs shrink-0 shadow-sm">
+              RS
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">
-              Table 1 • Live Digital Menu
-            </p>
+            <div className="min-w-0">
+              <h1 className="font-bold text-xs leading-tight text-slate-900 dark:text-white truncate">
+                Royal Spice Bistro
+              </h1>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Table 1
+                </span>
+                <span className="text-[10px] text-slate-400">• Fine Dining</span>
+              </div>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5">
+            {/* Call Staff Quick Action from Menu.tsx */}
             <button
-              onClick={() => handleRequestService('water')}
-              className="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-bold flex items-center gap-1 hover:bg-sky-500/20"
-              title="Request Water Bottle"
+              onClick={() => setIsCallingStaffModal(true)}
+              className="p-1.5 px-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[10px] font-semibold flex items-center gap-1"
+              title="Call staff / Request service"
             >
-              <Droplets className="w-3.5 h-3.5" />
-              <span>Water</span>
-            </button>
-            <button
-              onClick={() => handleRequestService('waiter')}
-              className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold flex items-center gap-1 hover:bg-rose-500/20"
-              title="Call Waiter"
-            >
-              <Bell className="w-3.5 h-3.5" />
-              <span>Waiter</span>
+              <Bell className="w-3 h-3 text-amber-500" />
+              <span>Call Staff</span>
             </button>
           </div>
         </div>
 
-        {/* Search bar */}
-        <div className="mt-2 relative">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search dishes, drinks..."
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border-none text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-1 focus:ring-rose-500"
-          />
+        {/* Search Bar & Dietary Filters (single compact row) from Menu.tsx */}
+        <div className="px-3 pb-2 flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search dishes, drinks..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-slate-100 dark:bg-slate-800/80 border-none rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:ring-1 focus:ring-rose-500"
+            />
+          </div>
+
+          <div className="flex items-center gap-1 text-[11px] font-semibold shrink-0">
+            <button
+              onClick={() => setDietaryFilter('all')}
+              className={`px-2 py-1 rounded-lg transition-all ${
+                dietaryFilter === 'all'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setDietaryFilter('veg')}
+              title="Pure Veg"
+              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all border ${
+                dietaryFilter === 'veg'
+                  ? 'bg-emerald-600 border-emerald-600'
+                  : 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/40'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full ${dietaryFilter === 'veg' ? 'bg-white' : 'bg-emerald-500'}`} />
+            </button>
+            <button
+              onClick={() => setDietaryFilter('non_veg')}
+              title="Non-Veg"
+              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all border ${
+                dietaryFilter === 'non_veg'
+                  ? 'bg-rose-600 border-rose-600'
+                  : 'bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/40'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full ${dietaryFilter === 'non_veg' ? 'bg-white' : 'bg-rose-500'}`} />
+            </button>
+          </div>
         </div>
 
-        {/* Dietary Filter Pills */}
-        <div className="flex items-center gap-1.5 mt-2 overflow-x-auto pb-0.5 scrollbar-none">
-          <button
-            onClick={() => setDietaryFilter('all')}
-            className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-all ${
-              dietaryFilter === 'all'
-                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            All Items
-          </button>
-          <button
-            onClick={() => setDietaryFilter('veg')}
-            className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-all flex items-center gap-1 ${
-              dietaryFilter === 'veg'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-            }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            Pure Veg
-          </button>
-          <button
-            onClick={() => setDietaryFilter('non_veg')}
-            className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 transition-all flex items-center gap-1 ${
-              dietaryFilter === 'non_veg'
-                ? 'bg-rose-600 text-white'
-                : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
-            }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-            Non-Veg
-          </button>
+        {/* Category Scroll Tabs from Menu.tsx */}
+        <div className="px-3 flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none border-t border-slate-100 dark:border-slate-800/60 pt-1.5">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => {
+                setActiveCategoryId(cat.id);
+                const el = document.getElementById(`cat_${cat.id}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 transition-all ${
+                activeCategoryId === cat.id
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
         </div>
-      </div>
+      </header>
 
       {/* Service Request Banner if triggered */}
       {serviceNotice && (
-        <div className="bg-emerald-500 text-white text-[11px] font-bold py-1 px-3 text-center shadow-md animate-fade-in shrink-0">
+        <div className="bg-emerald-600 text-white text-[11px] font-bold py-1 px-3 text-center shadow-md animate-fade-in shrink-0">
           {serviceNotice}
         </div>
       )}
 
-      {/* Menu Categories and Items Scroll matching Royal_Spice_Bistro.html */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-4">
+      {/* Menu Categories and CategoryRows from Menu.tsx */}
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
         {isLoadingMenu ? (
           <div className="text-center py-12 text-slate-400">
             <div className="w-8 h-8 border-2 border-rose-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
@@ -665,88 +841,35 @@ export const DemoCustomerView: React.FC = () => {
             {menuError}
           </div>
         ) : (
-          filteredCategories.map((category) => (
-            <div key={category.id} className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                  {category.name}
-                </h3>
-                <span className="text-[10px] text-slate-400 font-bold">
-                  {category.items.length} dishes
+          filteredCategories.map((cat) => (
+            <section
+              key={cat.id}
+              id={`cat_${cat.id}`}
+              className="space-y-2.5 scroll-mt-28"
+            >
+              <div className="flex items-end justify-between">
+                <div>
+                  <h2 className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    {cat.name}
+                  </h2>
+                  {cat.description && (
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">{cat.description}</p>
+                  )}
+                </div>
+                <span className="text-[10px] font-semibold text-slate-400 shrink-0 ml-2">
+                  {cat.items.length} {cat.items.length === 1 ? 'item' : 'items'}
                 </span>
               </div>
 
-              {/* Grid of Dishes */}
-              <div className="grid grid-cols-1 gap-2.5">
-                {category.items.map((item) => (
-                  <div
-                    key={item.id}
-                    onClick={() => setActiveModalItem(item)}
-                    className="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-rose-500/40 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition-all hover:shadow-md active:scale-[0.99]"
-                  >
-                    {/* Item Details */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`w-2 h-2 rounded-full shrink-0 ${
-                            item.dietary_type === 'non_veg' ? 'bg-rose-500' : 'bg-emerald-500'
-                          }`}
-                        />
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                          {item.name}
-                        </h4>
-                      </div>
-                      {item.description && (
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">
-                          {item.description}
-                        </p>
-                      )}
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-xs font-mono font-black text-slate-900 dark:text-white">
-                          ₹{item.base_price_paise / 100}
-                        </span>
-                        {item.variants && item.variants.length > 0 && (
-                          <span className="text-[9px] text-rose-500 font-bold uppercase tracking-wider">
-                            Customizable
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Thumbnail & Add Button */}
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
-                      {item.image_url ? (
-                        <img
-                          src={item.image_url}
-                          alt={item.name}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <UtensilsCrossed className="w-6 h-6 text-slate-300 dark:text-slate-600" />
-                        </div>
-                      )}
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveModalItem(item);
-                        }}
-                        className="absolute bottom-1 right-1 px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[10px] shadow-md flex items-center gap-0.5"
-                      >
-                        <Plus className="w-2.5 h-2.5" /> ADD
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <CategoryRow items={cat.items} onSelect={setSelectedItem} />
+            </section>
           ))
         )}
       </div>
 
-      {/* Floating View Cart Bar */}
+      {/* Floating Bottom Cart Pill from Menu.tsx */}
       {cartCount > 0 && (
-        <div className="p-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 sticky bottom-0 z-20 shadow-xl shrink-0">
+        <div className="p-2.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 sticky bottom-0 z-20 shadow-xl shrink-0">
           <button
             onClick={() => setWorkflowStage('cart_view')}
             className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white rounded-2xl font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-600/30 transition-all"
@@ -755,7 +878,7 @@ export const DemoCustomerView: React.FC = () => {
               <span className="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-black">
                 {cartCount}
               </span>
-              <span>View Cart</span>
+              <span>View Order</span>
             </div>
             <div className="flex items-center gap-1 font-mono font-black">
               <span>₹{grandTotalPaise / 100}</span>
@@ -765,11 +888,57 @@ export const DemoCustomerView: React.FC = () => {
         </div>
       )}
 
+      {/* Call Staff Quick Modal */}
+      {isCallingStaffModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end justify-center animate-fade-in">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-t-3xl p-4 space-y-3 border-t border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <h3 className="text-xs font-black text-slate-900 dark:text-white">Call Staff to Table 1</h3>
+              <button
+                onClick={() => setIsCallingStaffModal(false)}
+                className="p-1 rounded-full text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                onClick={() => handleRequestService('water')}
+                className="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/40 text-center text-sky-700 dark:text-sky-300 hover:scale-105 transition-all"
+              >
+                <Droplets className="w-5 h-5 mx-auto mb-1 text-sky-500" />
+                <span className="text-[11px] font-bold block">Water</span>
+                <span className="text-[9px] text-slate-400">Bottle</span>
+              </button>
+
+              <button
+                onClick={() => handleRequestService('waiter')}
+                className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-center text-rose-700 dark:text-rose-300 hover:scale-105 transition-all"
+              >
+                <Bell className="w-5 h-5 mx-auto mb-1 text-rose-500" />
+                <span className="text-[11px] font-bold block">Waiter</span>
+                <span className="text-[9px] text-slate-400">Service</span>
+              </button>
+
+              <button
+                onClick={() => handleRequestService('bill')}
+                className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-center text-emerald-700 dark:text-emerald-300 hover:scale-105 transition-all"
+              >
+                <Receipt className="w-5 h-5 mx-auto mb-1 text-emerald-500" />
+                <span className="text-[11px] font-bold block">Bill</span>
+                <span className="text-[9px] text-slate-400">Settle</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Customization Modal */}
-      {activeModalItem && (
+      {selectedItem && (
         <DemoItemModal
-          item={activeModalItem}
-          onClose={() => setActiveModalItem(null)}
+          item={selectedItem}
+          onClose={() => setSelectedItem(null)}
           onAddToCart={(item, variant, modifiers) => {
             addToCart(item, variant, modifiers);
           }}

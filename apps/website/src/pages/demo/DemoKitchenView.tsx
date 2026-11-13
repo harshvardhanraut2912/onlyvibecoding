@@ -9,15 +9,17 @@ import {
   VolumeX, 
   Utensils, 
   Sparkles,
-  ArrowRight
+  RefreshCw,
+  LogOut
 } from 'lucide-react';
 import { useDemo } from './DemoContext.js';
+import { ThemeToggle } from '../../components/ThemeToggle.js';
 
 export const DemoKitchenView: React.FC = () => {
   const { kitchenTickets, markTicketStatus } = useDemo();
   const [filter, setFilter] = useState<'all' | 'new' | 'preparing'>('all');
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [elapsedSeconds, setElapsedSeconds] = useState(15);
+  const [elapsedSeconds, setElapsedSeconds] = useState(25);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -50,186 +52,223 @@ export const DemoKitchenView: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full min-h-[580px] bg-slate-950 text-slate-100 flex flex-col justify-between p-4 sm:p-6 overflow-y-auto">
-      {/* KDS Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-black">
-            <ChefHat className="w-6 h-6" />
+    <div className="w-full h-full min-h-[580px] bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col justify-between p-3 sm:p-5 overflow-y-auto select-none">
+      {/* Top Header - EXACT style from KitchenKDS.tsx */}
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-sm shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center font-bold shrink-0">
+            <ChefHat className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-black text-white">Kitchen Display System (KDS)</h2>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
+          <div className="min-w-0">
+            <h1 className="text-sm font-bold leading-tight text-slate-900 dark:text-white flex items-center gap-2 truncate">
+              Kitchen Display System (KDS)
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Live Station
               </span>
-            </div>
-            <p className="text-xs text-slate-400">
+            </h1>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
               Station: Main Hot Kitchen • Royal Spice Bistro
             </p>
           </div>
         </div>
 
-        {/* Filters and Sound toggle */}
+        {/* Filters and Controls from KitchenKDS.tsx */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs">
+          {/* Filter Pills */}
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
             <button
               onClick={() => setFilter('all')}
-              className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                filter === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
+                filter === 'all'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               All ({kitchenTickets.length})
             </button>
             <button
               onClick={() => setFilter('new')}
-              className={`px-3 py-1 rounded-lg font-bold transition-all flex items-center gap-1 ${
-                filter === 'new' ? 'bg-amber-500/20 text-amber-400 shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`px-2.5 py-1 rounded-lg font-semibold transition-all flex items-center gap-1 ${
+                filter === 'new'
+                  ? 'bg-amber-500 text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               New ({newCount})
             </button>
             <button
               onClick={() => setFilter('preparing')}
-              className={`px-3 py-1 rounded-lg font-bold transition-all flex items-center gap-1 ${
-                filter === 'preparing' ? 'bg-indigo-500/20 text-indigo-400 shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`px-2.5 py-1 rounded-lg font-semibold transition-all flex items-center gap-1 ${
+                filter === 'preparing'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Cooking ({preparingCount})
             </button>
           </div>
 
+          {/* Chime toggle button from KitchenKDS.tsx */}
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className={`p-2 rounded-xl border transition-colors ${
+            className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors ${
               soundEnabled
-                ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-                : 'bg-slate-900 border-slate-800 text-slate-500'
+                ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-300 dark:border-slate-700'
             }`}
-            title={soundEnabled ? 'Sarvam AI Voice Audio Enabled' : 'Muted'}
+            title={soundEnabled ? 'Chime on' : 'Muted'}
           >
             {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            <span className="hidden sm:inline text-[11px]">{soundEnabled ? 'Chime' : 'Mute'}</span>
           </button>
+
+          {/* Bright/Dark Mode Toggle */}
+          <ThemeToggle />
         </div>
-      </div>
+      </header>
 
       {/* Main Ticket Area */}
-      <div className="flex-1 py-6">
+      <div className="flex-1 py-5">
         {kitchenTickets.length === 0 ? (
-          <div className="h-full min-h-[320px] flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-slate-800/80 rounded-3xl bg-slate-900/20">
-            <div className="w-16 h-16 rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 mb-3 shadow-inner">
-              <Utensils className="w-8 h-8 opacity-40" />
-            </div>
-            <h3 className="text-sm font-bold text-slate-300">No Active Kitchen Tickets</h3>
-            <p className="text-xs text-slate-500 max-w-sm mt-1">
-              Add food items from the Customer Phone on the left and complete checkout. A physical-style kitchen ticket will print here in real time.
+          <div className="h-full min-h-[300px] flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-slate-300 dark:border-slate-800 rounded-3xl bg-white/50 dark:bg-slate-900/20">
+            <Utensils className="w-14 h-14 mb-3 text-slate-300 dark:text-slate-700" />
+            <h2 className="text-base font-bold text-slate-700 dark:text-slate-300">No Pending Kitchen Tickets</h2>
+            <p className="text-xs text-slate-500 mt-1 max-w-sm">
+              Incoming customer orders from Table 1 phone will appear with physical tickets and chime here in real time.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
-            {visibleTickets.map((ticket) => {
-              const isNew = ticket.ticket_status === 'new';
-              const isPreparing = ticket.ticket_status === 'preparing';
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-3 items-start">
+            {visibleTickets.map((t, ti) => {
+              const isNew = t.ticket_status === 'new';
+              const accent = isNew ? '#f59e0b' : '#6366f1';
+              const tilt = ((ti * 7) % 5 - 2) * 0.25;
 
               return (
                 <div
-                  key={ticket.ticket_id}
-                  className="relative group transition-all duration-300 hover:-translate-y-1"
+                  key={t.ticket_id}
+                  className="kds-bill relative w-full max-w-[20rem] mx-auto sm:max-w-none transition-all duration-300 hover:-translate-y-1"
+                  style={{ transform: `rotate(${tilt}deg)` }}
                 >
-                  {/* Binder Clip Graphic */}
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 w-12 h-6 bg-slate-700 rounded-md border border-slate-600 shadow-md flex items-center justify-center">
-                    <div className="w-6 h-1.5 bg-slate-900 rounded-full" />
-                  </div>
+                  {/* Real 3D SVG Binder Clip - EXACT code from KitchenKDS.tsx */}
+                  <svg
+                    viewBox="0 0 64 44"
+                    className="absolute -top-[18px] sm:-top-[22px] left-1/2 -translate-x-1/2 z-20 w-12 h-[32px] sm:w-[60px] sm:h-[40px] drop-shadow-md pointer-events-none"
+                    aria-hidden
+                  >
+                    <defs>
+                      <linearGradient id="kdsClipBodyDemo" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#475569" />
+                        <stop offset="55%" stopColor="#1e293b" />
+                        <stop offset="100%" stopColor="#0f172a" />
+                      </linearGradient>
+                    </defs>
+                    {/* wire handles */}
+                    <path d="M15 18 C9 2 21 -1 23 16" fill="none" stroke="#cbd5e1" strokeWidth="2.6" strokeLinecap="round" />
+                    <path d="M49 18 C55 2 43 -1 41 16" fill="none" stroke="#cbd5e1" strokeWidth="2.6" strokeLinecap="round" />
+                    {/* body */}
+                    <path d="M6 16 H58 L55 40 H9 Z" fill="url(#kdsClipBodyDemo)" />
+                    <path d="M6 16 H58" stroke="#64748b" strokeWidth="1.5" />
+                    <rect x="14" y="22" width="36" height="3" rx="1.5" fill="#fff" opacity="0.14" />
+                  </svg>
 
                   {/* Bill Container */}
-                  <div className="bg-[#fffdf8] text-slate-950 rounded-2xl shadow-2xl border-t-4 border-amber-500 overflow-hidden font-sans">
-                    {/* Bill Header */}
-                    <div className="p-4 bg-[#fcf9ee] border-b border-dashed border-slate-300">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
-                            Ticket #{ticket.ticket_number}
-                          </span>
-                          <h4 className="text-lg font-black text-slate-900 leading-none mt-0.5">
-                            Table {ticket.table_number}
-                          </h4>
-                        </div>
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 ${
-                            isNew
-                              ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                              : 'bg-indigo-100 text-indigo-800 border border-indigo-200'
-                          }`}
-                        >
-                          {isNew ? <BellRing className="w-3 h-3" /> : <Flame className="w-3 h-3 text-indigo-600" />}
-                          {isNew ? 'New Order' : 'In Preparation'}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs font-mono text-slate-500 mt-2 pt-2 border-t border-slate-200/60">
-                        <span className="flex items-center gap-1 font-bold">
-                          <Clock className="w-3 h-3 text-slate-400" />
-                          {formatElapsed(elapsedSeconds)}
-                        </span>
-                        <span className="font-semibold text-slate-600 uppercase text-[10px]">
-                          {ticket.order_type === 'dine_in' ? 'Dine-In' : 'Takeaway'} • Round {ticket.round_number}
-                        </span>
-                      </div>
-
-                      {ticket.order_notes && (
-                        <div className="mt-2 p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold">
-                          Note: {ticket.order_notes}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Order Items List */}
-                    <div className="p-4 space-y-2.5 max-h-60 overflow-y-auto">
-                      {ticket.items.map((item, idx) => (
-                        <div key={idx} className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2 last:border-none last:pb-0">
-                          <div className="flex items-start gap-2">
-                            <span className="w-5 h-5 rounded-md bg-slate-900 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                              {item.quantity}
-                            </span>
-                            <div>
-                              <p className="text-xs font-black text-slate-900 leading-tight">
-                                {item.name_snapshot}
-                              </p>
-                              {item.variant_name_snapshot && (
-                                <p className="text-[10px] text-slate-500 font-medium">
-                                  {item.variant_name_snapshot}
-                                </p>
-                              )}
-                              {item.modifiers && item.modifiers.length > 0 && (
-                                <p className="text-[10px] text-slate-400">
-                                  +{item.modifiers.map((m) => m.name).join(', ')}
-                                </p>
-                              )}
+                  <div style={{ filter: 'drop-shadow(0 10px 16px rgba(15,23,42,0.22))' }}>
+                    <div
+                      className="relative text-slate-900 flex flex-col rounded-t-xl overflow-hidden font-sans"
+                      style={{ background: '#fffdf6', borderTop: `5px solid ${accent}` }}
+                    >
+                      {/* Ticket Header */}
+                      <div className="px-4 pt-6 pb-3 border-b border-dashed border-slate-300">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-400">
+                              Kitchen order
+                            </div>
+                            <div className="text-xl font-black font-mono leading-none mt-1">
+                              #{t.ticket_number}
                             </div>
                           </div>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1 ${
+                              isNew ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800'
+                            }`}
+                          >
+                            {isNew ? <BellRing className="w-3 h-3" /> : <Flame className="w-3 h-3" />}
+                            {isNew ? 'New' : 'Cooking'}
+                          </span>
                         </div>
-                      ))}
-                    </div>
 
-                    {/* Action Footer */}
-                    <div className="p-3 bg-slate-50 border-t border-slate-200">
-                      {isNew ? (
-                        <button
-                          onClick={() => handleStartCooking(ticket.ticket_id)}
-                          className="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
-                        >
-                          <Flame className="w-4 h-4" />
-                          <span>Start Cooking</span>
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => handleMarkReady(ticket.ticket_id)}
-                          className="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
-                        >
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Mark Food Ready to Serve</span>
-                        </button>
-                      )}
+                        <div className="mt-3 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="px-3 py-1 rounded-lg text-xs font-black bg-slate-900 text-white">
+                              Table {t.table_number}
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-500">
+                              Round {t.round_number}
+                            </span>
+                          </div>
+                          <span className="flex items-center gap-1 text-xs font-black font-mono px-2 py-1 rounded-lg bg-slate-100 text-slate-700">
+                            <Clock className="w-3 h-3 text-slate-400" />
+                            {formatElapsed(elapsedSeconds)}
+                          </span>
+                        </div>
+
+                        {t.order_notes && (
+                          <div className="mt-2 p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold">
+                            Note: {t.order_notes}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Items List */}
+                      <div className="p-4 space-y-2 max-h-56 overflow-y-auto">
+                        {t.items.map((it, idx) => (
+                          <div key={idx} className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2 last:border-none last:pb-0">
+                            <div className="flex items-start gap-2">
+                              <span className="w-5 h-5 rounded-md bg-slate-900 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                                {it.quantity}
+                              </span>
+                              <div>
+                                <p className="text-xs font-black text-slate-900 leading-tight">
+                                  {it.name_snapshot}
+                                </p>
+                                {it.variant_name_snapshot && (
+                                  <p className="text-[10px] text-slate-500 font-medium">
+                                    {it.variant_name_snapshot}
+                                  </p>
+                                )}
+                                {it.modifiers && it.modifiers.length > 0 && (
+                                  <p className="text-[10px] text-slate-400">
+                                    +{it.modifiers.map((m) => m.name).join(', ')}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Action Button Footer */}
+                      <div className="p-3 bg-slate-50 border-t border-slate-200">
+                        {isNew ? (
+                          <button
+                            onClick={() => handleStartCooking(t.ticket_id)}
+                            className="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all"
+                          >
+                            <Flame className="w-4 h-4" />
+                            <span>Start Cooking</span>
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleMarkReady(t.ticket_id)}
+                            className="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all"
+                          >
+                            <CheckCircle2 className="w-4 h-4" />
+                            <span>Mark Food Ready to Serve</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -240,8 +279,8 @@ export const DemoKitchenView: React.FC = () => {
       </div>
 
       {/* Footer Info */}
-      <div className="pt-4 border-t border-slate-800 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <span>⚡ Synchronized in-memory with Customer Phone &amp; Waiter Floor</span>
+      <div className="pt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span>⚡ Synchronized in-memory with Table 1 and Waiter Floor</span>
         <span className="font-mono text-[11px] text-slate-400">
           Status: {kitchenTickets.length} active ticket(s)
         </span>

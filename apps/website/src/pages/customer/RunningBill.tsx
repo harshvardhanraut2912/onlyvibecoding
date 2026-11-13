@@ -5,6 +5,7 @@ import { customerApi } from '../../services/api.js';
 import { useCart } from '../../context/CartContext.js';
 import { useTenant } from '../../context/TenantContext.js';
 import { ReceiptModal } from '../../components/ReceiptModal.js';
+import { startPolling } from '../../utils/poll.js';
 
 // Same 5-step lifecycle as the order tracking page
 const PROGRESS_STEPS = ['Placed', 'Accepted', 'Preparing', 'Ready', 'Served'];
@@ -38,7 +39,7 @@ export const CustomerRunningBill: React.FC = () => {
       return;
     }
 
-    customerApi.getSessionBill(tableContext.sessionId)
+    return customerApi.getSessionBill(tableContext.sessionId)
       .then((data) => {
         setBillRecord(data.bill);
         setBillData(data.summary);
@@ -56,8 +57,7 @@ export const CustomerRunningBill: React.FC = () => {
 
   useEffect(() => {
     loadBill();
-    const interval = setInterval(loadBill, 4000);
-    return () => clearInterval(interval);
+    return startPolling(loadBill, 6000);
   }, [tableContext.sessionId]);
 
   const handleRequestBill = () => {

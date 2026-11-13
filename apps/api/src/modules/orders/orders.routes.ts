@@ -228,12 +228,24 @@ export async function createOrderService(params: {
     let orderSubtotalPaise = 0;
     const preparedItems: any[] = [];
 
+    // Batched lookups (was 2-3 sequential DB round trips PER cart item)
+    const allItemIds = [...new Set(items.map((i: any) => i.menu_item_id))];
+    const allVariantIds = [...new Set(items.map((i: any) => i.variant_id).filter(Boolean))];
+    const allModIds = [...new Set(items.flatMap((i: any) => i.modifier_ids || []))];
+    const itemRows = await client.query(`SELECT * FROM menu_items WHERE id = ANY($1) AND restaurant_id = $2`, [allItemIds, restaurantId]);
+    const variantRows = allVariantIds.length
+      ? await client.query(`SELECT * FROM menu_variants WHERE id = ANY($1) AND is_available = true`, [allVariantIds])
+      : { rows: [] as any[] };
+    const modRows = allModIds.length
+      ? await client.query(`SELECT * FROM modifiers WHERE id = ANY($1) AND restaurant_id = $2 AND is_available = true`, [allModIds, restaurantId])
+      : { rows: [] as any[] };
+    const itemMap = new Map<string, any>(itemRows.rows.map((r: any) => [r.id, r]));
+    const variantMap = new Map<string, any>(variantRows.rows.map((r: any) => [r.id, r]));
+    const modMap = new Map<string, any>(modRows.rows.map((r: any) => [r.id, r]));
+
     for (const itemInput of items) {
       // Query item
-      const itemDb = await client.query(
-        `SELECT * FROM menu_items WHERE id = $1 AND restaurant_id = $2`,
-        [itemInput.menu_item_id, restaurantId]
-      );
+      const itemDb = { rows: itemMap.has(itemInput.menu_item_id) ? [itemMap.get(itemInput.menu_item_id)] : [] };
 
       if (itemDb.rows.length === 0) {
         throw new Error(`Menu item not found: ${itemInput.menu_item_id}`);
@@ -249,10 +261,8 @@ export async function createOrderService(params: {
 
       // Check variant if specified
       if (itemInput.variant_id) {
-        const variantDb = await client.query(
-          `SELECT * FROM menu_variants WHERE id = $1 AND menu_item_id = $2 AND is_available = true`,
-          [itemInput.variant_id, item.id]
-        );
+        const v = variantMap.get(itemInput.variant_id);
+        const variantDb = { rows: v && v.menu_item_id === item.id ? [v] : [] };
 
         if (variantDb.rows.length === 0) {
           throw new Error(`Variant not found or unavailable for item: ${item.name}`);
@@ -265,10 +275,7 @@ export async function createOrderService(params: {
       const preparedModifiers: any[] = [];
       if (itemInput.modifier_ids && itemInput.modifier_ids.length > 0) {
         for (const modId of itemInput.modifier_ids) {
-          const modDb = await client.query(
-            `SELECT * FROM modifiers WHERE id = $1 AND restaurant_id = $2 AND is_available = true`,
-            [modId, restaurantId]
-          );
+          const modDb = { rows: modMap.has(modId) ? [modMap.get(modId)] : [] };
           if (modDb.rows.length > 0) {
             const mod = modDb.rows[0];
             unitPricePaise += mod.price_paise;

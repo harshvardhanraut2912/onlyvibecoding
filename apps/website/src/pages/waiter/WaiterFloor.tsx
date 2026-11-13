@@ -31,6 +31,7 @@ import { VoiceToggle } from '../../components/VoiceToggle.js';
 import { useVoiceAnnouncer } from '../../hooks/useVoiceAnnouncer.js';
 import { usePwaInstall } from '../../hooks/usePwaInstall.js';
 import { waiterRequestAnnouncement, orderReadyAnnouncement } from '../../utils/announcements.js';
+import { startPolling } from '../../utils/poll.js';
 
 const formatTableNumber = (val?: string | null) => val ? String(val).replace(/^T-0?/, '') : '';
 
@@ -155,8 +156,7 @@ export const WaiterFloor: React.FC<WaiterFloorProps> = ({ embedded = false }) =>
 
   useEffect(() => {
     loadData();
-    const interval = setInterval(loadData, 4000);
-    return () => clearInterval(interval);
+    return startPolling(loadData, 5000);
   }, []);
 
   // ---- Live view of the selected table (updates with every poll) ----

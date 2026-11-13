@@ -2,12 +2,39 @@ import { Request, Response, NextFunction } from 'express';
 import { query } from '../db/index.js';
 import { Restaurant, RestaurantSettings } from '../types/index.js';
 
+// ---- In-memory tenant cache (per warm serverless instance) ----------------
+// Tenant + settings rarely change. Without this, EVERY request (including the 4s polling
+// calls) spent 3-4 sequential database round trips just to find out which restaurant it is.
+const TENANT_TTL_MS = 30_000;
+const tenantCache = new Map<string, { at: number; restaurant: Restaurant; settings: RestaurantSettings }>();
+
+export function clearTenantCache(): void {
+  tenantCache.clear();
+}
+
 export async function resolveTenant(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const customId = req.headers['x-restaurant-id'] as string;
     const customSlug = (req.headers['x-restaurant-slug'] || req.query.resto) as string;
     const hostHeader = (req.headers['x-forwarded-host'] || req.headers.host || req.hostname || '') as string;
     const hostClean = hostHeader.split(':')[0].toLowerCase();
+
+    // Fast path: serve tenant + settings from memory
+    const cacheKey = `${hostClean}|${customSlug || ''}|${customId || ''}`;
+    const hit = tenantCache.get(cacheKey);
+    if (hit && Date.now() - hit.at < TENANT_TTL_MS) {
+      if (hit.restaurant.status === 'suspended') {
+        res.status(403).json({
+          error: 'RESTAURANT_SUSPENDED',
+          message: `Service for "${hit.restaurant.name}" is temporarily suspended. Please contact management.`
+        });
+        return;
+      }
+      req.restaurant = hit.restaurant;
+      req.restaurantSettings = hit.settings;
+      next();
+      return;
+    }
 
     let restaurant: Restaurant | null = null;
 
@@ -114,6 +141,7 @@ export async function resolveTenant(req: Request, res: Response, next: NextFunct
       loyalty_earn_ratio: 1.0
     };
 
+    tenantCache.set(cacheKey, { at: Date.now(), restaurant, settings: req.restaurantSettings as RestaurantSettings });
     next();
   } catch (err: any) {
     console.error('Tenant resolution error:', err);

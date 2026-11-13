@@ -21,6 +21,7 @@ import { ThemeToggle } from '../../components/ThemeToggle.js';
 import { VoiceToggle } from '../../components/VoiceToggle.js';
 import { useVoiceAnnouncer } from '../../hooks/useVoiceAnnouncer.js';
 import { kitchenOrderAnnouncement } from '../../utils/announcements.js';
+import { startPolling } from '../../utils/poll.js';
 
 export interface KitchenKDSProps {
   embedded?: boolean;
@@ -124,8 +125,7 @@ export const KitchenKDS: React.FC<KitchenKDSProps> = ({ embedded = false }) => {
 
   useEffect(() => {
     loadTickets();
-    const interval = setInterval(loadTickets, 3500);
-    return () => clearInterval(interval);
+    return startPolling(loadTickets, 5000);
   }, [lastTicketCount]);
 
   const handleUpdateStatus = async (ticketId: string, status: 'acknowledged' | 'preparing' | 'ready') => {

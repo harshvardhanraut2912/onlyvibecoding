@@ -19,6 +19,7 @@ import {
 import { customerApi } from '../../services/api.js';
 import { useTenant } from '../../context/TenantContext.js';
 import { ReceiptModal } from '../../components/ReceiptModal.js';
+import { startPolling } from '../../utils/poll.js';
 
 export const CustomerOrderTracking: React.FC = () => {
   const { orderId } = useParams();
@@ -57,7 +58,7 @@ export const CustomerOrderTracking: React.FC = () => {
       return;
     }
 
-    customerApi.getOrder(orderId, token)
+    return customerApi.getOrder(orderId, token)
       .then((data) => {
         setOrder(data.order);
       })
@@ -71,9 +72,8 @@ export const CustomerOrderTracking: React.FC = () => {
 
   useEffect(() => {
     fetchOrder();
-    // Poll every 4 seconds for status updates
-    const interval = setInterval(fetchOrder, 4000);
-    return () => clearInterval(interval);
+    // Poll for status updates (no overlapping requests, paused when tab hidden)
+    return startPolling(fetchOrder, 6000);
   }, [orderId, token]);
 
   const openCallWaiterOverlay = () => {

@@ -41,11 +41,18 @@ export const DemoWaiterView: React.FC = () => {
     addWaterBottleToTable,
     resetTable,
     categories,
-    isLoadingMenu
+    isLoadingMenu,
+    setWaiterTableOpen
   } = useDemo();
 
   const [activeTab, setActiveTab] = useState<'tables' | 'serve' | 'orders' | 'requests'>('tables');
   const [selectedTable, setSelectedTable] = useState<any | null>(null);
+
+  // Tell the demo context whether a table menu is open (drives the "Mark as Served" hint)
+  useEffect(() => {
+    setWaiterTableOpen(!!selectedTable);
+    return () => setWaiterTableOpen(false);
+  }, [selectedTable, setWaiterTableOpen]);
   const [activeReceipt, setActiveReceipt] = useState<ReceiptData | null>(null);
 
   // Manual POS Order Modal State
@@ -559,6 +566,20 @@ export const DemoWaiterView: React.FC = () => {
               <Plus className="w-4 h-4 text-rose-500" />
               Add Items (Manual Order)
             </button>
+
+            {/* Deliver & Mark Served (shown when the kitchen has marked the food ready) */}
+            {selectedTable.table_number === '1' && demoOrder && (workflowStage === 'waiter_serving' || demoOrder.status === 'ready') && (
+              <button
+                onClick={() => {
+                  markOrderServed(demoOrder.id);
+                  setSelectedTable(null);
+                }}
+                className="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-sky-900/30 active:scale-98 transition-all"
+              >
+                <CheckCircle className="w-4 h-4" />
+                Deliver &amp; Mark Served
+              </button>
+            )}
 
             {/* 2. View Bill / Receipt */}
             {currentTableOrders.length > 0 && (

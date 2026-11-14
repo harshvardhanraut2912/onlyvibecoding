@@ -19,6 +19,28 @@ import { DemoKitchenView } from './DemoKitchenView.js';
 import { DemoWaiterView } from './DemoWaiterView.js';
 import { ThemeToggle } from '../../components/ThemeToggle.js';
 
+/** Animated speaker shown on a tab while that screen is playing audio */
+const AudioBadge: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <span
+    className={`demo-audio-badge pointer-events-none inline-flex items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/50 ${className}`}
+    aria-label="Audio playing"
+    role="img"
+  >
+    <span className="demo-audio-ring" />
+    <span className="demo-audio-emoji">🔊</span>
+  </span>
+);
+
+const DEMO_AUDIO_CSS = `
+@keyframes demoAudioWiggle { 0%,100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.25) rotate(-10deg); } 75% { transform: scale(1.25) rotate(10deg); } }
+@keyframes demoAudioRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes demoHintIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.demo-audio-badge { position: relative; width: 20px; height: 20px; font-size: 11px; line-height: 1; }
+.demo-audio-emoji { position: relative; z-index: 1; display: inline-block; animation: demoAudioWiggle .7s ease-in-out infinite; }
+.demo-audio-ring { position: absolute; inset: 0; border-radius: 9999px; background: #10b981; animation: demoAudioRing 1.1s ease-out infinite; }
+.demo-hint-in { animation: demoHintIn .35s ease-out both; }
+`;
+
 const DemoRestaurantMain: React.FC = () => {
   const {
     kitchenTickets,
@@ -30,7 +52,10 @@ const DemoRestaurantMain: React.FC = () => {
     setDesktopTab,
     flyingCardData,
     restartDemo,
-    workflowStage
+    workflowStage,
+    audioPlaying,
+    hint,
+    dismissHint
   } = useDemo();
 
   const newKitchenCount = kitchenTickets.filter((t) => t.ticket_status === 'new').length;
@@ -56,7 +81,7 @@ const DemoRestaurantMain: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
-              Full End-to-End Simulation: Customer QR ➔ Kitchen KDS ➔ Waiter Floor
+              Full End-to-End Simulation: Customer QR ➔ Kitchen Screen ➔ Waiter Screen
             </p>
           </div>
         </div>
@@ -81,6 +106,33 @@ const DemoRestaurantMain: React.FC = () => {
           </button>
         </div>
       </header>
+
+      <style>{DEMO_AUDIO_CSS}</style>
+
+      {/* SMART HINT (suggestion) - floats above the mobile tab bar / bottom of desktop */}
+      {hint && (
+        <div className="fixed inset-x-4 bottom-28 lg:bottom-8 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 z-50 flex justify-center pointer-events-none">
+          <div className="demo-hint-in pointer-events-auto max-w-sm w-full flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 shadow-2xl shadow-black/40 border border-white/10 dark:border-slate-200 backdrop-blur-md">
+            <span className="text-lg leading-none mt-0.5">💡</span>
+            <p className="flex-1 text-xs font-semibold leading-snug">{hint.text}</p>
+            {hint.targetTab && hint.id === 'switch_tab' && (
+              <button
+                onClick={() => { setMobileTab('kitchen'); setDesktopTab('kitchen'); dismissHint(); }}
+                className="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-black active:scale-95"
+              >
+                Go
+              </button>
+            )}
+            <button
+              onClick={dismissHint}
+              className="shrink-0 w-6 h-6 rounded-full bg-white/10 dark:bg-slate-900/10 text-xs font-black flex items-center justify-center"
+              aria-label="Dismiss hint"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* FLYING ORDER ANIMATION OVERLAY (Toast at Top-Right so it NEVER hides the kitchen tickets) */}
       {flyingCardData && (
@@ -142,7 +194,8 @@ const DemoRestaurantMain: React.FC = () => {
                 }`}
               >
                 <ChefHat className="w-4 h-4" />
-                <span>Kitchen Display (KDS)</span>
+                <span>Kitchen Screen</span>
+                {audioPlaying.kitchen && <AudioBadge />}
                 {newKitchenCount > 0 && (
                   <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                 )}
@@ -157,7 +210,8 @@ const DemoRestaurantMain: React.FC = () => {
                 }`}
               >
                 <Users className="w-4 h-4" />
-                <span>Waiter Floor &amp; POS</span>
+                <span>Waiter Screen</span>
+                {audioPlaying.waiter && <AudioBadge />}
                 {(isReady || pendingRequestsCount > 0) && (
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 )}
@@ -182,80 +236,55 @@ const DemoRestaurantMain: React.FC = () => {
       </main>
 
       {/* MOBILE LAYOUT (< 1024px) */}
-      <main className="lg:hidden flex-1 flex flex-col pb-20">
+      <main className="lg:hidden flex-1 flex flex-col pb-28">
         <div className="flex-1 flex flex-col min-h-[calc(100vh-8rem)]">
           {mobileTab === 'user' && <DemoCustomerView />}
           {mobileTab === 'kitchen' && <DemoKitchenView />}
           {mobileTab === 'waiter' && <DemoWaiterView />}
         </div>
 
-        {/* Fixed Bottom Navigation (Polished sliding pill animated indicator) */}
-        <nav className="fixed bottom-0 inset-x-0 h-16 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 z-40 select-none shadow-[0_-10px_30px_rgba(0,0,0,0.1)] px-1.5 py-1">
-          {/* Animated Sliding Pill Highlight */}
-          <div
-            className="absolute top-1.5 bottom-1.5 rounded-2xl bg-gradient-to-tr from-rose-500/15 via-rose-500/10 to-amber-500/15 dark:from-rose-500/25 dark:via-rose-500/15 dark:to-amber-500/20 border border-rose-500/30 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
-            style={{
-              width: 'calc(33.333% - 8px)',
-              left: mobileTab === 'user' ? '4px' : mobileTab === 'kitchen' ? 'calc(33.333% + 4px)' : 'calc(66.666% + 4px)'
-            }}
-          />
+        {/* Floating Bottom Navigation: rounded pill, hovers over the page with a gap from every edge */}
+        <nav
+          className="fixed inset-x-4 z-40 select-none rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-[0_12px_35px_rgba(0,0,0,0.25)] p-1.5"
+          style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+          aria-label="Demo screens"
+        >
+          <div className="relative grid grid-cols-3">
+            {/* Animated Sliding Pill Highlight */}
+            <div
+              className="absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-tr from-rose-500/20 via-rose-500/10 to-amber-500/20 dark:from-rose-500/30 dark:via-rose-500/15 dark:to-amber-500/25 border border-rose-500/30 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+              style={{ transform: `translateX(${mobileTab === 'user' ? 0 : mobileTab === 'kitchen' ? 100 : 200}%)` }}
+            />
 
-          {/* 1. User Tab */}
-          <button
-            onClick={() => setMobileTab('user')}
-            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
-              mobileTab === 'user'
-                ? 'text-rose-600 dark:text-rose-400 font-black'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
-            }`}
-          >
-            <Smartphone className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'user' ? 'scale-110 -translate-y-0.5 text-rose-600 dark:text-rose-400' : ''}`} />
-            <span className="text-[11px] leading-tight">User Menu</span>
-            {mobileTab === 'user' && (
-              <span className="w-1 h-1 rounded-full bg-rose-600 dark:bg-rose-400 animate-pulse mt-0.5" />
-            )}
-            {notifications.user && (
-              <span className="absolute top-2 right-1/4 w-2 h-2 bg-pink-500 rounded-full animate-ping" />
-            )}
-          </button>
+            {([
+              { key: 'user', label: 'User Screen', Icon: Smartphone, active: 'text-rose-600 dark:text-rose-400', dot: 'bg-rose-600 dark:bg-rose-400' },
+              { key: 'kitchen', label: 'Kitchen Screen', Icon: ChefHat, active: 'text-amber-500', dot: 'bg-amber-500' },
+              { key: 'waiter', label: 'Waiter Screen', Icon: Users, active: 'text-sky-500', dot: 'bg-sky-500' }
+            ] as const).map(({ key, label, Icon, active, dot }) => {
+              const isActive = mobileTab === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setMobileTab(key)}
+                  className={`relative z-10 h-12 rounded-full flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all ${
+                    isActive
+                      ? `${active} font-black`
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
+                  }`}
+                >
+                  <Icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
+                  <span className="text-[10px] leading-tight whitespace-nowrap">{label}</span>
 
-          {/* 2. Kitchen Tab */}
-          <button
-            onClick={() => setMobileTab('kitchen')}
-            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
-              mobileTab === 'kitchen'
-                ? 'text-amber-500 font-black'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
-            }`}
-          >
-            <ChefHat className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'kitchen' ? 'scale-110 -translate-y-0.5 text-amber-500' : ''}`} />
-            <span className="text-[11px] leading-tight">Kitchen KDS</span>
-            {mobileTab === 'kitchen' && (
-              <span className="w-1 h-1 rounded-full bg-amber-500 animate-pulse mt-0.5" />
-            )}
-            {notifications.kitchen && (
-              <span className="absolute top-2 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
-            )}
-          </button>
+                  {audioPlaying[key] && <AudioBadge className="absolute top-0 right-[14%]" />}
 
-          {/* 3. Waiter Tab */}
-          <button
-            onClick={() => setMobileTab('waiter')}
-            className={`flex flex-col items-center justify-center gap-0.5 relative z-10 active:scale-95 transition-all ${
-              mobileTab === 'waiter'
-                ? 'text-sky-500 font-black'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold'
-            }`}
-          >
-            <Users className={`w-5 h-5 transition-transform duration-200 ${mobileTab === 'waiter' ? 'scale-110 -translate-y-0.5 text-sky-500' : ''}`} />
-            <span className="text-[11px] leading-tight">Waiter Floor</span>
-            {mobileTab === 'waiter' && (
-              <span className="w-1 h-1 rounded-full bg-sky-500 animate-pulse mt-0.5" />
-            )}
-            {notifications.waiter && (
-              <span className="absolute top-2 right-1/4 w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
-            )}
-          </button>
+                  {!audioPlaying[key] && notifications[key] && (
+                    <span className="absolute top-1 right-[22%] w-2.5 h-2.5 bg-pink-500 rounded-full shadow-lg shadow-pink-500/50 animate-ping" />
+                  )}
+                  {isActive && !audioPlaying[key] && <span className={`absolute bottom-0.5 w-1 h-1 rounded-full ${dot} animate-pulse`} />}
+                </button>
+              );
+            })}
+          </div>
         </nav>
       </main>
     </div>

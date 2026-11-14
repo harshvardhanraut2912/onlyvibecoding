@@ -174,8 +174,24 @@ interface DemoContextType {
   // Reset entire in-memory demo
   restartDemo: () => void;
 
-  // Voice Announcement Helper (Hindi only)
-  announceSpeech: (text: string) => void;
+  // Voice Announcement Helper (Hindi only). `source` = which screen the audio is "coming from"
+  announceSpeech: (text: string, source?: DemoScreen) => void;
+
+  // Which screens are currently playing audio (drives the speaker animation on tabs)
+  audioPlaying: Record<DemoScreen, boolean>;
+
+  // Smart hint (suggestion) shown to guide the demo viewer
+  hint: DemoHint | null;
+  dismissHint: () => void;
+  // Waiter tells the context a table drawer is open (for the "mark as served" hint)
+  setWaiterTableOpen: (open: boolean) => void;
+}
+
+export type DemoScreen = 'user' | 'kitchen' | 'waiter';
+export interface DemoHint {
+  id: 'start_cooking' | 'switch_tab' | 'mark_served';
+  text: string;
+  targetTab?: DemoScreen;
 }
 
 const DemoContext = createContext<DemoContextType | undefined>(undefined);
@@ -235,7 +251,9 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Voice announcements: ALWAYS call the API (Aditya voice only). No client cache, no browser-voice fallback.
   const currentAudio = useRef<HTMLAudioElement | null>(null);
-  const announceSpeech = useCallback(async (text: string) => {
+  const [audioPlaying, setAudioPlaying] = useState<Record<DemoScreen, boolean>>({ user: false, kitchen: false, waiter: false });
+  const stopAllAudioFlags = () => setAudioPlaying({ user: false, kitchen: false, waiter: false });
+  const announceSpeech = useCallback(async (text: string, source: DemoScreen = 'waiter') => {
     if (!text || typeof window === 'undefined') return;
     try {
       const res = await fetch('/api/v1/tts/demo-speak', {
@@ -253,6 +271,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (currentAudio.current) {
         currentAudio.current.pause();
         currentAudio.current = null;
+        stopAllAudioFlags();
       }
 
       // Convert base64 to Blob URL for instant reliable cross-browser playback
@@ -270,6 +289,14 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const audio = new Audio(audioSrc);
       currentAudio.current = audio;
+      const done = () => {
+        if (currentAudio.current === audio) currentAudio.current = null;
+        setAudioPlaying((prev) => ({ ...prev, [source]: false }));
+      };
+      audio.addEventListener('play', () => setAudioPlaying({ user: false, kitchen: false, waiter: false, [source]: true }));
+      audio.addEventListener('ended', done);
+      audio.addEventListener('pause', done);
+      audio.addEventListener('error', done);
       await audio.play().catch((playErr) => {
         console.warn('Audio play was prevented by browser policy (requires user interaction first):', playErr);
       });
@@ -402,11 +429,11 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Pure Hindi voice announcement once
     if (type === 'water') {
-      announceSpeech('टेबल नंबर एक ने पानी की बोतल मंगवाई है।');
+      announceSpeech('टेबल नंबर एक ने पानी की बोतल मंगवाई है।', 'waiter');
     } else if (type === 'bill') {
-      announceSpeech('टेबल नंबर एक ने बिल मांगा है।');
+      announceSpeech('टेबल नंबर एक ने बिल मांगा है।', 'waiter');
     } else {
-      announceSpeech('टेबल नंबर एक ने वेटर को बुलाया है।');
+      announceSpeech('टेबल नंबर एक ने वेटर को बुलाया है।', 'waiter');
     }
   }, [announceSpeech]);
 
@@ -498,7 +525,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       .map((ci) => `${quantityToHindi(ci.quantity)} ${ci.menuItem.name}`)
       .join(', ');
     const announcement = `टेबल नंबर एक से नया ऑर्डर आया है: ${hindiDishes}।`;
-    announceSpeech(announcement);
+    announceSpeech(announcement, 'kitchen');
 
     // Clear cart
     clearCart();
@@ -534,7 +561,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setServiceRequests((prev) => [newReq, ...prev]);
 
       setNotifications((prev) => ({ ...prev, waiter: true }));
-      announceSpeech('टेबल नंबर एक का खाना तैयार है, वेटर कृपया खाना सर्व करें।');
+      announceSpeech('टेबल नंबर एक का खाना तैयार है, वेटर कृपया खाना सर्व करें।', 'waiter');
     }
   }, [announceSpeech]);
 
@@ -544,16 +571,14 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setWorkflowStage('order_completed');
     setServiceRequests((prev) => prev.filter((r) => r.table_number !== '1'));
     setNotifications((prev) => ({ ...prev, user: true }));
-    announceSpeech('टेबल नंबर एक को खाना सर्व कर दिया गया है। धन्यवाद।');
+    announceSpeech('टेबल नंबर एक को खाना सर्व कर दिया गया है। धन्यवाद।', 'user');
   }, [announceSpeech]);
 
   const resolveServiceRequest = useCallback((requestId: string) => {
     setServiceRequests((prev) => prev.filter((r) => r.id !== requestId));
   }, []);
 
-  const serveWater = useCallback((requestId: string, _pricePaise: number, _quantity: number) => {
-    setServiceRequests((prev) => prev.filter((r) => r.id !== requestId));
-  }, []);
+  // serveWater is defined after addWaterBottleToTable (see below) so that paid bottles hit the real bill
 
   const resetTable = useCallback((tableId: string) => {
     setTables((prev) =>
@@ -661,7 +686,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setNotifications((prev) => ({ ...prev, kitchen: true }));
 
       const spoken = items.map((i) => `${quantityToHindi(i.quantity)} ${i.menuItem.name}`).join(', ');
-      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} से नया ऑर्डर आया है: ${spoken}।`);
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} से नया ऑर्डर आया है: ${spoken}।`, 'kitchen');
     },
     [demoOrder, announceSpeech]
   );
@@ -684,7 +709,7 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setServiceRequests((prev) => prev.filter((r) => r.table_number !== tableNumber));
 
-      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} का बिल सेटल हो गया है। धन्यवाद।`);
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} का बिल सेटल हो गया है। धन्यवाद।`, 'waiter');
     },
     [announceSpeech]
   );
@@ -728,10 +753,89 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setServiceRequests((prev) => prev.filter((r) => !(r.table_number === tableNumber && r.request_type === 'water')));
 
-      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} को पानी की बोतल सर्व कर दी गई है।`);
+      announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} को पानी की बोतल सर्व कर दी गई है।`, 'waiter');
     },
     [announceSpeech]
   );
+
+  // Serving a water request adds the bottle straight onto the running bill (money included)
+  const serveWater = useCallback(
+    (requestId: string, pricePaise: number, quantity: number) => {
+      const req = serviceRequests.find((r) => r.id === requestId);
+      const tableNumber = req?.table_number || '1';
+      if (pricePaise > 0) {
+        addWaterBottleToTable(tableNumber, pricePaise, quantity);
+      } else {
+        // Free bottle: no bill change, just resolve the request
+        setServiceRequests((prev) => prev.filter((r) => r.id !== requestId));
+        announceSpeech(`टेबल नंबर ${quantityToHindi(Number(tableNumber) || 1)} को पानी की बोतल सर्व कर दी गई है।`, 'waiter');
+      }
+      // Make sure any pending water request for that table is cleared
+      setServiceRequests((prev) => prev.filter((r) => r.id !== requestId));
+    },
+    [serviceRequests, addWaterBottleToTable, announceSpeech]
+  );
+
+  // ---------- Smart hints ----------
+  const [hint, setHint] = useState<DemoHint | null>(null);
+  const [dismissedHints, setDismissedHints] = useState<Record<string, boolean>>({});
+  const [waiterTableOpen, setWaiterTableOpen] = useState(false);
+  const dismissHint = useCallback(() => {
+    setHint((h) => {
+      if (h) setDismissedHints((d) => ({ ...d, [h.id]: true }));
+      return null;
+    });
+  }, []);
+
+  // (a) Kitchen: ticket is sitting at "new" for 10s -> suggest "Start Cooking"
+  const hasNewTicket = kitchenTickets.some((t) => t.ticket_status === 'new');
+  useEffect(() => {
+    if (!hasNewTicket || dismissedHints.start_cooking) return;
+    const timer = setTimeout(() => {
+      setHint({ id: 'start_cooking', text: 'Tap “Start Cooking” on the ticket to begin preparing the order.', targetTab: 'kitchen' });
+    }, 10000);
+    return () => {
+      clearTimeout(timer);
+      setHint((h) => (h?.id === 'start_cooking' ? null : h));
+    };
+  }, [hasNewTicket, kitchenTickets.length, dismissedHints.start_cooking]);
+
+  // (b) User placed order but stayed on the user screen for 10s -> suggest switching tab
+  const stage = workflowStage;
+  useEffect(() => {
+    if (stage !== 'kitchen_cooking' && stage !== 'order_flying') return;
+    if (mobileTab !== 'user' || dismissedHints.switch_tab) return;
+    const timer = setTimeout(() => {
+      setHint({ id: 'switch_tab', text: 'Order placed! Switch to the Kitchen screen or Waiter screen to see what happens next.', targetTab: 'kitchen' });
+    }, 10000);
+    return () => {
+      clearTimeout(timer);
+      setHint((h) => (h?.id === 'switch_tab' ? null : h));
+    };
+  }, [stage, mobileTab, dismissedHints.switch_tab]);
+
+  // (c) Food ready & a table drawer is open but not served for 10s -> suggest "Mark as Served"
+  useEffect(() => {
+    if (stage !== 'waiter_serving' || !waiterTableOpen || dismissedHints.mark_served) return;
+    const timer = setTimeout(() => {
+      setHint({ id: 'mark_served', text: 'Food is ready! Tap “Deliver & Mark Served” to finish the order.', targetTab: 'waiter' });
+    }, 10000);
+    return () => {
+      clearTimeout(timer);
+      setHint((h) => (h?.id === 'mark_served' ? null : h));
+    };
+  }, [stage, waiterTableOpen, dismissedHints.mark_served]);
+
+  // Clear hints as soon as the action is done / tab changed
+  useEffect(() => {
+    setHint((h) => {
+      if (!h) return h;
+      if (h.id === 'switch_tab' && mobileTab !== 'user') return null;
+      if (h.id === 'start_cooking' && !hasNewTicket) return null;
+      if (h.id === 'mark_served' && stage !== 'waiter_serving') return null;
+      return h;
+    });
+  }, [mobileTab, hasNewTicket, stage]);
 
   // Complete restart of in-memory demo
   const restartDemo = useCallback(() => {
@@ -745,6 +849,14 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setNotifications({ user: false, kitchen: false, waiter: false });
     setMobileTabState('user');
     setDesktopTab('kitchen');
+    setHint(null);
+    setDismissedHints({});
+    setWaiterTableOpen(false);
+    setAudioPlaying({ user: false, kitchen: false, waiter: false });
+    if (currentAudio.current) {
+      currentAudio.current.pause();
+      currentAudio.current = null;
+    }
   }, []);
 
   return (
@@ -790,7 +902,11 @@ export const DemoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         desktopTab,
         setDesktopTab,
         restartDemo,
-        announceSpeech
+        announceSpeech,
+        audioPlaying,
+        hint,
+        dismissHint,
+        setWaiterTableOpen
       }}
     >
       {children}

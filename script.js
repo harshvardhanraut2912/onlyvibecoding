@@ -154,7 +154,8 @@
 // part 3: theme toggle, now-building typing line + IST clock
 (() => {
   const root = document.documentElement, btn = document.getElementById('theme');
-  if (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches && !localStorage.getItem('vibe.theme')) root.dataset.theme = 'dark';
+  // Bright by default; dark only when the visitor picks it with the toggle.
+  if (!root.dataset.theme) root.dataset.theme = 'light';
   btn && btn.addEventListener('click', () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t; try { localStorage.setItem('vibe.theme', t); } catch {}

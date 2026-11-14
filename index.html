@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>vibecoding.in — a student building startup ideas</title>
 <meta name="description" content="A PICT student trying as many startup ideas as possible and shipping them as real projects.">
-<meta name="theme-color" content="#F0EEE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F0EEE6">
 <link rel="canonical" href="https://vibecoding.in/">
-<script>try{var t=localStorage.getItem('vibe.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('vibe.theme');document.documentElement.dataset.theme=(t==='dark')?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
@@ -42,6 +41,46 @@
   .idea-submit input:focus-visible,.idea-submit textarea:focus-visible{background:var(--cream);box-shadow:4px 5px 0 var(--ink)}
   @media(prefers-reduced-motion:reduce){.nowcard,.card:not(.ghost),.nav nav>a:not(.btn){transition:none}}
   @media(max-width:760px){.hero{background-image:radial-gradient(ellipse at 82% 70%,rgba(217,119,87,.11),transparent 42%)}}
+
+  /* ---- Mobile-clean layout ---- */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  img,svg{max-width:100%}
+  .toggle{min-width:48px;min-height:28px;flex-shrink:0}
+  @media(max-width:760px){
+    .nav{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+    .brand{font-size:17px;gap:8px}.brand img{width:26px;height:26px}
+    .nav nav{gap:12px}
+    .nav .btn.small{padding:9px 16px;font-size:13px}
+    .hero{min-height:auto;padding:112px 18px 56px}
+    .hero>*{position:relative;z-index:2}
+    .hero .sticker,.hero .blob{position:absolute}
+    h1{font-size:clamp(38px,12vw,60px);line-height:1;max-width:100%}
+    .eyebrow{font-size:11px;letter-spacing:.08em;line-height:1.6;margin-bottom:16px;padding:6px 10px}
+    .lede{margin:22px 0 26px;font-size:17px}
+    .cta{flex-direction:column;align-items:stretch;gap:18px}
+    .cta .btn{text-align:center;width:100%}
+    .hint{display:none}
+    .sticker{font-size:12px;padding:6px 12px;box-shadow:3px 4px 0 var(--ink)}
+    .hero .s1{top:11%;left:auto;right:6%}.hero .s2{display:none}
+    .hero .s3{bottom:3%;right:6%}.hero .s4{bottom:5%;left:6%}
+    .hero .blob{width:96px;bottom:auto;top:15%;right:-18px;opacity:.28;z-index:1}
+    .marquee{margin:0;transform:none;padding:10px 0}
+    .track{font-size:22px;gap:20px}
+    .now{padding-left:18px;padding-right:18px}
+    .nowcard{padding:20px 18px}
+    .nowcard>div{flex-wrap:wrap;gap:10px}
+    .sec{padding:76px 18px 60px}
+    .sec h2{font-size:clamp(34px,10vw,52px)}
+    .card .btn,.nowcard .pill{max-width:100%}
+    .idea-submit input,.idea-submit textarea{font-size:18px}
+    .wall{max-width:100%}
+  }
+  @media(max-width:400px){
+    .brand{font-size:15px}.brand img{width:22px;height:22px}
+    .nav nav{gap:8px}
+    .nav .btn.small{padding:8px 12px}
+    h1{font-size:clamp(34px,11.5vw,44px)}
+  }
 </style>
 </head>
 <body>

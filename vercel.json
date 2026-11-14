@@ -4,10 +4,34 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/demo/restaurant/(.*)", "destination": "/demo/restaurant/index.html" },
-    { "source": "/demo/restaurant", "destination": "/demo/restaurant/index.html" },
-    { "source": "/demo", "destination": "/demo/restaurant/index.html" },
-    { "source": "/demo/(.*)", "destination": "/demo/restaurant/index.html" },
-    { "source": "/projects/(.*)", "destination": "/projects/$1.html" }
-  ]
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/demo/restaurant/(.*)",
+      "destination": "/demo/restaurant/index.html"
+    },
+    {
+      "source": "/demo/restaurant",
+      "destination": "/demo/restaurant/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/restaurant/index.html"
+    },
+    {
+      "source": "/demo/(.*)",
+      "destination": "/demo/restaurant/index.html"
+    },
+    {
+      "source": "/projects/(.*)",
+      "destination": "/projects/$1.html"
+    }
+  ],
+  "functions": {
+    "api/server.js": {
+      "maxDuration": 30
+    }
+  }
 }

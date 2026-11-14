@@ -17,8 +17,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const isCustomerRoute = location.pathname.startsWith('/u/');
 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('smartresto_staff_theme');
-    return (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    const saved = localStorage.getItem('smartresto_staff_theme_v2');
+    return (saved === 'light' || saved === 'dark') ? saved : 'light';
   });
 
   useEffect(() => {
@@ -42,13 +42,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleTheme = () => {
     setThemeState((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('smartresto_staff_theme', next);
+      localStorage.setItem('smartresto_staff_theme_v2', next);
       return next;
     });
   };
 
   const setTheme = (mode: ThemeMode) => {
-    localStorage.setItem('smartresto_staff_theme', mode);
+    localStorage.setItem('smartresto_staff_theme_v2', mode);
     setThemeState(mode);
   };
 

@@ -90,6 +90,7 @@
   <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
 </svg>
 
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"></div>
 
@@ -107,6 +108,15 @@
 
 <main>
   <section class="hero" id="top">
+    <div class="floaties" aria-hidden="true">
+      <span class="fl a" data-depth="0.5"><svg viewBox="0 0 24 24"><path class="f1" d="M12 2C13 8 16 11 22 12C16 13 13 16 12 22C11 16 8 13 2 12C8 11 11 8 12 2Z"/></svg></span>
+      <span class="fl b" data-depth="0.9"><svg viewBox="0 0 24 24"><path class="f2" d="M12 20.5C5 15 2.5 11.5 2.5 8A5 5 0 0 1 12 6.2 5 5 0 0 1 21.5 8c0 3.5-2.5 7-9.5 12.5Z"/></svg></span>
+      <span class="fl c" data-depth="0.4"><svg viewBox="0 0 24 24"><path class="f3" d="M6 18h11a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.2 4.4 4.4 0 0 0 6 18Z"/></svg></span>
+      <span class="fl d" data-depth="1.1"><svg viewBox="0 0 40 40"><g class="f4"><circle cx="20" cy="9" r="6"/><circle cx="30" cy="16" r="6"/><circle cx="26" cy="29" r="6"/><circle cx="14" cy="29" r="6"/><circle cx="10" cy="16" r="6"/></g><circle class="f1" cx="20" cy="20" r="5"/></svg></span>
+      <span class="fl e" data-depth="0.7"><svg viewBox="0 0 24 24"><path class="f5" d="M12 2C13 8 16 11 22 12C16 13 13 16 12 22C11 16 8 13 2 12C8 11 11 8 12 2Z"/></svg></span>
+      <span class="fl g" data-depth="0.6"><svg viewBox="0 0 44 16"><path d="M2 8q5-8 10 0t10 0 10 0 10 0"/></svg></span>
+      <span class="fl h" data-depth="1.2"><svg viewBox="0 0 24 24"><path class="f2" d="M12 20.5C5 15 2.5 11.5 2.5 8A5 5 0 0 1 12 6.2 5 5 0 0 1 21.5 8c0 3.5-2.5 7-9.5 12.5Z"/></svg></span>
+    </div>
     <div class="sticker s1" data-drag>PICT, Pune</div>
     <div class="sticker s2" data-drag>idea #01 &rarr;</div>
     <div class="sticker s3" data-drag>ship it</div>
@@ -114,6 +124,7 @@
 
     <img class="blob" id="blob" src="/assets/icon-512.png" alt="" width="260" height="260">
 
+    <div class="bubble" aria-hidden="true">hi hi! &#128075;</div>
     <p class="eyebrow">student &middot; indie builder &middot; serial idea-haver</p>
     <h1>
       <span class="line"><span>I try startup</span></span>
@@ -126,6 +137,7 @@
       <a class="btn btn-paper" href="#about"><span>Who's behind this?</span></a>
     </div>
     <p class="hint">psst &mdash; the stickers are draggable</p>
+    <a class="scrollcue" href="#projects" aria-label="Scroll to projects"><i></i><span>scroll</span></a>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -161,13 +173,15 @@
         <svg class="doodle" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="38"/><circle cx="60" cy="64" r="24"/><path d="M14 20v30M20 20v30M26 20v30M14 50h12M20 50v50M100 20c-10 8-12 28-4 36h4M100 56v44"/></svg>
         <h3>Restaurant Management System</h3>
         <p class="soon" style="color:var(--ink);margin-bottom:14px;opacity:0.85;">Next-generation QR table ordering, real-time Kitchen KDS with Hindi audio, and interactive 3D Waiter floor map.</p>
+        <ol class="flow" aria-label="How it works"><li>Scan table QR</li><li>Order</li><li>Kitchen cooks</li><li>Waiter serves</li></ol>
+        <ul class="chips" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Node API</li><li>Supabase</li><li>Hindi voice</li></ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <a class="btn btn-clay small" href="/demo/restaurant" style="text-decoration:none;"><span>🚀 Launch Live Demo</span></a>
           <a class="btn btn-paper small" href="/projects/restaurant-management" style="text-decoration:none;"><span>View Overview &rarr;</span></a>
         </div>
       </div>
-      <article class="card ghost reveal tilt"><span class="tag">Project 02</span><h3>Next idea loading&hellip;</h3></article>
-      <article class="card ghost reveal tilt"><span class="tag">Project 03</span><h3>Next idea loading&hellip;</h3></article>
+      <article class="card ghost reveal tilt"><span class="tag">Project 02</span><span class="zz" aria-hidden="true">z Z z</span><h3>Next idea loading&hellip;</h3><span class="soon">still sketching</span></article>
+      <article class="card ghost reveal tilt"><span class="tag">Project 03</span><span class="zz" aria-hidden="true">z Z z</span><h3>Next idea loading&hellip;</h3><span class="soon">still sketching</span></article>
       <a class="card pitch reveal" href="#contact"><span class="tag">your turn</span><h3>Got an idea I should try?</h3><span class="arrow">&rarr;</span></a>
     </div>
   </section>
@@ -187,16 +201,30 @@
     <section class="sec journey" id="journey">
     <p class="eyebrow">03 &middot; the PICT chapter</p>
     <h2 class="reveal">Campus is my <span class="outline">test lab.</span></h2>
-    <p class="sub reveal">PICT, Pune is where ideas meet people who actually need them. Hover a card to flip it.</p>
+    <p class="sub reveal">PICT, Pune is where ideas meet people who actually need them. Hover or tap a card to flip it.</p>
     <div class="flips">
-      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>01</small><h3>The problem</h3></div><div class="back"><p>Everything I build starts with something annoying I noticed on campus or around Pune.</p></div></div></div>
-      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>02</small><h3>The method</h3></div><div class="back"><p>Code + AI to go from idea to working prototype fast, then show it to real people.</p></div></div></div>
-      <div class="flip reveal" tabindex="0"><div class="in"><div class="front"><small>03</small><h3>The rule</h3></div><div class="back"><p>No idea is precious. Ship it, learn from it, keep it or kill it.</p></div></div></div>
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front" data-e="&#128269;"><small>01</small><h3>The problem</h3></div><div class="back"><p>Everything I build starts with something annoying I noticed on campus or around Pune.</p></div></div></div>
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front" data-e="&#9889;"><small>02</small><h3>The method</h3></div><div class="back"><p>Code + AI to go from idea to working prototype fast, then show it to real people.</p></div></div></div>
+      <div class="flip reveal" tabindex="0"><div class="in"><div class="front" data-e="&#127872;"><small>03</small><h3>The rule</h3></div><div class="back"><p>No idea is precious. Ship it, learn from it, keep it or kill it.</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec toolbox" id="toolbox">
+    <p class="eyebrow">04 &middot; the toolbox</p>
+    <h2 class="reveal">Tools I <span class="outline">reach for.</span></h2>
+    <p class="sub reveal">The stuff on my desk when an idea turns into a prototype.</p>
+    <div class="sheet">
+      <div class="page reveal"><h3>Make the screens</h3><ul>
+        <li style="--c:var(--blush);--r:-3deg">React</li><li style="--c:var(--butter);--r:2deg">TypeScript</li><li style="--c:var(--mint);--r:-1deg">Vite</li><li style="--c:var(--lilac);--r:3deg">Tailwind CSS</li></ul></div>
+      <div class="page reveal"><h3>Make it work</h3><ul>
+        <li style="--c:var(--cloud);--r:2deg">Node.js</li><li style="--c:var(--butter);--r:-3deg">Express</li><li style="--c:var(--mint);--r:2deg">Supabase</li><li style="--c:var(--blush);--r:-2deg">Realtime updates</li></ul></div>
+      <div class="page reveal"><h3>Put it online</h3><ul>
+        <li style="--c:var(--lilac);--r:-2deg">Vercel</li><li style="--c:var(--butter);--r:3deg">GitHub</li><li style="--c:var(--blush);--r:-3deg">AI pair-coding</li><li style="--c:var(--mint);--r:1deg">Hindi voice (TTS)</li></ul></div>
     </div>
   </section>
 
 <section class="sec" id="about">
-    <p class="eyebrow">04 &middot; about</p>
+    <p class="eyebrow">05 &middot; about</p>
     <div class="about">
       <div class="reveal">
         <h2>Hi, I'm <em class="mark">Harsh<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 11 C60 2, 120 16, 180 8 S270 6, 297 10"/></svg></em>.</h2>
@@ -208,10 +236,13 @@
           <a href="https://instagram.com/harshvardhan_raut2912" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 12px;background:var(--cream);border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink);">👤 @harshvardhan_raut2912</a>
         </div>
       </div>
-      <div class="stats reveal">
-        <div><b id="ideaCount" data-count="10">0</b><span>ideas on the wall</span></div>
-        <div><b data-count="1">0</b><span>project in the works</span></div>
-        <div><b>PICT</b><span>Pune, India</span></div>
+      <div class="aside reveal">
+        <figure class="polaroid"><img src="/assets/icon-512.png" alt="The vibecoding.in mascot" width="220" height="220" loading="lazy"><figcaption>our mascot &#10047;</figcaption></figure>
+        <div class="stats">
+          <div><b id="ideaCount" data-count="10">0</b><span>ideas on the wall</span></div>
+          <div><b data-count="1">0</b><span>project in the works</span></div>
+          <div><b>PICT</b><span>Pune, India</span></div>
+        </div>
       </div>
     </div>
     <div class="timeline" id="timeline">
@@ -224,7 +255,8 @@
   </section>
 
   <section class="sec contact" id="contact">
-    <p class="eyebrow">05 &middot; contact</p>
+    <span class="heart-float hf1" aria-hidden="true">&#9829;</span><span class="heart-float hf2" aria-hidden="true">&#10047;</span><span class="heart-float hf3" aria-hidden="true">&#10022;</span>
+    <p class="eyebrow">06 &middot; contact</p>
     <h2 class="reveal">Got an idea?<br><span class="outline">Let's build it.</span></h2>
     <form class="idea-submit reveal" id="ideaSubmit" novalidate>
       <p class="form-intro">Drop an idea in the box. I’ll take a look.</p>
@@ -246,6 +278,7 @@
 <footer class="foot">
   <img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">
   <span>vibecoding.in &middot; built by Harshvardhan Raut (PICT) &middot; <a href="https://wa.me/919511797779" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">WA: 9511797779</a> &middot; <a href="https://instagram.com/only_vibecoding" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@only_vibecoding</a> &middot; <a href="https://instagram.com/harshvardhan_raut2912" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@harshvardhan_raut2912</a></span>
+  <span class="sign">made with &#9829; in Pune</span>
   <a href="#top">Back to top &uarr;</a>
 </footer>
 <script src="/script.js" defer></script>

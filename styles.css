@@ -89,8 +89,8 @@ h1 .line:nth-child(2)>span{animation-delay:.12s} h1 .line:nth-child(3)>span{anim
 .sec{padding:120px clamp(18px,8vw,120px) 90px;position:relative}
 .sec h2{font-weight:800;font-size:clamp(38px,7vw,96px);line-height:1;letter-spacing:-.04em}
 .sub{margin:18px 0 44px;max-width:32em;font-size:19px;color:#3a3935}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;translate:0 40px;transition:opacity .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;translate:0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px}
 .card{position:relative;min-height:260px;padding:28px;background:var(--cream);border:2.5px solid var(--ink);border-radius:26px 30px 24px 32px;box-shadow:7px 8px 0 var(--ink);
   display:flex;flex-direction:column;justify-content:flex-end;gap:10px;transition:box-shadow .2s}
@@ -273,3 +273,170 @@ a:focus-visible,button:focus-visible,.flip:focus-visible,.stick input:focus-visi
 }
 
 .dark .eyebrow{color:#f09a7b}
+
+
+/* =====================================================================
+   Part 4: cute + aesthetic layer (pastels, doodles, tape, smooth motion)
+   ===================================================================== */
+:root{
+  --blush:#F6C6BC; --butter:#F7E6A6; --mint:#C6E2CB; --lilac:#DCD0F2; --cloud:#CFE0F1; --band:#FBF0C9;
+  --glide:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme="dark"]{--band:#26241d}
+html{scroll-padding-top:84px}
+
+/* every .reveal keeps its entrance AND its hover/tilt transitions (beats the older card rules) */
+:root .reveal.reveal{
+  transition:opacity .9s var(--glide),translate .9s var(--glide),transform .25s ease,box-shadow .25s ease,background-color .22s ease;
+}
+
+/* soft pastel glow drifting behind the page */
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(72px);opacity:.5;will-change:transform}
+.orbs i:nth-child(1){width:42vmax;height:42vmax;left:-14vmax;top:-12vmax;background:var(--blush)}
+.orbs i:nth-child(2){width:36vmax;height:36vmax;right:-14vmax;top:34vh;background:var(--butter)}
+.orbs i:nth-child(3){width:34vmax;height:34vmax;left:18vw;bottom:-18vmax;background:var(--lilac)}
+[data-theme="dark"] .orbs i{opacity:.13}
+
+/* nav settles when you scroll */
+.nav{transition:padding .4s var(--glide),box-shadow .4s var(--glide),background-color .3s}
+.nav.scrolled{padding-bottom:9px;padding-top:calc(9px + env(safe-area-inset-top,0px));box-shadow:0 5px 0 rgba(217,119,87,.22)}
+
+/* hero doodles: outer span = parallax, inner svg = gentle float */
+.floaties{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl{position:absolute;display:block;will-change:transform}
+.fl svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bob 6s ease-in-out infinite}
+.fl .f1{fill:var(--butter)} .fl .f2{fill:var(--blush)} .fl .f3{fill:var(--cloud)} .fl .f4{fill:var(--lilac)} .fl .f5{fill:var(--mint)}
+.fl:nth-child(2n) svg{animation-duration:7.5s;animation-delay:-2s}
+.fl:nth-child(3n) svg{animation-duration:5.2s;animation-delay:-3.4s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}
+.fl.a{left:2.2%;top:22%;width:42px} .fl.b{left:44%;top:12%;width:34px} .fl.c{left:63%;bottom:27%;width:74px}
+.fl.d{left:36%;bottom:8%;width:40px} .fl.e{right:20%;top:68%;width:44px} .fl.g{left:56%;top:14%;width:58px}
+.fl.h{right:6%;bottom:30%;width:30px}
+
+/* speech bubble from the mascot */
+.bubble{position:absolute;z-index:4;top:calc(50% - clamp(70px,9.5vw,130px) - 74px);right:calc(clamp(10px,5vw,80px) + clamp(140px,19vw,260px) * .7);
+  padding:10px 18px;background:var(--cream);border:2.5px solid var(--ink);border-radius:22px 24px 22px 6px;box-shadow:4px 5px 0 var(--ink);
+  font:600 26px var(--hand);color:var(--ink);rotate:-4deg;transform-origin:20% 100%;pointer-events:none;
+  animation:bubbleIn .8s var(--spring) 1.6s backwards,bubbleBob 4.5s ease-in-out 2.4s infinite}
+.bubble::after{content:"";position:absolute;left:14px;bottom:-11px;width:16px;height:16px;background:var(--cream);border:2.5px solid var(--ink);border-top:0;border-left:0;rotate:35deg;skew:8deg}
+@keyframes bubbleIn{from{opacity:0;scale:.4}}
+@keyframes bubbleBob{50%{translate:0 -6px;rotate:-2deg}}
+
+/* scroll cue */
+.scrollcue{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 20px var(--hand);color:var(--mute);opacity:0;animation:fade .8s 1.8s forwards}
+.scrollcue i{display:block;width:22px;height:34px;border:2.5px solid var(--ink);border-radius:14px;position:relative;background:var(--cream)}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:var(--clay);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* hero eyebrow gets a little flower */
+.hero>.eyebrow::before{content:"✿";margin-right:8px;color:var(--clay)}
+
+/* washi tape pinned on key cards */
+.nowcard,.idea-submit,.card.feat,.polaroid{position:relative}
+.nowcard::before,.idea-submit::before,.card.feat::before,.polaroid::before{
+  content:"";position:absolute;top:-15px;left:50%;width:104px;height:30px;translate:-50% 0;rotate:-3deg;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(246,198,188,.92) 0 9px,rgba(255,255,255,.55) 9px 12px);
+  clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 12%,100% 25%,96% 38%,100% 50%,96% 62%,100% 75%,96% 88%,100% 100%,0 100%,4% 88%,0 75%,4% 62%,0 50%,4% 38%,0 25%,4% 12%)}
+.nowcard::before{left:14%;rotate:-5deg}
+.idea-submit::before{background:repeating-linear-gradient(135deg,rgba(198,226,203,.95) 0 9px,rgba(255,255,255,.55) 9px 12px);rotate:2deg}
+.card.feat::before{background:repeating-linear-gradient(135deg,rgba(247,230,166,.95) 0 9px,rgba(255,255,255,.55) 9px 12px);left:22%}
+.polaroid::before{background:repeating-linear-gradient(135deg,rgba(220,208,242,.95) 0 9px,rgba(255,255,255,.55) 9px 12px)}
+
+/* now-building card: warmer, with a tiny sparkle */
+.nowcard{background-image:linear-gradient(110deg,var(--cream),rgba(246,198,188,.35))!important}
+.nowtext b{background:linear-gradient(transparent 62%,rgba(247,230,166,.95) 62%)}
+[data-theme="dark"] .nowtext b{background:linear-gradient(transparent 62%,rgba(217,119,87,.45) 62%)}
+
+/* project card: stack chips + build flow */
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 14px}
+.chips li{padding:4px 12px;font:600 12px var(--mono);color:#191918;background:var(--cream);border:2px solid var(--ink);border-radius:999px;box-shadow:2px 3px 0 var(--ink)}
+.chips li:nth-child(2n){background:var(--butter)} .chips li:nth-child(3n){background:var(--mint)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:0;list-style:none;padding:0;margin:0 0 18px;counter-reset:fs}
+.flow li{position:relative;padding:6px 14px;font:700 14px var(--display);color:#191918;background:var(--cream);border:2px solid var(--ink);border-radius:999px;margin-right:30px}
+.flow li:last-child{margin-right:0;background:var(--butter)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:30px;border-top:2px dashed var(--ink)}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:calc(100% + 22px);top:50%;width:7px;height:7px;margin-top:-4px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);rotate:45deg}
+.card.ghost{background-image:radial-gradient(rgba(217,119,87,.25) 1.4px,transparent 1.6px);background-size:16px 16px}
+.card.ghost .soon{display:block;margin-top:2px;font:600 24px var(--hand);color:var(--mute)}
+.card.ghost .zz{position:absolute;top:18px;right:24px;font:700 20px var(--hand);color:var(--clay);animation:bob 3.5s ease-in-out infinite}
+.card.pitch{background-image:radial-gradient(rgba(217,119,87,.35) 1.4px,transparent 1.6px);background-size:18px 18px}
+
+/* sticky-note tape on idea wall notes */
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:18px;translate:-50% 0;rotate:-4deg;background:rgba(255,255,255,.5);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.note{border-radius:4px 4px 14px 4px}
+.sec.dark::after{content:"✦";position:absolute;right:7%;top:70px;font-size:34px;color:var(--butter);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(20deg)}}
+
+/* journey flip cards: pastel fronts + corner doodle */
+.flip .front{background:var(--cream)}
+.flip:nth-child(1) .front{background:linear-gradient(160deg,var(--cream) 55%,var(--blush))}
+.flip:nth-child(2) .front{background:linear-gradient(160deg,var(--cream) 55%,var(--cloud))}
+.flip:nth-child(3) .front{background:linear-gradient(160deg,var(--cream) 55%,var(--mint))}
+[data-theme="dark"] .flip .front{background:var(--cream)}
+.flip .front::after{content:attr(data-e);position:absolute;top:16px;right:22px;font-size:34px;transition:transform .5s var(--spring)}
+.flip:hover .front::after{transform:rotate(18deg) scale(1.2)}
+.flip-hint{margin-top:22px;font:600 22px var(--hand);color:var(--mute);rotate:-1.5deg}
+
+/* toolbox sticker sheet */
+.toolbox{background:var(--band);margin-top:50px;padding-top:110px;position:relative}
+.toolbox::before{content:"";position:absolute;left:0;right:0;top:-12px;height:13px;
+  background:radial-gradient(circle at 14px 100%,var(--band) 13px,transparent 14px) 0 0/28px 100% repeat-x}
+.toolbox::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:13px;
+  background:radial-gradient(circle at 14px 0,var(--paper) 13px,transparent 14px) 0 0/28px 100% repeat-x}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:10px}
+.page{padding:24px 22px 26px;background:var(--cream);border:2.5px dashed var(--ink);border-radius:26px 30px 24px 32px}
+.page h3{font:600 28px var(--hand);margin-bottom:14px;letter-spacing:0}
+.page ul{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.page li{padding:7px 15px;font:800 15px var(--display);color:#191918;background:var(--c,var(--butter));border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 4px 0 var(--ink);rotate:var(--r,0deg);
+  transition:rotate .45s var(--spring),translate .45s var(--spring),box-shadow .2s;cursor:default}
+.page li:hover{rotate:0deg;translate:0 -4px;box-shadow:4px 7px 0 var(--ink)}
+.toolbox .sub{margin-bottom:34px}
+
+/* about: polaroid */
+.aside{display:grid;gap:30px;justify-items:center}
+.aside .stats{width:100%}
+.polaroid{margin:0;padding:14px 14px 10px;width:min(100%,250px);background:#FFFDF8;border:2.5px solid var(--ink);border-radius:6px;box-shadow:6px 8px 0 var(--ink);rotate:3deg;transition:rotate .5s var(--spring)}
+.polaroid:hover{rotate:-2deg}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,var(--butter),var(--blush));border:2px solid var(--ink)}
+.polaroid figcaption{margin-top:8px;text-align:center;font:600 24px var(--hand);color:#191918}
+.stats div{transition:translate .35s var(--spring),box-shadow .25s}
+.stats div:hover{translate:-3px -3px;box-shadow:8px 9px 0 var(--ink)}
+.stats div:nth-child(2n) b{color:var(--olive)}
+
+/* timeline gets softer dots */
+.tstep i{background:var(--butter)} .tstep:nth-child(3) i{background:var(--blush)} .tstep:nth-child(4) i{background:var(--mint)} .tstep:nth-child(5) i{background:var(--cloud)}
+[data-theme="dark"] .tstep i{color:#191918}
+
+/* contact */
+.contact::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 22%,rgba(246,198,188,.5),transparent 30%),radial-gradient(circle at 88% 68%,rgba(220,208,242,.5),transparent 32%)}
+[data-theme="dark"] .contact::before{opacity:.25}
+.contact>*{position:relative}
+.heart-float{position:absolute!important;font-size:30px;pointer-events:none;animation:bob 5s ease-in-out infinite}
+.hf1{left:9%;top:150px;color:var(--clay)} .hf2{right:10%;top:230px;color:#c58bd6;animation-delay:-2s} .hf3{left:16%;bottom:150px;color:var(--olive);animation-delay:-3s}
+.foot .sign{flex:none;font:600 22px var(--hand);color:var(--clay)}
+
+/* sparkle trail + click bursts */
+.sparkle{position:fixed;left:0;top:0;z-index:95;pointer-events:none;font-size:16px;line-height:1;margin:-8px 0 0 -8px;animation:spark .9s ease-out forwards}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(1) rotate(0)}to{opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.3) rotate(var(--rot,90deg))}}
+.burst{position:fixed;left:0;top:0;z-index:120;pointer-events:none;font-size:20px;line-height:1;margin:-10px 0 0 -10px;animation:burst .9s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot))}}
+
+@media (max-width:760px){
+  .fl.a{left:4%;top:12%;width:34px} .fl.b,.fl.e,.fl.g,.fl.d{display:none} .fl.c{left:auto;right:8%;bottom:20%;width:54px} .fl.h{right:auto;left:8%;bottom:30%}
+  .bubble,.scrollcue{display:none}
+  .flow li{margin-right:24px;font-size:13px} .flow li:not(:last-child)::after{width:24px} .flow li:not(:last-child)::before{left:calc(100% + 16px)}
+  .toolbox{padding-top:90px} .polaroid{width:200px}
+  .nowcard::before,.card.feat::before,.idea-submit::before,.polaroid::before{width:84px}
+  .heart-float{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .fl svg,.bubble,.scrollcue i::after,.card.ghost .zz,.sec.dark::after,.heart-float{animation:none!important}
+  .scrollcue,.bubble{opacity:1}
+  .reveal{translate:none}
+  .sparkle,.burst{display:none}
+}
+
+/* keep the plate doodle clear of the flow + chips on wide screens */
+@media (min-width:761px){.card.feat .flow,.card.feat .chips{max-width:64%}}

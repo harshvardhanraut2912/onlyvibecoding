@@ -219,3 +219,88 @@
     }
   });
 })();
+
+
+// part 4: smooth + cute layer (nav settle, staggered reveals, parallax doodles, sparkles, bursts)
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // nav settles after a little scroll
+  const nav = document.querySelector('.nav');
+  const setNav = () => nav && nav.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', setNav, { passive: true }); setNav();
+
+  // stagger siblings as they reveal; clear the delay afterwards so hover stays instant
+  if (!reduce) {
+    const stag = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; stag.unobserve(el);
+      const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+      const d = Math.min(sibs.indexOf(el), 5) * 90;
+      if (d) { el.style.transitionDelay = d + 'ms'; setTimeout(() => el.style.transitionDelay = '', d + 1000); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => stag.observe(el));
+  }
+
+  // one shared rAF loop: floaties + orbs ease toward their target (pointer + scroll)
+  const floats = [...document.querySelectorAll('.fl')], orbs = [...document.querySelectorAll('.orbs i')];
+  if (!reduce && (floats.length || orbs.length)) {
+    let px = 0, py = 0, cx = 0, cy = 0, cs = 0, ts = scrollY, idle = 0;
+    if (fine) addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; idle = 0; }, { passive: true });
+    addEventListener('scroll', () => { ts = scrollY; idle = 0; }, { passive: true });
+    (function loop() {
+      cx += (px - cx) * .07; cy += (py - cy) * .07; cs += (ts - cs) * .08;
+      if (idle++ < 90) {
+        floats.forEach(f => {
+          const d = +f.dataset.depth || .5;
+          f.style.transform = `translate3d(${cx * -34 * d}px,${cy * -26 * d - cs * .06 * d}px,0)`;
+        });
+        orbs.forEach((o, i) => { o.style.transform = `translate3d(${cx * 40 * (i + 1) * .5}px,${-cs * .04 * (i + 1) + cy * 30}px,0)`; });
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  if (reduce) return;
+  const GLYPHS = ['\u2726', '\u2665', '\u273F', '\u2605'], COLORS = ['#D97757', '#F2C94C', '#788C5D', '#6A9BCC', '#E58FA3', '#9d84d6'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // sparkle trail (mouse only, throttled by distance)
+  if (fine) {
+    let lx = -99, ly = -99, live = 0;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || live > 18) return;
+      lx = e.clientX; ly = e.clientY; live++;
+      const s = document.createElement('span');
+      s.className = 'sparkle'; s.textContent = pick(GLYPHS); s.style.color = pick(COLORS);
+      s.style.left = lx + 'px'; s.style.top = ly + 'px';
+      s.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px'); s.style.setProperty('--dy', (18 + Math.random() * 22) + 'px'); s.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
+      s.style.fontSize = (11 + Math.random() * 9) + 'px';
+      s.addEventListener('animationend', () => { s.remove(); live--; });
+      document.body.appendChild(s);
+    }, { passive: true });
+  }
+
+  // little burst of hearts and stars
+  const burst = (x, y, n = 8) => {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span'), a = Math.PI * 2 * i / n + Math.random() * .6, r = 46 + Math.random() * 44;
+      s.className = 'burst'; s.textContent = pick(GLYPHS); s.style.color = pick(COLORS);
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r - 16 + 'px'); s.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
+      s.addEventListener('animationend', () => s.remove());
+      document.body.appendChild(s);
+    }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.btn-clay, #stick .btn');
+    if (b) burst(e.clientX || b.getBoundingClientRect().left + 20, e.clientY || b.getBoundingClientRect().top + 10, 7);
+  });
+  // celebrate when the idea form reports success
+  const st = document.getElementById('ideaStatus');
+  if (st) new MutationObserver(() => {
+    if (st.classList.contains('success')) { const r = st.getBoundingClientRect(); burst(r.left + 40, r.top + 10, 12); }
+  }).observe(st, { attributes: true, attributeFilter: ['class'] });
+})();

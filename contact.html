@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | vibecoding.in</title>
+<meta name="description" content="Message Harshvardhan on WhatsApp, email or Instagram.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://vibecoding.in/contact">
+<meta property="og:title" content="Contact | vibecoding.in">
+<meta property="og:description" content="Message Harshvardhan on WhatsApp, email or Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibecoding.in/contact">
+<meta property="og:image" content="https://vibecoding.in/assets/social-preview.png">
+<script>try{var t=localStorage.getItem('vibe.theme');document.documentElement.dataset.theme=(t==='dark')?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .contact-page{max-width:880px;margin:0 auto;padding:clamp(110px,16vh,150px) clamp(18px,5vw,40px) 90px}
+  .contact-page h1{font-size:clamp(40px,8vw,84px);line-height:.98;letter-spacing:-.05em;max-width:none;margin-top:26px}
+  .contact-page .lead{margin:18px 0 38px;max-width:30em;font-size:19px;line-height:1.55;color:var(--mute)}
+  .ways{display:grid;gap:22px}
+  .way{position:relative;display:flex;align-items:center;gap:20px;padding:22px 26px;background:var(--c);color:#191918;border:2.5px solid var(--ink);border-radius:26px 30px 24px 32px;box-shadow:6px 7px 0 var(--ink);
+    transition:translate .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+  .way:hover{translate:-3px -3px;box-shadow:10px 11px 0 var(--ink)}
+  .way:active{translate:3px 4px;box-shadow:2px 3px 0 var(--ink)}
+  .way .ic{flex:none;display:grid;place-items:center;width:56px;height:56px;background:#FFFDF8;border:2.5px solid #191918;border-radius:50%}
+  .way .ic svg{width:28px;height:28px}
+  .way .tx{flex:1;min-width:0}
+  .way h2{font-size:26px;letter-spacing:-.02em;line-height:1.1}
+  .way p{margin-top:3px;font:500 14px var(--mono);overflow-wrap:anywhere}
+  .way .go{flex:none;font-size:30px;font-weight:800;transition:transform .3s}
+  .way:hover .go{transform:translateX(5px)}
+  .w-wa{--c:#C6E2CB} .w-mail{--c:#F6C6BC} .w-ig{--c:#DCD0F2}
+  .msg{margin-top:38px;padding:24px 26px;background:var(--cream);border:2.5px dashed var(--ink);border-radius:24px 28px 22px 30px}
+  .msg small{display:block;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:12px}
+  .bubble-msg{display:inline-block;max-width:100%;padding:12px 18px;background:#C6E2CB;color:#191918;border:2.5px solid var(--ink);border-radius:20px 20px 20px 6px;font:600 24px/1.2 var(--hand)}
+  button.btn{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--ink);margin:0}
+  .msg .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+  .msg .msg-note{flex:1 1 220px;font-size:15px;line-height:1.45;color:var(--mute)}
+  .alt{margin-top:26px;font-size:16px;color:var(--mute)}
+  .alt a{border-bottom:2px solid var(--clay);padding-bottom:2px}
+  @media (max-width:560px){
+    .contact-page{padding-top:104px}
+    .contact-page .lead{font-size:17px;margin-bottom:28px}
+    .ways{gap:18px}
+    .way{padding:16px;gap:14px;box-shadow:4px 5px 0 var(--ink)}
+    .way .ic{width:46px;height:46px}.way .ic svg{width:24px;height:24px}
+    .way h2{font-size:22px}.way p{font-size:12px}.way .go{display:none}
+    .msg{margin-top:30px;padding:18px}
+    .bubble-msg{font-size:21px;padding:10px 14px}
+    .msg .row .btn{width:100%;text-align:center}
+    .alt{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="30" height="30"><span>vibecoding<i>.in</i></span></a>
+  <nav>
+    <a href="/#projects">Projects</a><a href="/#ideas">Idea lab</a><a href="/#journey">Journey</a><a href="/#about">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode"><span></span></button>
+    <a class="btn btn-ink small" href="/contact" aria-current="page"><span>Say hi</span></a>
+  </nav>
+</header>
+
+<main class="contact-page">
+  <a class="project-back" href="/">&larr; Back to home</a>
+  <h1>Let's talk.</h1>
+  <p class="lead">Pick whatever is easiest. WhatsApp is the fastest way to reach me.</p>
+
+  <div class="ways">
+    <a class="way w-wa" id="wa" href="https://wa.me/919511797779?text=Hey%20Harshvardhan%2C%20I%20am%20interested%20in%20your%20work." target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#191918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2L9 8.5z"/></svg></span>
+      <span class="tx"><h2>WhatsApp</h2><p>+91 95117 97779 &middot; opens a chat with a hello ready</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="way w-mail" id="mail" href="mailto:harshvardhanraut2912@gmail.com?subject=Hello%20from%20vibecoding.in&amp;body=Hey%20Harshvardhan%2C%20I%20am%20interested%20in%20your%20work.">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#191918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span>
+      <span class="tx"><h2>Email</h2><p>harshvardhanraut2912@gmail.com</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="way w-ig" href="https://instagram.com/only_vibecoding" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#191918" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#191918"/></svg></span>
+      <span class="tx"><h2>Instagram</h2><p>@only_vibecoding &middot; send a DM</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <div class="msg">
+    <small>Not sure what to say?</small>
+    <span class="bubble-msg" id="hello">Hey Harshvardhan, I am interested in your work.</span>
+    <div class="row">
+      <button class="btn btn-paper small" id="copy" type="button"><span>Copy message</span></button>
+      <span class="msg-note">WhatsApp and email already include it. Copy it for Instagram.</span>
+    </div>
+  </div>
+
+  <p class="alt">Prefer my personal profile? <a href="https://instagram.com/harshvardhan_raut2912" target="_blank" rel="noopener">@harshvardhan_raut2912</a></p>
+</main>
+
+<footer class="foot">
+  <img src="/assets/icon.png" alt="" width="26" height="26" loading="lazy">
+  <span>vibecoding.in &middot; built by Harshvardhan Raut (PICT)</span>
+  <a href="/">Back to home &uarr;</a>
+</footer>
+<script src="/project.js" defer></script>
+<script>
+  (function(){
+    var b=document.getElementById('copy'), t=document.getElementById('hello');
+    b.addEventListener('click',function(){
+      var s=b.querySelector('span'), done=function(){s.textContent='Copied!';setTimeout(function(){s.textContent='Copy message'},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.textContent).then(done,function(){})}
+      else{var r=document.createRange();r.selectNodeContents(t);var x=getSelection();x.removeAllRanges();x.addRange(r);try{document.execCommand('copy');done()}catch(e){}x.removeAllRanges()}
+    });
+  })();
+</script>
+</body>
+</html>

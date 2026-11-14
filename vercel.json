@@ -9,6 +9,16 @@
       "destination": "/api/server"
     },
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "royalspice\\..+"
+        }
+      ],
+      "destination": "/demo/restaurant/index.html"
+    },
+    {
       "source": "/demo/restaurant/(.*)",
       "destination": "/demo/restaurant/index.html"
     },
@@ -33,5 +43,18 @@
     "api/server.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "royalspice\\..+"
+        }
+      ],
+      "destination": "/welcome",
+      "permanent": false
+    }
+  ]
 }

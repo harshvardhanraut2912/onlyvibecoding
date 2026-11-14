@@ -1,12 +1,37 @@
 import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const APP_INDEX = '/demo/restaurant/index.html';
 
 export default defineConfig({
   plugins: [
     {
       name: 'demo-rewrite-middleware',
       configureServer(server) {
-        server.middlewares.use((req, res, next) => {
+        server.middlewares.use((req, _res, next) => {
           const url = req.url ? req.url.split('?')[0] : '';
+          const query = req.url && req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+
+          // Restaurant subdomain (e.g. royalspice.localhost:5173) -> serve the restaurant app, not the vibecoding homepage.
+          const host = (req.headers.host || '').split(':')[0].toLowerCase();
+          const isRestaurantHost = host.endsWith('.localhost') && host.split('.')[0] !== 'www';
+          const isInternal = url.startsWith('/api') || url.startsWith('/@') || url.startsWith('/node_modules') || url.startsWith('/__');
+          if (isRestaurantHost && !isInternal) {
+            const clean = decodeURIComponent(url);
+            const inRoot = clean !== '/' && fs.existsSync(path.join(root, clean)) && fs.statSync(path.join(root, clean)).isFile();
+            const inApp = clean !== '/' && fs.existsSync(path.join(root, 'demo/restaurant', clean)) && fs.statSync(path.join(root, 'demo/restaurant', clean)).isFile();
+            if (inRoot) {
+              // real static file (assets, icons...) -> leave as is
+            } else if (inApp) {
+              req.url = '/demo/restaurant' + clean + query;
+            } else {
+              req.url = APP_INDEX + query; // "/", /s/login, /s/manager, /u/... -> React app
+            }
+            return next();
+          }
+
           if (url === '/demo' || url === '/demo/restaurant' || url.startsWith('/demo/')) {
             req.url = '/demo/restaurant/index.html';
           }
@@ -27,4 +52,3 @@ export default defineConfig({
     }
   }
 });
-

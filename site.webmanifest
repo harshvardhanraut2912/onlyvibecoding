@@ -1,6 +1,6 @@
 {
-  "name": "vibecoding.in",
-  "short_name": "vibecoding",
+  "name": "Only vibecoding",
+  "short_name": "Only vibecoding",
   "description": "A PICT student trying as many startup ideas as possible and shipping them as real projects.",
   "start_url": "/",
   "display": "standalone",

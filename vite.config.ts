@@ -32,6 +32,16 @@ export default defineConfig({
             return next();
           }
 
+          // Xerox demo is a standalone static page (demo/xerox/index.html) -> must not fall into the restaurant React app.
+          const lower = url.toLowerCase();
+          if (lower === '/demo/xerox' || lower === '/demo/xerox/' || lower === '/demo/xerox/index.html') {
+            req.url = '/demo/xerox/index.html' + query;
+            return next();
+          }
+          if (lower.startsWith('/demo/xerox/')) {
+            return next(); // vendor/pdf.min.js etc. served as real static files
+          }
+
           if (url === '/demo' || url === '/demo/restaurant' || url.startsWith('/demo/')) {
             req.url = '/demo/restaurant/index.html';
           }

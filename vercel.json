@@ -19,6 +19,14 @@
       "destination": "/demo/restaurant/index.html"
     },
     {
+      "source": "/demo/xerox",
+      "destination": "/demo/xerox/index.html"
+    },
+    {
+      "source": "/demo/xerox/",
+      "destination": "/demo/xerox/index.html"
+    },
+    {
       "source": "/demo/restaurant/(.*)",
       "destination": "/demo/restaurant/index.html"
     },
@@ -45,6 +53,16 @@
     }
   },
   "redirects": [
+    {
+      "source": "/demo/:seg(Xerox|XEROX|XeRoX)",
+      "destination": "/demo/xerox",
+      "permanent": false
+    },
+    {
+      "source": "/demo/:seg(Xerox|XEROX|XeRoX)/",
+      "destination": "/demo/xerox",
+      "permanent": false
+    },
     {
       "source": "/",
       "has": [

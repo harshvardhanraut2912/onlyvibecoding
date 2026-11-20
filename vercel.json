@@ -9,16 +9,6 @@
       "destination": "/api/server"
     },
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "royalspice\\..+"
-        }
-      ],
-      "destination": "/demo/restaurant/index.html"
-    },
-    {
       "source": "/demo/xerox",
       "destination": "/demo/xerox/index.html"
     },
@@ -47,11 +37,6 @@
       "destination": "/projects/$1.html"
     }
   ],
-  "functions": {
-    "api/server.js": {
-      "maxDuration": 30
-    }
-  },
   "redirects": [
     {
       "source": "/demo/:seg(Xerox|XEROX|XeRoX)",
@@ -62,17 +47,11 @@
       "source": "/demo/:seg(Xerox|XEROX|XeRoX)/",
       "destination": "/demo/xerox",
       "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "royalspice\\..+"
-        }
-      ],
-      "destination": "/welcome",
-      "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/server.js": {
+      "maxDuration": 30
+    }
+  }
 }

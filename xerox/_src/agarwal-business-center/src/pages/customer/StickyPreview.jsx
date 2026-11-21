@@ -167,7 +167,7 @@ function Sheet({ L, cfg, n, side, label, list, ratio, urls, rot, onClick }) {
 }
 
 /* ---------- Sticky preview card ---------- */
-export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, name, ext, meta, onChange, onRemove, readOnly }) {
+export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, name, ext, meta, onChange, onRemove, readOnly, compact }) {
   const [si, setSi] = useState(0);
   const [sc, setSc] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -222,7 +222,8 @@ export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, nam
 
   const ls = cfg.orientation === 'landscape';
   const avail = Math.min(560, win.w) - 44;
-  const L = ls && duplex ? Math.min(170, (avail - 12) / 2) : 170;
+  const BASE = compact ? 112 : 170;
+  const L = ls && duplex ? Math.min(BASE, (avail - 12) / 2) : BASE;
 
   const sheetProps = { cfg, n, list: pages, ratio: doc.ratio, urls: doc.urls, rot: rotation };
   const label = (b) => `${b ? 'BACK' : 'FRONT'} (${n.c}×${n.r})`;

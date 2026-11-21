@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { UploadCloud, ShieldCheck, ArrowRight, ArrowLeft, ChevronDown, QrCode, CreditCard, Banknote } from 'lucide-react';
+import { UploadCloud, ShieldCheck, ArrowRight, ArrowLeft, ChevronDown, ChevronsDown, QrCode, CreditCard, Banknote } from 'lucide-react';
 import { clientConfig } from '../../client.config.js';
 import { useDemoStore } from '../../store/demoStore.jsx';
 import { calculateOrderPrice } from '@shared/engine/priceCalculator.js';
@@ -88,6 +88,8 @@ export default function PrintPage() {
   const [isPaying, setIsPaying] = useState(false);
   const [toast, setToast] = useState('');
   const [advOpen, setAdvOpen] = useState(false);
+  const ckRef = useRef(null);
+  const [moreBelow, setMoreBelow] = useState(false);
 
   const showToast = (t) => {
     setToast(t);
@@ -142,6 +144,20 @@ export default function PrintPage() {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = prev; };
   }, [isPayOpen]);
+
+  // "scroll down" hint on the checkout screen
+  useEffect(() => {
+    if (!isPayOpen) return undefined;
+    const el = ckRef.current;
+    if (!el) return undefined;
+    const check = () => setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 24);
+    check();
+    el.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    if (ro) { ro.observe(el); Array.from(el.children).forEach((c) => ro.observe(c)); }
+    return () => { el.removeEventListener('scroll', check); window.removeEventListener('resize', check); ro && ro.disconnect(); };
+  }, [isPayOpen, paymentMethod, doc.numPages]);
 
   /* ---------- file handling ---------- */
   const resetSettings = () => {
@@ -464,9 +480,10 @@ export default function PrintPage() {
             <strong>Confirm &amp; pay</strong>
             <span style={{ width: 62 }} />
           </div>
-          <div className="cx-ckb">
+          <div className="cx-ckb" ref={ckRef}>
             <StickyPreview
               readOnly
+              compact
               doc={doc}
               cfg={cfg}
               pages={pages}
@@ -510,11 +527,20 @@ export default function PrintPage() {
                   </button>
                 );
               })}
-
-              <button type="button" className="cx-btn cx-ios" disabled={isPaying} onClick={confirmPayment}>
-                {isPaying ? (<><span className="cx-spin" style={{ borderColor: 'rgba(255,255,255,.4)', borderTopColor: '#fff' }} /> Processing…</>) : paymentMethod === 'counter' ? 'Send to counter' : `Pay ₹${price.grandTotal}`}
-              </button>
             </section>
+          </div>
+
+          {moreBelow && (
+            <button type="button" className="cx-more" aria-label="Scroll down to see payment methods" onClick={() => ckRef.current?.scrollBy({ top: 220, behavior: 'smooth' })}>
+              <ChevronsDown size={18} />
+            </button>
+          )}
+
+          <div className="cx-ckpay">
+            <div className="t"><strong>₹{price.grandTotal}</strong><span>{price.totalPhysicalSheets} sheet{price.totalPhysicalSheets > 1 ? 's' : ''} · {pages.length} page{pages.length > 1 ? 's' : ''}</span></div>
+            <button type="button" className="cx-btn cx-ios" disabled={isPaying} onClick={confirmPayment}>
+              {isPaying ? (<><span className="cx-spin" style={{ borderColor: 'rgba(255,255,255,.4)', borderTopColor: '#fff' }} /> Processing…</>) : paymentMethod === 'counter' ? 'Send to counter' : `Pay ₹${price.grandTotal}`}
+            </button>
           </div>
         </div>
       )}

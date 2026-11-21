@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { UploadCloud, ShieldCheck, ArrowRight, X, QrCode, CreditCard, Banknote } from 'lucide-react';
+import { UploadCloud, ShieldCheck, ArrowRight, ArrowLeft, ChevronDown, QrCode, CreditCard, Banknote } from 'lucide-react';
 import { clientConfig } from '../../client.config.js';
 import { useDemoStore } from '../../store/demoStore.jsx';
 import { calculateOrderPrice } from '@shared/engine/priceCalculator.js';
@@ -10,11 +10,11 @@ import './customer.css';
 const MAX_MB = 30;
 const GRIDS = ['1x1', '2x1', '1x2', '2x2', '3x2', '3x3'];
 const PAPER_TYPES = [
-  { id: 'standard75', name: '75 GSM Standard', desc: 'Everyday notes & assignments' },
-  { id: 'premium85', name: '85 GSM Premium', desc: 'Brighter, smoother finish' },
-  { id: 'bond100', name: '100 GSM Bond', desc: 'Thick paper for reports' },
-  { id: 'glossy180', name: '180 GSM Glossy', desc: 'Photos, flyers & posters' },
-  { id: 'matte180', name: '180 GSM Matte', desc: 'Brochures & certificates' }
+  { id: 'standard75', name: '75 GSM' },
+  { id: 'premium85', name: '85 GSM' },
+  { id: 'bond100', name: '100 GSM' },
+  { id: 'glossy180', name: '180 GSM Gloss' },
+  { id: 'matte180', name: '180 GSM Matte' }
 ];
 const BINDINGS = [
   { id: 'none', name: 'None' },
@@ -87,6 +87,7 @@ export default function PrintPage() {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [isPaying, setIsPaying] = useState(false);
   const [toast, setToast] = useState('');
+  const [advOpen, setAdvOpen] = useState(false);
 
   const showToast = (t) => {
     setToast(t);
@@ -134,6 +135,13 @@ export default function PrintPage() {
       showToast(`Document ready · ${doc.numPages} page${doc.numPages > 1 ? 's' : ''}`);
     }
   }, [ready, file, doc.numPages]);
+
+  useEffect(() => {
+    if (!isPayOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [isPayOpen]);
 
   /* ---------- file handling ---------- */
   const resetSettings = () => {
@@ -343,29 +351,19 @@ export default function PrintPage() {
                 </div>
               </div>
 
-              <details className="cx-adv">
-                <summary>Advanced details<small>Paper type, binding, range…</small></summary>
+              <div className={`cx-adv ${advOpen ? 'open' : ''}`}>
+                <button type="button" className="cx-advb" aria-expanded={advOpen} onClick={() => setAdvOpen((v) => !v)}>
+                  <span>Advanced details</span>
+                  <i><ChevronDown size={16} /></i>
+                </button>
+                <div className="cx-acc"><div className="cx-acc-in">
                 <div className="cx-mb">
                   <div className="cx-fl">
                     <label>Paper type</label>
-                    <div className="cx-pt" role="radiogroup" aria-label="Paper type">
-                      {PAPER_TYPES.map((pt) => {
-                        const prem = pricing.paperTypePremiums?.[pt.id];
-                        return (
-                          <button
-                            key={pt.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={paperType === pt.id}
-                            className={paperType === pt.id ? 'on' : ''}
-                            onClick={() => setPaperType(pt.id)}
-                          >
-                            <span className="rd" />
-                            <span className="tx"><b>{pt.name}</b><small>{pt.desc}</small></span>
-                            <em>{prem ? `+₹${prem} / sheet` : 'Included'}</em>
-                          </button>
-                        );
-                      })}
+                    <div className="cx-chips">
+                      {PAPER_TYPES.map((pt) => (
+                        <button key={pt.id} type="button" className={paperType === pt.id ? 'on' : ''} onClick={() => setPaperType(pt.id)}>{pt.name}</button>
+                      ))}
                     </div>
                   </div>
 
@@ -436,7 +434,8 @@ export default function PrintPage() {
                     <input type="range" min={-50} max={50} value={contrast} onChange={(e) => setContrast(+e.target.value)} />
                   </div>
                 </div>
-              </details>
+                </div></div>
+              </div>
             </section>
           </>
         )}
@@ -457,32 +456,47 @@ export default function PrintPage() {
         </aside>
       )}
 
-      {/* Confirm & pay */}
+      {/* Confirm & pay: full screen, preview on top */}
       {isPayOpen && (
-        <div className="cx-bd sheet" onClick={(e) => { if (e.target === e.currentTarget && !isPaying) setIsPayOpen(false); }}>
-          <div className="cx-md">
-            <div className="cx-pm">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <h3>Confirm &amp; pay</h3>
-                <button type="button" className="cx-pl" disabled={isPaying} onClick={() => setIsPayOpen(false)} aria-label="Close"><X size={14} /></button>
-              </div>
+        <div className="cx-ck">
+          <div className="cx-ckh">
+            <button type="button" className="cx-pl" disabled={isPaying} onClick={() => setIsPayOpen(false)} aria-label="Back"><ArrowLeft size={14} /> Back</button>
+            <strong>Confirm &amp; pay</strong>
+            <span style={{ width: 62 }} />
+          </div>
+          <div className="cx-ckb">
+            <StickyPreview
+              readOnly
+              doc={doc}
+              cfg={cfg}
+              pages={pages}
+              rotation={rotation}
+              onRotate={() => {}}
+              name={file?.name}
+              ext={ext}
+              meta={`${pages.length} page${pages.length > 1 ? 's' : ''} · ${price.totalPhysicalSheets} sheet${price.totalPhysicalSheets > 1 ? 's' : ''}`}
+              onChange={() => {}}
+              onRemove={() => {}}
+            />
 
+            <section className="cx-card cx-pm">
               <div className="cx-in">
                 <div>
                   <label>Your name</label>
-                  <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Name" autoComplete="name" />
+                  <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Enter your name" autoComplete="name" />
                 </div>
                 <div>
-                  <label>Phone</label>
-                  <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="+91" inputMode="tel" autoComplete="tel" />
+                  <label>Mobile number</label>
+                  <input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Enter mobile number" inputMode="tel" autoComplete="tel" />
                 </div>
               </div>
 
-              <div className="cx-rw"><span>Document</span><b>{file?.name}</b></div>
-              <div className="cx-rw"><span>Print</span><b>{colorMode === 'bw' ? 'B&W' : 'Colour'} · {paperSize.toUpperCase()} · {sides === 'duplex' ? 'Double' : 'Single'}-sided</b></div>
-              <div className="cx-rw"><span>Pages</span><b>{pages.length} × {copies} cop{copies > 1 ? 'ies' : 'y'}</b></div>
-              <div className="cx-rw"><span>Sheets</span><b>{price.totalPhysicalSheets}</b></div>
-              <div className="cx-rw"><span>Total</span><b style={{ fontSize: 18 }}>₹{price.grandTotal}</b></div>
+              <div className="cx-sum">
+                <div className="cx-rw"><span>Print</span><b>{colorMode === 'bw' ? 'B&W' : 'Colour'} · {paperSize.toUpperCase()} · {sides === 'duplex' ? 'Double' : 'Single'}-sided</b></div>
+                <div className="cx-rw"><span>Pages</span><b>{pages.length} × {copies} cop{copies > 1 ? 'ies' : 'y'}</b></div>
+                <div className="cx-rw"><span>Sheets</span><b>{price.totalPhysicalSheets}</b></div>
+                <div className="cx-rw tot"><span>Total</span><b>₹{price.grandTotal}</b></div>
+              </div>
 
               {[
                 { id: 'upi', icon: QrCode, label: 'Pay by UPI', tag: 'Fastest' },
@@ -497,10 +511,10 @@ export default function PrintPage() {
                 );
               })}
 
-              <button type="button" className="cx-btn" disabled={isPaying} onClick={confirmPayment}>
+              <button type="button" className="cx-btn cx-ios" disabled={isPaying} onClick={confirmPayment}>
                 {isPaying ? (<><span className="cx-spin" style={{ borderColor: 'rgba(255,255,255,.4)', borderTopColor: '#fff' }} /> Processing…</>) : paymentMethod === 'counter' ? 'Send to counter' : `Pay ₹${price.grandTotal}`}
               </button>
-            </div>
+            </section>
           </div>
         </div>
       )}

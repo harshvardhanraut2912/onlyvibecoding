@@ -167,7 +167,7 @@ function Sheet({ L, cfg, n, side, label, list, ratio, urls, rot, onClick }) {
 }
 
 /* ---------- Sticky preview card ---------- */
-export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, name, ext, meta, onChange, onRemove }) {
+export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, name, ext, meta, onChange, onRemove, readOnly }) {
   const [si, setSi] = useState(0);
   const [sc, setSc] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -244,12 +244,16 @@ export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, nam
           <button type="button" className="cx-pl" onClick={onRotate} title="Rotate 90°">
             <RotateCw size={12} /> {rotation}°
           </button>
+          {!readOnly && (
+            <>
           <button type="button" className="cx-pl" onClick={onChange} title="Change document">
             <ArrowLeftRight size={12} /> <span className="lbl">Change</span>
           </button>
           <button type="button" className="cx-pl" onClick={onRemove} title="Remove" aria-label="Remove document">
             <X size={13} />
           </button>
+            </>
+          )}
         </div>
 
         <div className="cx-pv">

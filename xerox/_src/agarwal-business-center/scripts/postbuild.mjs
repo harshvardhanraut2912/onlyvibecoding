@@ -12,6 +12,7 @@ const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 const routes = [
   'customer',
   'customer/order',
+  'customer/thanks',
   'service',
   ...['dashboard', 'orders', 'printers', 'pricing', 'customers', 'reports', 'settings'].map((t) => `service/${t}`)
 ];

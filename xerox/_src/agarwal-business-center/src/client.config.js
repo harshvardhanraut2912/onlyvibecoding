@@ -4,6 +4,7 @@
  */
 
 export const clientConfig = {
+  googleReviewUrl: 'https://share.google/OuL4U5GWT61m0lskV',
   name: 'Agarwal Business Center',
   shortName: 'Agarwal Xerox',
   tagline: 'Print · Copy · Scan · Binding — Smart Business & Student Counter',

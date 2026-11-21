@@ -150,15 +150,7 @@ export default function PrintPage() {
         paymentMethod: paymentMethod === 'upi' ? 'UPI QR' : paymentMethod === 'card' ? 'Online Card' : 'Cash at Counter'
       });
 
-      setSuccessOrder(newOrder);
-
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch {}
+      navigate(`/customer/thanks?order=${newOrder.id}&token=${encodeURIComponent(newOrder.token)}`);
     }, 1400);
   };
 

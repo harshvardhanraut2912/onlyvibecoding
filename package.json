@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Static portfolio site (homepage, contact, projects, restaurant + xerox demos) with one serverless function for demo voice",
   "scripts": {
-    "dev": "npx serve ."
+    "dev": "npx serve .",
+    "build": "echo \"Static site - nothing to build\""
   },
   "dependencies": {
     "pg": "^8.13.1",

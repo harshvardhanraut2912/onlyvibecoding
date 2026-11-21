@@ -10,11 +10,11 @@ import './customer.css';
 const MAX_MB = 30;
 const GRIDS = ['1x1', '2x1', '1x2', '2x2', '3x2', '3x3'];
 const PAPER_TYPES = [
-  { id: 'standard75', name: '75 GSM Standard' },
-  { id: 'premium85', name: '85 GSM Premium' },
-  { id: 'bond100', name: '100 GSM Bond' },
-  { id: 'glossy180', name: '180 GSM Glossy' },
-  { id: 'matte180', name: '180 GSM Matte' }
+  { id: 'standard75', name: '75 GSM Standard', desc: 'Everyday notes & assignments' },
+  { id: 'premium85', name: '85 GSM Premium', desc: 'Brighter, smoother finish' },
+  { id: 'bond100', name: '100 GSM Bond', desc: 'Thick paper for reports' },
+  { id: 'glossy180', name: '180 GSM Glossy', desc: 'Photos, flyers & posters' },
+  { id: 'matte180', name: '180 GSM Matte', desc: 'Brochures & certificates' }
 ];
 const BINDINGS = [
   { id: 'none', name: 'None' },
@@ -343,18 +343,29 @@ export default function PrintPage() {
                 </div>
               </div>
 
-              <details>
-                <summary>More options</summary>
+              <details className="cx-adv">
+                <summary>Advanced details<small>Paper type, binding, range…</small></summary>
                 <div className="cx-mb">
                   <div className="cx-fl">
                     <label>Paper type</label>
-                    <div className="cx-chips">
-                      {PAPER_TYPES.map((p) => (
-                        <button key={p.id} type="button" className={paperType === p.id ? 'on' : ''} onClick={() => setPaperType(p.id)}>
-                          {p.name}
-                          <small>{rate(pricing.paperTypePremiums?.[p.id])}{pricing.paperTypePremiums?.[p.id] ? ' / sheet' : ''}</small>
-                        </button>
-                      ))}
+                    <div className="cx-pt" role="radiogroup" aria-label="Paper type">
+                      {PAPER_TYPES.map((pt) => {
+                        const prem = pricing.paperTypePremiums?.[pt.id];
+                        return (
+                          <button
+                            key={pt.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={paperType === pt.id}
+                            className={paperType === pt.id ? 'on' : ''}
+                            onClick={() => setPaperType(pt.id)}
+                          >
+                            <span className="rd" />
+                            <span className="tx"><b>{pt.name}</b><small>{pt.desc}</small></span>
+                            <em>{prem ? `+₹${prem} / sheet` : 'Included'}</em>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 

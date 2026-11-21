@@ -245,7 +245,7 @@ export default function StickyPreview({ doc, cfg, pages, rotation, onRotate, nam
             <RotateCw size={12} /> {rotation}°
           </button>
           <button type="button" className="cx-pl" onClick={onChange} title="Change document">
-            <ArrowLeftRight size={12} /> Change
+            <ArrowLeftRight size={12} /> <span className="lbl">Change</span>
           </button>
           <button type="button" className="cx-pl" onClick={onRemove} title="Remove" aria-label="Remove document">
             <X size={13} />

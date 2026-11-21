@@ -1,0 +1,4 @@
+xerox/_src/**
+xerox/_shared/**
+node_modules
+.git

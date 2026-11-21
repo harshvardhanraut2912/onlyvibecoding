@@ -9,6 +9,10 @@
       "destination": "/api/server"
     },
     {
+      "source": "/xerox/demo/agarwal-business-center/:path((?!assets/|sample/|logo|fixtures).*)",
+      "destination": "/xerox/demo/agarwal-business-center/index.html"
+    },
+    {
       "source": "/demo/xerox",
       "destination": "/demo/xerox/index.html"
     },

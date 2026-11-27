@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ad Test Page</title>
+  <title>Ad Test Page — 4 Placements</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -12,70 +12,92 @@
       background: #f5f7fb;
       color: #202432;
     }
-    main {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 24px;
-    }
+    main { max-width: 1100px; margin: 32px auto; padding: 20px; }
     .card {
-      background: white;
-      border: 1px solid #e4e8ef;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 28px rgba(20, 30, 50, .05);
+      background: #fff; border: 1px solid #e4e8ef; border-radius: 16px;
+      padding: 24px; box-shadow: 0 8px 28px rgba(20,30,50,.05);
     }
-    .ad-label {
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #6b7280;
-      text-align: center;
-      margin: 0 0 10px;
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .intro { color: #596273; margin: 0 0 24px; }
+    .label {
+      color: #6b7280; font-size: 12px; letter-spacing: .08em;
+      text-transform: uppercase; text-align: center; margin: 0 0 8px;
     }
-    .ad-slot {
-      min-height: 110px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: auto;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      background: #fafbfc;
-      padding: 10px;
+    .slot {
+      border: 1px dashed #b9c7d8; border-radius: 10px; background: #fafbfc;
+      padding: 10px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px; overflow: auto; min-height: 100px;
     }
-    .note {
-      margin-top: 18px;
-      color: #667085;
-      font-size: 14px;
-      line-height: 1.6;
+    .placeholder {
+      color: #64748b; font-size: 13px; text-align: center;
+      padding: 12px; line-height: 1.5;
     }
-    h1 { margin-top: 0; font-size: 28px; }
+    .top-slot { min-height: 112px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 22px; align-items: start; }
+    .content-box {
+      background: #f8fafc; border: 1px solid #e5eaf0; border-radius: 12px;
+      padding: 18px; min-height: 180px;
+    }
+    .side-slot { min-height: 320px; }
+    .native-slot { min-height: 130px; }
+    .mid-slot { min-height: 82px; }
+    .bottom-slot { min-height: 112px; }
+    .note { font-size: 14px; color: #667085; line-height: 1.6; margin-top: 8px; }
+    @media (max-width: 700px) {
+      main { margin: 12px auto; padding: 12px; }
+      .card { padding: 16px; }
+      .layout { grid-template-columns: 1fr; }
+      .side-slot { min-height: 180px; }
+      .slot { overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
     <section class="card">
       <h1>Ad Test Page</h1>
-      <p>This page is only for testing whether the ad unit loads.</p>
+      <p class="intro">Testing the four ad placement sizes. Ad scripts are intentionally not active in this template.</p>
 
-      <p class="ad-label">Advertisement</p>
-      <div class="ad-slot">
-        <!-- Adsterra 728x90 banner code: replace the placeholders below with your exact code. -->
-        <script>
-  atOptions = {
-    'key' : 'ca9780facb0bd31942c45736b3429b26',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bellnewyork.org/22/ca9780facb0bd31942c45736b3429b26"></script>
+      <p class="label">728 × 90 Banner — Top</p>
+      <div class="slot top-slot">
+        <div class="placeholder">728 × 90 placement<br>Insert the approved banner code here</div>
+      </div>
+
+      <div class="layout">
+        <section class="content-box">
+          <h2 style="margin-top:0">Test content</h2>
+          <p>This is sample page content so you can see how ad placements fit around a page.</p>
+
+          <p class="label">468 × 60 Banner — In content</p>
+          <div class="slot mid-slot">
+            <div class="placeholder">468 × 60 placement<br>Insert the approved banner code here</div>
+          </div>
+
+          <p>More sample content below the in-content banner.</p>
+
+          <p class="label">Native Banner</p>
+          <div class="slot native-slot">
+            <div class="placeholder">Native banner placement<br>Insert the approved native-banner code here</div>
+          </div>
+        </section>
+
+        <aside>
+          <p class="label">160 × 300 Banner — Sidebar</p>
+          <div class="slot side-slot">
+            <div class="placeholder">160 × 300 placement<br>Insert the approved banner code here</div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="label">728 × 90 Banner — Bottom</p>
+      <div class="slot bottom-slot">
+        <div class="placeholder">728 × 90 placement<br>Insert the approved banner code here</div>
       </div>
 
       <p class="note">
-        If the ad does not appear immediately, wait a little, refresh once, and check that
-        the browser is not blocking ads/scripts. Some ad units may not serve an ad on every visit.
+        Before enabling third-party ad scripts, use the ad-network controls to block gambling,
+        adult, misleading-download, and other unwanted categories. Ad delivery and availability
+        are not guaranteed for every page visit.
       </p>
     </section>
   </main>

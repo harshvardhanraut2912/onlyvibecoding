@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Test Page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #f5f7fb;
+      color: #202432;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e4e8ef;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(20, 30, 50, .05);
+    }
+    .ad-label {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .ad-slot {
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #fafbfc;
+      padding: 10px;
+    }
+    .note {
+      margin-top: 18px;
+      color: #667085;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    h1 { margin-top: 0; font-size: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Ad Test Page</h1>
+      <p>This page is only for testing whether the ad unit loads.</p>
+
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-slot">
+        <!-- Adsterra 728x90 banner code: replace the placeholders below with your exact code. -->
+        <script>
+          atOptions = {
+            'key': 'YOUR_AD_UNIT_KEY',
+            'format': 'iframe',
+            'height': 90,
+            'width': 728,
+            'params': {}
+          };
+        </script>
+        <script data-cfasync="false" src="YOUR_AD_SCRIPT_URL"></script>
+      </div>
+
+      <p class="note">
+        If the ad does not appear immediately, wait a little, refresh once, and check that
+        the browser is not blocking ads/scripts. Some ad units may not serve an ad on every visit.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,3 +1,13 @@
+// AdSense: one shared loader for every page that uses project.js
+(() => {
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3038438264034747';
+  s.crossOrigin = 'anonymous';
+  document.head.appendChild(s);
+})();
+
 (() => {
   const root = document.documentElement;
   const btn = document.getElementById('theme');

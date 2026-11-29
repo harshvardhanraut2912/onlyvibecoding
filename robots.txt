@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /xerox/
-Sitemap: https://vibecoding.in/sitemap.xml
+Disallow: /api/
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://onlyvibecoding.in/sitemap.xml

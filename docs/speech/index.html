@@ -188,7 +188,7 @@ body{overflow-x:clip!important;overflow-y:visible!important}
 <h1 id="title">Speech skill.<br><span class="accent">Hinglish scripts.</span></h1>
 <p class="doc-lede">Download the speech.md skill, then give it to Claude along with your idea description. You’ll get a proper Hinglish script, ready to use for your reel or video.</p>
 <div class="filebox"><div class="file-icon">MD</div><div class="file-meta"><strong>speech.md</strong><small>CLAUDE SKILL FILE · MARKDOWN · PLAIN TEXT</small></div></div>
-<button class="download-btn" id="download" type="button"><span id="buttonText">Download speech.md skill</span><svg id="buttonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></button>
+<button class="download-btn" id="download" type="button"><span id="buttonText">Get the file</span><svg id="buttonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></button>
 <div class="dl-timeline" id="timeline" aria-live="polite">
   <div class="dl-head"><span>Delivery timeline</span><span class="dl-status" id="status">Starting…</span><span class="dl-percent" id="percent">0%</span></div>
   <div class="dl-track"><div class="dl-fill" id="fill"></div></div>
@@ -215,7 +215,7 @@ body{overflow-x:clip!important;overflow-y:visible!important}
   <div class="ad-box"><script>if(innerWidth<1280)adIframe(160,300,'5f548cbc5ffdad6e7ea8ed252da930c0');</script></div>
 </div>
 
-(kept well away from the download button) -->
+<!-- BOTTOM AD (kept well away from the download button) -->
 <div class="ad-slot ad-bottom" id="ad-bottom" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
   <div class="ad-box">
@@ -315,11 +315,10 @@ function loadPopunder(){
 // Load as soon as the visitor approaches the button, so it's ready before the click.
 ['pointerenter','touchstart','focus'].forEach(evt=>btn.addEventListener(evt,loadPopunder,{passive:true,once:true}));
 
-/* ===== Mobile: tap "Get the file" -> timeline completes -> tap "Download" = instant download =====
-   Desktop: one click -> timeline -> download starts automatically. */
-const isMobile=(window.matchMedia&&matchMedia('(pointer: coarse)').matches)||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+/* ===== Same flow on mobile AND PC =====
+   Step 1: tap "Get the file"  -> timeline runs and the file is fetched.
+   Step 2: tap "Download speech.md" -> instant download inside the tap. */
 let readyBlob=null;
-if(isMobile){buttonText.textContent='Get the file';}
 
 function showError(err,retryLabel){
   timeline.classList.add('failed');
@@ -332,29 +331,7 @@ function showError(err,retryLabel){
   icon.innerHTML=DOWNLOAD_ICON;
 }
 
-// Desktop flow (unchanged behaviour)
-async function startDownload(){
-  btn.disabled=true;
-  buttonText.textContent='Preparing download…';
-  icon.innerHTML=DOWNLOAD_ICON;
-  timeline.classList.add('active');
-  resetTimeline();
-  try{
-    const filePromise=getSpeechFile();
-    filePromise.catch(()=>{}); // avoid unhandled rejection while the animation runs
-    await smoothProgress(); // smooth 3.5s animation
-    const response=await filePromise;
-    await saveResponse(response);
-    setProgress(100);
-    timeline.classList.add('finished');
-    renderStage(stages.length-1,true);
-    message.className='dl-message success';
-    buttonText.textContent='Downloaded successfully';
-    icon.innerHTML='<path d="m5 12 4 4L19 6"/>';
-  }catch(err){showError(err,'Try download again');}
-}
-
-// Mobile step 1: run the timeline and fetch the file (no download yet)
+// Step 1: run the timeline and fetch the file (no download yet)
 async function prepareFile(){
   btn.disabled=true;
   buttonText.textContent='Getting the file…';
@@ -379,8 +356,7 @@ async function prepareFile(){
 
 btn.addEventListener('click',()=>{
   loadPopunder(); // fallback in case no hover/touch happened first
-  if(!isMobile){startDownload();return;}
-  if(readyBlob){ // mobile step 2: instant download inside the tap
+  if(readyBlob){ // Step 2: instant download inside the click
     saveBlob(readyBlob);
     message.className='dl-message success';
     message.textContent='Done! speech.md should now be in your downloads.';

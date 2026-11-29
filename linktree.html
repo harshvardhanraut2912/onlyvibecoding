@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linktree for onlyvibecoding — all links</title>
+<meta name="description" content="All Only vibecoding links in one place: the speech.md skill, restaurant demo, xerox demo and Instagram.">
+<meta name="theme-color" content="#F0EEE6">
+<link rel="canonical" href="https://vibecoding.in/linktree">
+<script>try{var t=localStorage.getItem('vibe.theme');document.documentElement.dataset.theme=(t==='dark')?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="Linktree for onlyvibecoding">
+<meta property="og:description" content="Skill download, live demos and Instagram, all in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibecoding.in/linktree">
+<meta property="og:image" content="https://vibecoding.in/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .toggle{min-width:48px;min-height:28px;flex-shrink:0}
+  .nav .btn.small{padding:10px 20px;font-size:14px}
+  @media(max-width:760px){
+    .nav{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+    .brand{font-size:17px;gap:8px}.brand img{width:26px;height:26px}
+    .nav nav{gap:12px}
+    .nav .btn.small{padding:9px 16px;font-size:13px}
+  }
+
+  .lt{
+    min-height:100svh;display:flex;flex-direction:column;align-items:center;
+    padding:calc(clamp(110px,16vh,150px) + env(safe-area-inset-top,0px)) clamp(18px,5vw,64px) calc(40px + env(safe-area-inset-bottom,0px));
+  }
+
+  /* profile: plain icon, no ring */
+  .lt-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:clamp(36px,6vh,60px)}
+  .lt-logo{width:clamp(84px,12vw,112px);height:auto;display:block}
+  .lt-eyebrow{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--clay);margin-bottom:-4px}
+  .lt-name{font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.04em}
+  .lt-name i{font-style:normal;color:var(--clay)}
+  .lt-tag{font:600 clamp(20px,2.4vw,26px) var(--hand);color:var(--mute)}
+
+  /* simple boxes: 3 per row on desktop (last one centred), 1 per row on mobile */
+  .lt-grid{--gap:clamp(18px,2.4vw,28px);width:100%;max-width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+  .lt-box{
+    position:relative;flex:0 0 calc((100% - 2 * var(--gap)) / 3);
+    min-height:200px;padding:24px 26px;
+    display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+    background:var(--cream);color:var(--ink);
+    border:2.5px solid var(--ink);border-radius:24px;box-shadow:5px 6px 0 var(--ink);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .lt-box:hover,.lt-box:focus-visible{transform:translate(-2px,-3px);box-shadow:8px 10px 0 var(--ink);outline:none}
+  .lt-box:active{transform:translate(3px,4px);box-shadow:2px 3px 0 var(--ink)}
+  .lt-box:focus-visible{outline:3px dashed var(--clay);outline-offset:5px}
+  .lt-ic{position:absolute;top:22px;left:26px;width:32px;height:32px}
+  .lt-ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lt-box .arrow{position:absolute;top:20px;right:24px;font-size:26px;line-height:1;transition:transform .3s}
+  .lt-box:hover .arrow{transform:translate(4px,-4px)}
+  .lt-kicker{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+  .lt-box h2{font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em}
+  .lt-box p{font-size:15px;line-height:1.4;color:var(--mute)}
+
+  .lt-foot{margin-top:clamp(40px,7vh,72px);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);text-align:center}
+  .lt-foot a{text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:760px){
+    .lt{padding-left:16px;padding-right:16px;padding-top:calc(88px + env(safe-area-inset-top,0px))}
+    .lt-head{margin-bottom:28px;gap:12px}
+    .lt-grid{flex-direction:column;flex-wrap:nowrap;align-items:stretch;max-width:520px;--gap:14px}
+    /* compact row: icon | text | arrow, nothing overlaps */
+    .lt-box{
+      flex:0 0 auto;width:100%;min-height:0;padding:14px 16px;
+      display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center;
+      border-radius:20px;box-shadow:4px 5px 0 var(--ink);
+    }
+    .lt-ic{position:static;grid-column:1;grid-row:1 / span 3;width:30px;height:30px}
+    .lt-box .arrow{position:static;grid-column:3;grid-row:1 / span 3;font-size:22px}
+    .lt-kicker{grid-column:2;font-size:11px}
+    .lt-box h2{grid-column:2;font-size:21px}
+    .lt-box p{grid-column:2;font-size:13px;line-height:1.35}
+  }
+  @media (prefers-reduced-motion:reduce){.lt-box,.lt-box .arrow{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="30" height="30"><span>Only vibecoding</span></a>
+  <nav>
+    <a href="/#projects">Projects</a>
+    <a href="/#ideas">Idea lab</a>
+    <a href="/#journey">Journey</a>
+    <a href="/#about">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode"><span></span></button>
+    <a class="btn btn-ink small" href="/contact"><span>Say hi</span></a>
+  </nav>
+</header>
+
+<main class="lt">
+  <header class="lt-head">
+    <img class="lt-logo" src="/assets/icon.png" alt="Only vibecoding logo" width="112" height="112">
+    <p class="lt-eyebrow">Linktree for onlyvibecoding</p>
+    <h1 class="lt-name">Only <i>vibecoding</i></h1>
+    <p class="lt-tag">a student, a pile of startup ideas, lots of shipping</p>
+  </header>
+
+  <nav class="lt-grid" aria-label="Only vibecoding links">
+    <a class="lt-box" href="/docs/speech">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span>
+      <span class="arrow" aria-hidden="true">&nearr;</span>
+      <span class="lt-kicker">Get file</span>
+      <h2>speech.md skill</h2>
+      <p>Download the reel-script skill and write your own viral speeches.</p>
+    </a>
+    <a class="lt-box" href="/demo/restaurant">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 21V3c-2.5 1.5-3.5 4-3.5 7v3H17"/></svg></span>
+      <span class="arrow" aria-hidden="true">&nearr;</span>
+      <span class="lt-kicker">Live demo</span>
+      <h2>Restaurant demo</h2>
+      <p>QR ordering and restaurant automation, try it yourself.</p>
+    </a>
+    <a class="lt-box" href="/demo/xerox">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
+      <span class="arrow" aria-hidden="true">&nearr;</span>
+      <span class="lt-kicker">Live demo</span>
+      <h2>Xerox demo</h2>
+      <p>Print and xerox shop management, see how it works.</p>
+    </a>
+    <a class="lt-box" href="https://instagram.com/only_vibecoding" target="_blank" rel="noopener">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+      <span class="arrow" aria-hidden="true">&nearr;</span>
+      <span class="lt-kicker">Instagram</span>
+      <h2>@only_vibecoding</h2>
+      <p>Reels, build breakdowns and new ideas every week.</p>
+    </a>
+  </nav>
+
+  <p class="lt-foot">Only vibecoding &middot; <a href="/">home</a></p>
+</main>
+
+<script src="/project.js" defer></script>
+</body>
+</html>

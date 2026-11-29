@@ -6,6 +6,18 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/speech.md",
+      "destination": "/public/speech.md"
+    },
+    {
+      "source": "/docs/speech",
+      "destination": "/docs/speech/index.html"
+    },
+    {
+      "source": "/docs/speech/",
+      "destination": "/docs/speech/index.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/server"
     },

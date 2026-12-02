@@ -50,7 +50,7 @@
   .lt-grid{--gap:clamp(18px,2.4vw,28px);width:100%;max-width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
   .lt-box{
     position:relative;flex:0 0 calc((100% - 2 * var(--gap)) / 3);
-    min-height:200px;padding:24px 26px;
+    min-height:200px;padding:72px 26px 24px;
     display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
     background:var(--cream);color:var(--ink);
     border:2.5px solid var(--ink);border-radius:24px;box-shadow:5px 6px 0 var(--ink);
@@ -66,6 +66,7 @@
   .lt-kicker{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
   .lt-box h2{font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em}
   .lt-box p{font-size:15px;line-height:1.4;color:var(--mute)}
+  .lt-box .lt-note{font-size:11px;line-height:1.35;opacity:.75}
 
   .lt-foot{margin-top:clamp(40px,7vh,72px);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);text-align:center}
   .lt-foot a{text-decoration:underline;text-underline-offset:3px}
@@ -85,12 +86,177 @@
     .lt-kicker{grid-column:2;font-size:11px}
     .lt-box h2{grid-column:2;font-size:21px}
     .lt-box p{grid-column:2;font-size:13px;line-height:1.35}
+    .lt-box .lt-note{font-size:10.5px}
   }
   @media (prefers-reduced-motion:reduce){.lt-box,.lt-box .arrow{transition:none}}
+
+  /* =====================================================================
+     ANIMATION LAYER (additive) — curtain intro, living background, 3D tilt
+     cards, per-icon micro-animations, split-letter title, marquee, cursor,
+     confetti. Everything respects prefers-reduced-motion.
+     ===================================================================== */
+  @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+  :root{--d0:1.05s;--ease:cubic-bezier(.22,.9,.28,1);--spring:cubic-bezier(.34,1.56,.64,1);--gold:#f2b84b}
+  .lt{overflow-x:clip}
+
+  /* ---- intro curtain ---- */
+  .lt-curtain{position:fixed;inset:0;z-index:9999;background:var(--ink,#141413);display:grid;place-items:center;pointer-events:none;
+    border-radius:0 0 50% 50% / 0 0 10vh 10vh;animation:curtain .9s var(--ease) .75s both}
+  .lt-cur-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;max-width:100%}
+  .lt-cur-in img{width:clamp(72px,22vw,112px);height:auto;margin-bottom:clamp(14px,3vh,22px);animation:pop .7s var(--spring) .05s both}
+  .lt-cur-in b{display:block;white-space:nowrap;color:var(--cream,#f0eee6);font-weight:800;font-size:clamp(26px,8vw,60px);letter-spacing:-.04em;animation:curtxt .6s var(--ease) both}
+  .lt-cur-in i{display:block;width:min(220px,60vw);height:3px;margin-top:14px;background:var(--clay,#d97757);transform-origin:left;animation:bar .7s ease-in-out both}
+  @keyframes curtain{to{transform:translateY(-105%);visibility:hidden}}
+  @keyframes curtxt{from{opacity:0;translate:0 24px;letter-spacing:.1em}to{opacity:1;translate:0 0}}
+  @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ---- living background ---- */
+  .lt-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .lt-bg canvas{position:absolute;inset:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;will-change:transform}
+  .b1{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:color-mix(in srgb,var(--clay,#d97757) 40%,transparent);animation:drift1 22s ease-in-out infinite alternate}
+  .b2{width:38vmax;height:38vmax;right:-14vmax;top:18vh;background:rgba(242,184,75,.32);animation:drift2 27s ease-in-out infinite alternate}
+  .b3{width:42vmax;height:42vmax;left:22vw;bottom:-26vmax;background:rgba(120,150,255,.22);animation:drift3 31s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(18vmax,12vmax) scale(1.2)}}
+  @keyframes drift2{to{transform:translate(-16vmax,-8vmax) scale(.85)}}
+  @keyframes drift3{to{transform:translate(-14vmax,-10vmax) scale(1.25)}}
+  .spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--sx,50%) var(--sy,30%),color-mix(in srgb,var(--clay,#d97757) 17%,transparent),transparent 65%)}
+  .stk{position:absolute;width:34px;height:34px;color:var(--ink,#141413);opacity:.17;
+    translate:calc(var(--px,0) * var(--k,20) * 1px) calc(var(--py,0) * var(--k,20) * 1px);transition:translate .35s ease-out}
+  .stk svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:stkFloat 9s ease-in-out infinite}
+  .stk.spin svg{animation:stkSpin 20s linear infinite}
+  .stk.cl{color:var(--clay,#d97757);opacity:.4}
+  .s1{top:14%;left:7%;--k:60}.s2{top:21%;right:9%;--k:-45;width:44px;height:44px}.s3{top:63%;left:5%;--k:38}
+  .s4{top:80%;right:7%;--k:-70;width:52px}.s5{top:42%;right:3%;--k:30}.s6{top:9%;left:42%;--k:-34}
+  .s7{top:52%;left:11%;--k:50;width:40px}.s8{top:88%;left:36%;--k:-26}
+  .s2 svg{animation-delay:-2s}.s3 svg{animation-delay:-4s}.s5 svg{animation-delay:-6s}.s6 svg{animation-delay:-1s}.s7 svg{animation-delay:-5s}.s8 svg{animation-delay:-3s}
+  @keyframes stkFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(14deg)}}
+  @keyframes stkSpin{to{transform:rotate(360deg)}}
+  :root[data-theme="dark"] .blob{opacity:.3}
+  :root[data-theme="dark"] .stk{opacity:.22}
+
+  /* ---- custom cursor + confetti canvas ---- */
+  .lt-burst{position:fixed;inset:0;z-index:9990;pointer-events:none}
+  .lt-cur,.lt-cur-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9991;opacity:0;transition:opacity .3s}
+  .lt-cur{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--clay,#d97757);border-radius:50%;
+    transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
+  .lt-cur.on{width:62px;height:62px;margin:-31px 0 0 -31px;background:color-mix(in srgb,var(--clay,#d97757) 16%,transparent)}
+  .lt-cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--clay,#d97757)}
+  .lt-cur.vis,.lt-cur-dot.vis{opacity:1}
+
+  /* ---- nav + header entrance ---- */
+  .nav{animation:navIn .8s var(--ease) calc(var(--d0) + .05s) both}
+  @keyframes navIn{from{opacity:0;translate:0 -30px}to{opacity:1;translate:0 0}}
+  @keyframes rise{from{opacity:0;translate:0 34px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes pop{from{opacity:0;scale:.2;rotate:-30deg}to{opacity:1;scale:1;rotate:0deg}}
+  @keyframes floaty{50%{translate:0 -8px}}
+
+  .lt-logo-wrap{display:grid;place-items:center}
+  .lt-logo-wrap .lt-logo{animation:pop .9s var(--spring) calc(var(--d0) + .1s) both,floaty 5s ease-in-out calc(var(--d0) + 1.3s) infinite}
+
+  .lt-eyebrow{animation:rise .8s var(--ease) calc(var(--d0) + .3s) both}
+  .lt-tag{animation:rise .8s var(--ease) calc(var(--d0) + .45s) both}
+  .lt-tag.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;background:var(--clay,#d97757);vertical-align:-.12em;animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lt-name .ch{display:inline-block;animation:letter .75s var(--spring) calc(var(--d0) + .45s + var(--c,0) * .05s) both}
+  @keyframes letter{from{opacity:0;translate:0 .9em;rotate:14deg;filter:blur(6px)}to{opacity:1;translate:0 0;rotate:0deg;filter:blur(0)}}
+
+  /* ---- cards: entrance, 3D tilt, glare, sweep, ripple ---- */
+  .lt-box{--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;
+    --tf:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--tx),var(--ty));
+    transform:var(--tf);transition:transform .14s ease-out,box-shadow .2s ease;
+    animation:cardIn .9s var(--spring) calc(var(--d0) + .35s + var(--i,0) * .12s) both}
+  .lt-box:hover,.lt-box:focus-visible{--tx:-2px;--ty:-3px;transform:var(--tf)}
+  .lt-box:active{--tx:3px;--ty:4px;transform:var(--tf)}
+  @keyframes cardIn{from{opacity:0;translate:0 70px;rotate:4deg;scale:.9}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+  .lt-box>.lt-kicker,.lt-box>h2,.lt-box>p,.lt-box>.lt-ic,.lt-box>.arrow{z-index:1}
+  .lt-fx{position:absolute;inset:0;border-radius:21px;overflow:hidden;pointer-events:none;z-index:0}
+  .lt-fx::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 62%)}
+  .lt-box:hover .lt-fx::before{opacity:1}
+  .lt-fx::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:38%;transform:skewX(-18deg);
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent)}
+  .lt-box:hover .lt-fx::after{animation:sweep .9s ease}
+  @keyframes sweep{from{left:-60%}to{left:130%}}
+  :root[data-theme="dark"] .lt-fx::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 62%)}
+  :root[data-theme="dark"] .lt-fx::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent)}
+  .lt-fx .rip{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--clay,#d97757) 40%,transparent);transform:translate(-50%,-50%) scale(0);animation:rip .7s ease-out forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  /* ---- icons: idle life + hover tricks ---- */
+  .lt-ic{animation:icFloat 4s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.8s)}
+  .lt-ic svg{transition:transform .4s var(--spring)}
+  @keyframes icFloat{50%{translate:0 -3px}}
+  .lt-box .arrow{animation:nudge 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.5s)}
+  @keyframes nudge{50%{translate:2px -2px}}
+  .lt-secret .shackle{transform-box:fill-box;transform-origin:100% 100%;transition:transform .45s var(--spring);animation:jiggle 5s ease-in-out infinite}
+  .lt-secret:hover .shackle,.lt-secret:focus-visible .shackle{animation:none;transform:translateY(-3px) rotate(-24deg)}
+  @keyframes jiggle{0%,84%,100%{transform:none}88%{transform:translateY(-2px) rotate(-16deg)}92%{transform:none}95%{transform:translateY(-1px) rotate(-8deg)}}
+  .lt-dl .dl-arrow{animation:dlBounce 2.4s ease-in-out infinite}
+  .lt-dl:hover .dl-arrow{animation-duration:.7s}
+  @keyframes dlBounce{50%{transform:translateY(3px)}}
+  .lt-food:hover .lt-ic svg{animation:wiggle .7s ease}
+  @keyframes wiggle{20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-7deg)}}
+  .lt-print .paper{animation:paper 2.6s ease-in-out infinite}
+  .lt-print:hover .paper{animation-duration:.9s}
+  @keyframes paper{50%{transform:translateY(2.5px)}}
+  .lt-ig .dot{transform-box:fill-box;transform-origin:center;animation:dotPulse 1.8s ease-in-out infinite}
+  @keyframes dotPulse{50%{transform:scale(2.4)}}
+  .lt-ig:hover .lt-ic svg{transform:rotate(-9deg) scale(1.15)}
+
+  /* ---- secret card: orbiting gradient ring + shimmering kicker ---- */
+  .lt-pulse{position:absolute;inset:-9px;border-radius:32px;padding:3px;pointer-events:none;
+    background:conic-gradient(from var(--ang),transparent 0 52%,var(--clay,#d97757) 78%,var(--gold) 92%,transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+    animation:angle 3.4s linear infinite}
+  @keyframes angle{to{--ang:360deg}}
+  .lt-secret .lt-kicker{background:linear-gradient(90deg,var(--mute) 0,var(--clay,#d97757) 50%,var(--mute) 100%) 0 0/200% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerk 3s linear infinite}
+  @keyframes shimmerk{to{background-position:200% 0}}
+
+  /* ---- marquee ticker ---- */
+  .lt-marq{width:100vw;margin-top:clamp(48px,8vh,84px);transform:rotate(-1.6deg);animation:rise .9s var(--ease) calc(var(--d0) + 1.1s) both}
+  .lt-marq .row{display:flex;overflow:hidden;background:var(--ink);color:var(--cream);border-block:2.5px solid var(--ink)}
+  .lt-marq .row+.row{background:var(--clay,#d97757);color:var(--ink);border-top:0}
+  .lt-marq .track{display:flex;flex:0 0 auto;min-width:100%;justify-content:space-around;animation:marq 30s linear infinite}
+  .lt-marq .row+.row .track{animation-direction:reverse;animation-duration:36s}
+  .lt-marq:hover .track{animation-play-state:paused}
+  .lt-marq span{padding:11px 22px;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.16em;white-space:nowrap}
+  @keyframes marq{to{transform:translateX(-100%)}}
+  .lt-foot{animation:rise .8s var(--ease) calc(var(--d0) + 1.3s) both}
+
+  @media (max-width:760px){
+    .lt-fx{border-radius:17px}
+    .lt-pulse{inset:-7px;border-radius:27px}
+    .s5,.s6,.s7,.s8{display:none}
+    .lt-marq span{font-size:11px;padding:9px 16px}
+  }
+  @media (hover:none){.spot{display:none}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .lt-curtain,.lt-bg canvas,.lt-burst,.lt-cur,.lt-cur-dot,.spot{display:none!important}
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+
+<div class="lt-curtain" aria-hidden="true"><div class="lt-cur-in"><img src="/assets/icon.png" alt="" width="112" height="112"><b>Only vibecoding</b><i></i></div></div>
+<div class="lt-bg" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <i class="spot"></i>
+  <canvas id="lt-net"></canvas>
+  <span class="stk s1 spin"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span>
+  <span class="stk s2 cl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span>
+  <span class="stk s3"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></svg></span>
+  <span class="stk s4 cl"><svg viewBox="0 0 24 24"><path d="M2 12q3-6 5 0t5 0 5 0 5 0"/></svg></span>
+  <span class="stk s5 spin"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/></svg></span>
+  <span class="stk s6"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span>
+  <span class="stk s7 cl"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+  <span class="stk s8"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3"/><circle cx="17" cy="12" r="5"/></svg></span>
+</div>
+<canvas class="lt-burst" id="lt-burst" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="30" height="30"><span>Only vibecoding</span></a>
@@ -106,45 +272,223 @@
 
 <main class="lt">
   <header class="lt-head">
-    <img class="lt-logo" src="/assets/icon.png" alt="Only vibecoding logo" width="112" height="112">
+    <div class="lt-logo-wrap"><img class="lt-logo" src="/assets/icon.png" alt="Only vibecoding logo" width="112" height="112"></div>
     <p class="lt-eyebrow">Linktree for onlyvibecoding</p>
     <h1 class="lt-name">Only <i>vibecoding</i></h1>
     <p class="lt-tag">a student, a pile of startup ideas, lots of shipping</p>
   </header>
 
   <nav class="lt-grid" aria-label="Only vibecoding links">
-    <a class="lt-box" href="/docs/speech">
-      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span>
+    <a class="lt-box lt-secret" style="--i:0" href="https://www.sarvam.ai/" target="_blank" rel="noopener noreferrer">
+      <span class="lt-pulse" aria-hidden="true"></span>
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg></span>
+      <span class="arrow" aria-hidden="true">&nearr;</span>
+      <span class="lt-kicker">Secret link</span>
+      <h2>Secret website</h2>
+      <p>A hidden gem we use and love. Tap to find out.</p>
+      <p class="lt-note">Not a paid promotion. We take no responsibility for external platforms.</p>
+    </a>
+    <a class="lt-box lt-dl" style="--i:1" href="https://www.onlyvibecoding.in/docs/downloadspeech">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dl-arrow" d="M12 3v12"/><path class="dl-arrow" d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span>
       <span class="arrow" aria-hidden="true">&nearr;</span>
       <span class="lt-kicker">Get file</span>
       <h2>speech.md skill</h2>
       <p>Download the reel-script skill and write your own viral speeches.</p>
     </a>
-    <a class="lt-box" href="/demo/restaurant">
+    <a class="lt-box lt-food" style="--i:2" href="/demo/restaurant">
       <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 21V3c-2.5 1.5-3.5 4-3.5 7v3H17"/></svg></span>
       <span class="arrow" aria-hidden="true">&nearr;</span>
       <span class="lt-kicker">Live demo</span>
       <h2>Restaurant demo</h2>
       <p>QR ordering and restaurant automation, try it yourself.</p>
     </a>
-    <a class="lt-box" href="/demo/xerox">
-      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
+    <a class="lt-box lt-print" style="--i:3" href="/demo/xerox">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path class="paper" d="M7 14h10v7H7z"/></svg></span>
       <span class="arrow" aria-hidden="true">&nearr;</span>
       <span class="lt-kicker">Live demo</span>
       <h2>Xerox demo</h2>
       <p>Print and xerox shop management, see how it works.</p>
     </a>
-    <a class="lt-box" href="https://instagram.com/only_vibecoding" target="_blank" rel="noopener">
-      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+    <a class="lt-box lt-ig" style="--i:4" href="https://www.instagram.com/_only_vibecoding/" target="_blank" rel="noopener">
+      <span class="lt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
       <span class="arrow" aria-hidden="true">&nearr;</span>
       <span class="lt-kicker">Instagram</span>
-      <h2>@only_vibecoding</h2>
+      <h2>@_only_vibecoding</h2>
       <p>Reels, build breakdowns and new ideas every week.</p>
     </a>
   </nav>
 
+  <div class="lt-marq" aria-hidden="true">
+    <div class="row"><div class="track"><span>Ship fast &#10022;</span><span>Vibe code &#10022;</span><span>Build in public &#10022;</span><span>Student builder &#10022;</span><span>Ideas every week &#10022;</span><span>Reels &amp; breakdowns &#10022;</span></div><div class="track"><span>Ship fast &#10022;</span><span>Vibe code &#10022;</span><span>Build in public &#10022;</span><span>Student builder &#10022;</span><span>Ideas every week &#10022;</span><span>Reels &amp; breakdowns &#10022;</span></div></div>
+    <div class="row"><div class="track"><span>Ship fast &#10022;</span><span>Vibe code &#10022;</span><span>Build in public &#10022;</span><span>Student builder &#10022;</span><span>Ideas every week &#10022;</span><span>Reels &amp; breakdowns &#10022;</span></div><div class="track"><span>Ship fast &#10022;</span><span>Vibe code &#10022;</span><span>Build in public &#10022;</span><span>Student builder &#10022;</span><span>Ideas every week &#10022;</span><span>Reels &amp; breakdowns &#10022;</span></div></div>
+  </div>
+
   <p class="lt-foot">Only vibecoding &middot; <a href="/">home</a> &middot; <a href="/about">about</a> &middot; <a href="/privacy-policy">privacy</a> &middot; <a href="/terms-and-conditions">terms</a> &middot; <a href="/disclaimer">disclaimer</a> &middot; <a href="/cookie-policy">cookies</a></p>
 </main>
+
+<script>
+(function(){
+'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+var body=document.body,mx=-9999,my=-9999;
+function cssv(n,f){var v=getComputedStyle(body).getPropertyValue(n).trim();return v||f}
+
+/* ---- split title into animated letters ---- */
+var h1=document.querySelector('.lt-name'),idx=0;
+if(h1&&!RM){
+  h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());
+  (function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split('').forEach(function(c){
+          if(c===' '||c==='\n'){frag.appendChild(document.createTextNode(' '));idx++;return}
+          var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');
+          s.style.setProperty('--c',idx++);s.textContent=c;frag.appendChild(s);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1){walk(n)}
+    });
+  })(h1);
+}
+
+/* ---- typewriter tagline ---- */
+var tag=document.querySelector('.lt-tag');
+if(tag&&!RM){
+  var full=tag.textContent,k=0;
+  tag.style.minHeight=tag.offsetHeight+'px';
+  tag.textContent='';tag.classList.add('typing');
+  setTimeout(function(){(function t(){tag.textContent=full.slice(0,++k);if(k<full.length)setTimeout(t,26+Math.random()*38)})()},2100);
+}
+
+/* ---- confetti burst canvas ---- */
+var bc=document.getElementById('lt-burst'),bx=bc&&bc.getContext('2d'),B=[],braf=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function bsize(){if(!bc)return;bc.width=innerWidth*dpr;bc.height=innerHeight*dpr;bx.setTransform(dpr,0,0,dpr,0,0)}
+if(bc){bsize();addEventListener('resize',bsize)}
+function burst(x,y,n){
+  if(RM||!bx)return;
+  var cols=[cssv('--clay','#d97757'),cssv('--ink','#141413'),'#f2b84b','#7aa2ff'];
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=2+Math.random()*6;
+    B.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,r:2+Math.random()*4,c:cols[i%cols.length],l:0,max:50+Math.random()*34,rot:Math.random()*6,vr:(Math.random()-.5)*.4,sq:Math.random()<.5})}
+  if(!braf)braf=requestAnimationFrame(bloop);
+}
+function bloop(){
+  bx.clearRect(0,0,innerWidth,innerHeight);
+  B=B.filter(function(p){
+    p.l++;p.vy+=.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    var a=1-p.l/p.max;if(a<=0)return false;
+    bx.globalAlpha=a;bx.fillStyle=p.c;bx.save();bx.translate(p.x,p.y);bx.rotate(p.rot);
+    if(p.sq)bx.fillRect(-p.r,-p.r,p.r*2,p.r*2);else{bx.beginPath();bx.arc(0,0,p.r,0,7);bx.fill()}
+    bx.restore();return true;
+  });
+  bx.globalAlpha=1;
+  if(B.length){braf=requestAnimationFrame(bloop)}else{braf=0;bx.clearRect(0,0,innerWidth,innerHeight)}
+}
+
+/* ---- kicker text scramble ---- */
+function scramble(el,txt){
+  if(!el)return;clearInterval(el._t);
+  var f=0,N=14,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_-';
+  el._t=setInterval(function(){
+    f++;var out='';
+    for(var j=0;j<txt.length;j++){out+=(txt[j]===' '||j<txt.length*f/N)?txt[j]:ch[Math.random()*ch.length|0]}
+    el.textContent=out;
+    if(f>=N){clearInterval(el._t);el.textContent=txt}
+  },32);
+}
+
+/* ---- cards: fx layer, 3D tilt, glare, ripple, sparks ---- */
+Array.prototype.slice.call(document.querySelectorAll('.lt-box')).forEach(function(b){
+  var fx=document.createElement('span');fx.className='lt-fx';fx.setAttribute('aria-hidden','true');
+  b.insertBefore(fx,b.firstChild);
+  var kick=b.querySelector('.lt-kicker'),orig=kick?kick.textContent:'';
+  if(fine&&!RM){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      b.style.setProperty('--ry',((px-.5)*12).toFixed(2)+'deg');
+      b.style.setProperty('--rx',((.5-py)*10).toFixed(2)+'deg');
+      b.style.setProperty('--mx',(px*100).toFixed(1)+'%');
+      b.style.setProperty('--my',(py*100).toFixed(1)+'%');
+    });
+    b.addEventListener('pointerleave',function(){b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')});
+    b.addEventListener('pointerenter',function(){scramble(kick,orig)});
+  }
+  if(!RM){
+    b.addEventListener('pointerdown',function(e){
+      var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+      s.className='rip';s.style.width=s.style.height=d+'px';
+      s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+      fx.appendChild(s);s.addEventListener('animationend',function(){s.remove()});
+      burst(e.clientX,e.clientY,26);
+    });
+  }
+});
+
+/* ---- background: mouse spotlight + sticker parallax ---- */
+var bg=document.querySelector('.lt-bg');
+if(bg&&fine&&!RM){
+  addEventListener('pointermove',function(e){
+    mx=e.clientX;my=e.clientY;
+    bg.style.setProperty('--sx',mx+'px');bg.style.setProperty('--sy',my+'px');
+    bg.style.setProperty('--px',(mx/innerWidth-.5).toFixed(3));
+    bg.style.setProperty('--py',(my/innerHeight-.5).toFixed(3));
+  },{passive:true});
+}
+
+/* ---- constellation canvas ---- */
+var cv=document.getElementById('lt-net');
+if(cv&&!RM){
+  var ctx=cv.getContext('2d'),W=0,H=0,P=[],ink='#141413',clay='#d97757',tick=0;
+  var size=function(){
+    W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    var N=Math.round(Math.min(72,W*H/(W<760?24000:19000)));
+    while(P.length<N)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8});
+    P.length=N;
+  };
+  size();addEventListener('resize',size);
+  (function frame(){
+    if(!(tick++%90)){ink=cssv('--ink',ink);clay=cssv('--clay',clay)}
+    ctx.clearRect(0,0,W,H);
+    var i,j,p,q,dx,dy,d;
+    for(i=0;i<P.length;i++){
+      p=P[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-10)p.x=W+10;else if(p.x>W+10)p.x=-10;
+      if(p.y<-10)p.y=H+10;else if(p.y>H+10)p.y=-10;
+      dx=mx-p.x;dy=my-p.y;d=dx*dx+dy*dy;
+      if(d<26000){var f=(1-d/26000)*.012;p.x+=dx*f;p.y+=dy*f}
+      ctx.globalAlpha=.38;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+    }
+    ctx.lineWidth=1;
+    for(i=0;i<P.length;i++){
+      p=P[i];
+      for(j=i+1;j<P.length;j++){
+        q=P[j];dx=p.x-q.x;dy=p.y-q.y;d=dx*dx+dy*dy;
+        if(d<16900){ctx.globalAlpha=(1-d/16900)*.16;ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+      }
+      dx=mx-p.x;dy=my-p.y;d=dx*dx+dy*dy;
+      if(d<30000){ctx.globalAlpha=(1-d/30000)*.55;ctx.strokeStyle=clay;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke()}
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  })();
+}
+
+/* ---- custom cursor (desktop only; native cursor stays) ---- */
+if(fine&&!RM){
+  var ring=document.createElement('div'),dot=document.createElement('div'),rx=0,ry=0;
+  ring.className='lt-cur';dot.className='lt-cur-dot';ring.setAttribute('aria-hidden','true');dot.setAttribute('aria-hidden','true');
+  body.appendChild(ring);body.appendChild(dot);
+  addEventListener('pointermove',function(){ring.classList.add('vis');dot.classList.add('vis')},{passive:true});
+  document.documentElement.addEventListener('mouseleave',function(){ring.classList.remove('vis');dot.classList.remove('vis')});
+  document.addEventListener('pointerover',function(e){ring.classList.toggle('on',!!(e.target.closest&&e.target.closest('a,button')))});
+  (function loop(){
+    if(mx>-9000){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform='translate('+rx+'px,'+ry+'px)';dot.style.transform='translate('+mx+'px,'+my+'px)'}
+    requestAnimationFrame(loop);
+  })();
+}
+})();
+</script>
 
 <script src="/project.js" defer></script>
 </body>
